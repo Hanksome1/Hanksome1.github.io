@@ -218,7 +218,15 @@ body:not(.tp-no-grid) .workspace-leaf-content[data-type="markdown"] .markdown-so
   background-attachment: local;
 }
 
-/* ---------- 04. Headings: section numbers ---------- */
+/* ---------- 04. Headings ---------- */
+/* H1 置中（閱讀模式和 Live Preview） */
+.markdown-rendered h1,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-1 {
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* 段落編號 */
 /* 編號（Style Settings 打開）：只在閱讀模式和匯出 PDF。長筆記是分段算繪的，沒捲過的段落不在 DOM 裡，編號可能會跳 */
 .tp-heading-numbers .markdown-rendered > .markdown-preview-section { counter-reset: tp-h2; }
 .tp-heading-numbers .markdown-rendered > .markdown-preview-section > .el-h2 { counter-increment: tp-h2; counter-reset: tp-h3; }
