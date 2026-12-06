@@ -1,0 +1,174 @@
+<header class="df-hero wrap">
+  <p class="kicker">§ Explainer — Compilers / Data-flow analysis</p>
+  <h1>每一種 flow analysis，<br><em>都是同一台機器轉五個旋鈕</em></h1>
+  <p class="df-lede">編譯器不能真的把程式跑一遍，只能在控制流程圖上推：每個基本區塊的入口和出口各掛一個集合，沿著邊傳，傳到不再變為止。Reaching definitions、live variables、available expressions 看起來是三套東西，其實只差在集合裝什麼、往哪個方向傳、在路口取聯集還是交集、從空集合還是全集開始。往下捲，先看每一塊的 GEN、KILL 怎麼算，再用課本 Fig. 9.13 的四個區塊把這五個旋鈕一個一個轉一次，最後把三種分析並排在同一塊上比較。</p>
+  <dl class="df-meta">
+    <div><dt>Example</dt><dd>Dragon Book Fig. 9.13：4 塊、7 個定義、1 條回邊</dd></div>
+    <div><dt>Core equation</dt><dd>OUT = GEN ∪ (IN − KILL)</dd></div>
+    <div><dt>Course</dt><dd>CS5404 Ch. 3 Data Flow Analysis</dd></div>
+  </dl>
+  <p class="df-hint">上排五格是旋鈕，正在講哪一個就亮哪一個；方格裡亮起來的就是集合裡有的元素 ↓</p>
+</header>
+
+<div class="ex df" data-explainer>
+  <section class="ex-track">
+    <div class="ex-stage">
+      <svg class="explainer-world df-world" data-world role="img" aria-label="資料流分析動畫：課本 Fig. 9.13 的流程圖上，每個區塊掛著 IN 和 OUT 兩排位元；先說明 GEN 和 KILL 怎麼算，再演示 reaching definitions 的轉移函數、匯合和三輪迭代，再把方向反過來做 live variables，接著用兩個小例子說明 available expressions 為什麼用交集、為什麼從全集開始；接著把三種分析並排在同一個區塊上比較，最後是四種分析的對照表。"></svg>
+      <aside class="ex-panel" aria-label="動畫段落與說明">
+        <div class="ex-top">
+          <p class="ex-status"><i></i><span data-status>Overview</span></p>
+          <button type="button" class="ex-play" data-play aria-label="自動播放動畫"><span class="ex-play-icon" aria-hidden="true"></span><span data-play-label>自動播放</span></button>
+        </div>
+        <ol class="ex-stops">
+          <li><button type="button" data-stop="reach"><span>01</span>問題<i></i></button></li>
+          <li><button type="button" data-stop="gen"><span>02</span>GEN<i></i></button></li>
+          <li><button type="button" data-stop="kill"><span>03</span>KILL<i></i></button></li>
+          <li><button type="button" data-stop="transfer"><span>04</span>轉移<i></i></button></li>
+          <li><button type="button" data-stop="meet"><span>05</span>匯合<i></i></button></li>
+          <li><button type="button" data-stop="pass1"><span>06</span>第一輪<i></i></button></li>
+          <li><button type="button" data-stop="pass2"><span>07</span>第二輪<i></i></button></li>
+          <li><button type="button" data-stop="fixed"><span>08</span>不動點<i></i></button></li>
+          <li><button type="button" data-stop="live"><span>09</span>往回<i></i></button></li>
+          <li><button type="button" data-stop="must"><span>10</span>交集<i></i></button></li>
+          <li><button type="button" data-stop="init"><span>11</span>起始值<i></i></button></li>
+          <li><button type="button" data-stop="rdcol"><span>12</span>Reaching<i></i></button></li>
+          <li><button type="button" data-stop="lvcol"><span>13</span>Live<i></i></button></li>
+          <li><button type="button" data-stop="aecol"><span>14</span>Available<i></i></button></li>
+          <li><button type="button" data-stop="recap"><span>15</span>總表<i></i></button></li>
+        </ol>
+        <div class="ex-caps">
+          <article class="ex-cap is-on" data-cap="intro">
+            <p class="kicker">Overview — One graph, two sets per block</p>
+            <h3>每個區塊的進出口各一個集合</h3>
+            <p>右邊是課本 Fig. 9.13：四個基本區塊、七個定義 <span class="m">d1–d7</span>，B4 有一條回邊接回 B2（迴圈）。每塊右邊兩排方格，上排是入口的 <strong>IN</strong>、下排是出口的 <strong>OUT</strong>，現在還是空的。</p>
+            <p>上面五格是這一頁的主角：決定一個 flow analysis 的五個旋鈕。後面每一站轉一個。</p>
+          </article>
+          <article class="ex-cap" data-cap="reach">
+            <p class="kicker">Stop 01 — What is being asked</p>
+            <h3>d3 能不能走到 B4？</h3>
+            <p>Reaching definitions 問的是：在某一點讀變數時，值可能是哪幾個定義寫的。<span class="m">d3: a = u1</span> 往下走，沿 B1→B2→B4 沒人改過 a，所以<strong>到得了</strong>；走 B3 那條會碰到 <span class="m">d6: a = u2</span>，在那條路上被殺掉。</p>
+            <p>只要<strong>有一條路</strong>到得了就算 reach。這種「可能」的問題叫 may 分析，第一個旋鈕「集合」裝的就是定義 d1–d7。</p>
+          </article>
+          <article class="ex-cap" data-cap="gen">
+            <p class="kicker">Stop 02 — GEN</p>
+            <h3>GEN：這一塊留下了哪些定義</h3>
+            <p>一個定義「留下來」的意思是：走出這一塊時，那個變數的值還是它寫的。從上往下掃 B2：<span class="m">d4: i = i+1</span> 寫 i，放進 GEN；<span class="m">d5: j = j-1</span> 寫 j，也放進去。<strong>GEN[B2] = {d4 d5}</strong>。</p>
+            <p>例外只有一種：同一塊裡同一個變數寫了兩次，前一個馬上被後一個蓋掉，只有最後一個算。GEN 只看這一塊自己的程式碼，不管圖上其他地方。</p>
+          </article>
+          <article class="ex-cap" data-cap="kill">
+            <p class="kicker">Stop 03 — KILL</p>
+            <h3>KILL：這一塊蓋掉了別處哪些定義</h3>
+            <p>先把七個定義按「寫哪個變數」分組：i 有 d1 d4 d7，j 有 d2 d5，a 有 d3 d6。B2 寫了 i，同組其他的 <strong>d1 d7</strong> 走過 B2 一定被蓋掉；寫了 j，<strong>d2</strong> 被蓋掉。B2 沒寫 a，d3、d6 不受影響。所以 <strong>KILL[B2] = {d1 d2 d7}</strong>。</p>
+            <p>KILL 只看變數名，不管那些定義到不到得了這裡（d7 在 B4，第一輪根本還沒傳到 B2）。四塊的 GEN、KILL 在迭代前各算一次就固定了，之後只有 IN、OUT 會變。</p>
+          </article>
+          <article class="ex-cap" data-cap="transfer">
+            <p class="kicker">Stop 04 — Transfer function</p>
+            <h3>一個區塊做的事：先砍掉，再加上</h3>
+            <p>有了 GEN、KILL，每塊都套同一條式子 <span class="m">OUT = GEN ∪ (IN − KILL)</span>。B2 第一輪的 IN 是 B1 送來的 <strong>{d1 d2 d3}</strong>：先減掉 KILL，d1 d2 被砍掉；再聯集 GEN，加上 d4 d5。</p>
+            <p>結果 OUT = {d3 d4 d5}：沒被碰到的 d3 原封不動穿過去。讀任何一種分析時，先問「這一塊蓋掉什麼、留下什麼」，轉移函數就出來了。</p>
+          </article>
+          <article class="ex-cap" data-cap="meet">
+            <p class="kicker">Stop 05 — Meet / confluence</p>
+            <h3>兩條邊進同一塊：取聯集</h3>
+            <p>B2 有兩個前驅：上面的 B1，和迴圈回來的 B4。第二輪時 OUT[B1] = {d1 d2 d3}、OUT[B4] = {d3 d5 d6 d7}，IN[B2] 是兩者的聯集 <strong>{d1 d2 d3 d5 d6 d7}</strong>。</p>
+            <p>用 ∪ 是因為 may：從任一條路帶得進來就算。等一下會看到另一種分析在這裡改成 ∩。</p>
+          </article>
+          <article class="ex-cap" data-cap="pass1">
+            <p class="kicker">Stop 06 — Iterate, pass 1</p>
+            <h3>全部先設空，照順序每塊算一次</h3>
+            <p>演算法 10.2：所有 OUT 先設 ∅，然後 B1→B4 每一塊：IN 取前驅 OUT 的聯集，再套轉移函數。第一輪算 B2 時 B4 還沒算，回邊帶進來的是空集合，所以 IN[B2] 只有 {d1 d2 d3}。</p>
+            <p>方向是<strong>往前</strong>：資訊跟著箭頭走，IN 由前驅決定。右邊工作台顯示正在算的那一塊。</p>
+          </article>
+          <article class="ex-cap" data-cap="pass2">
+            <p class="kicker">Stop 07 — Iterate, pass 2</p>
+            <h3>回邊把迴圈裡的定義帶回來</h3>
+            <p>這一輪回邊帶回 OUT[B4] = {d3 d5 d6 d7}。IN[B2] 多了 d5 d6 d7，其中 d6 沒被 B2 殺掉，所以 OUT[B2] 多了 <strong>d6</strong>（外框加粗的格子）。B3 的 IN 也跟著多了 d6，但 B3、B4 的 OUT 都沒變。</p>
+            <p>只要這一輪有任何一格變了，就得再跑一輪，因為變動可能沿著邊繼續往下傳。</p>
+          </article>
+          <article class="ex-cap" data-cap="fixed">
+            <p class="kicker">Stop 08 — Fixed point</p>
+            <h3>一整輪都沒變，就停</h3>
+            <p>第三輪每一格都跟上一輪一樣，演算法停下，答案就是課本 Fig. 9.15：IN[B2] = {d1 d2 d3 d5 d6 d7}、OUT[B4] = {d3 d5 d6 d7}。</p>
+            <p>它一定會停：集合只會變大（轉移函數是單調的），每一格只能從空變亮一次，總共 4 塊 × 7 格，有限。</p>
+          </article>
+          <article class="ex-cap" data-cap="live">
+            <p class="kicker">Stop 09 — Live variables, backward</p>
+            <h3>換一組旋鈕：往回看</h3>
+            <p>Live variables 問「這個變數之後還會被讀嗎」，答案在後面，所以方向反過來：<span class="m">OUT = ∪ IN[後繼]</span>、<span class="m">IN = USE ∪ (OUT − DEF)</span>，集合改裝變數。B4 先算，一路往上。</p>
+            <p>結果 <strong>a 在任何一點都不 live</strong>，d3、d6 寫的值沒有人讀，是死碼。i 在 B4 出口仍然 live，因為迴圈回到 B2 會讀 i。暫存器配置就是靠這個：不 live 的變數可以讓出暫存器。</p>
+          </article>
+          <article class="ex-cap" data-cap="must">
+            <p class="kicker">Stop 10 — Available expressions, ∩</p>
+            <h3>要拿來省計算，就必須每條路都成立</h3>
+            <p>Available expressions 問「x+y 到這裡是不是已經算過、而且運算元沒被改」。答案要拿來<strong>直接重用舊值</strong>，所以只要有一條路沒算過就不行：匯合改成 <strong>∩</strong>，這是 must 分析。</p>
+            <p>左邊旁路改了 i，OUT[B3] 沒有 4*i，交集是空的；右邊旁路改完 i 又算了一次 4*i，兩條路都有，B2 可以重用。若誤用 ∪，左邊也會說可以重用，就錯了。</p>
+          </article>
+          <article class="ex-cap" data-cap="init">
+            <p class="kicker">Stop 11 — Starting value</p>
+            <h3>用 ∩ 時，起始值要設全集</h3>
+            <p>B2 迴圈回自己，IN[B2] = OUT[B1] ∩ OUT[B2]。如果 OUT[B2] 先設 ∅，第一輪就得到 {m-1} ∩ ∅ = ∅，而且之後永遠是 ∅：m-1 明明每次都有效，卻被判成不能用。</p>
+            <p>先設全集 {m-1 i+1}，交集只會把不成立的削掉，兩輪後收斂到正確的 <strong>{m-1}</strong>。所以演算法 10.3 寫的是 <span class="m">OUT[B] = U − KILL[B]</span>，入口塊另外設。</p>
+          </article>
+          <article class="ex-cap" data-cap="rdcol">
+            <p class="kicker">Stop 12 — Three analyses, one block (1/3)</p>
+            <h3>同一塊 B2，三種讀法：先看 reaching</h3>
+            <p>接下來把課本的三種分析放在同一塊 <span class="m">i = i+1; j = j-1</span> 上比。Reaching definitions 的元素是<strong>定義</strong>：掃到 d4 寫 i，GEN 加 d4、KILL 加 d1 d7；掃到 d5 寫 j，GEN 加 d5、KILL 加 d2。</p>
+            <p>資訊跟著箭頭往下流：B2 的<strong>入口</strong>收前驅 B1、B4 的 OUT，取 ∪，從 ∅ 開始。</p>
+          </article>
+          <article class="ex-cap" data-cap="lvcol">
+            <p class="kicker">Stop 13 — Three analyses, one block (2/3)</p>
+            <h3>Live variables：元素換成變數，方向反過來</h3>
+            <p>同樣兩行，問的是「之後還會不會讀」。<span class="m">i = i+1</span> 先讀 i 才寫 i，所以 i 進 USE（講義寫 REF），<strong>不進</strong> DEF；j 也一樣，DEF[B2] 是空的。DEF 只收「還沒讀就先被寫」的變數，像 B1 的 i、j、a。</p>
+            <p>答案在後面，所以 B2 的<strong>出口</strong>收後繼 B3、B4 的 IN，往上傳。路口還是 ∪：只要有一條路之後會讀，值就得留著。</p>
+          </article>
+          <article class="ex-cap" data-cap="aecol">
+            <p class="kicker">Stop 14 — Three analyses, one block (3/3)</p>
+            <h3>Available expressions：元素是運算式，路口改成 ∩</h3>
+            <p>元素變成程式裡出現的 <span class="m">m-1</span>、<span class="m">i+1</span>、<span class="m">j-1</span>。<span class="m">i = i+1</span> 算出 i+1，可是緊接著改了 i，剛算好的值馬上作廢，所以 i+1 不進 GEN、反而進 KILL。B2 什麼都留不下：e_GEN = ∅、e_KILL = {i+1 j-1}。</p>
+            <p>方向跟 reaching 一樣往前，差在路口取 <strong>∩</strong>、起始設全集。B1 算的 m-1 之後沒人改過 m，所以 IN[B2] = {m-1}：B2 要用 m-1 可以直接拿。</p>
+          </article>
+          <article class="ex-cap" data-cap="recap">
+            <p class="kicker">Stop 15 — Read any analysis</p>
+            <h3>一張表讀完</h3>
+            <p>看到一個新的 flow analysis，就問五件事：集合裝什麼、往前還是往回、GEN / KILL 是什麼、路口用 ∪ 還是 ∩、從 ∅ 還是全集開始。剩下的迭代演算法全部一樣。</p>
+            <p>講義後面的 copy propagation 也只是這張表的一欄：集合是 <span class="m">x = y</span> 這種複製，往前、∩、從全集開始。</p>
+          </article>
+        </div>
+        <dl class="ex-facts" data-facts></dl>
+      </aside>
+      <p class="ex-more" aria-hidden="true">下一個旋鈕 <span>↓</span></p>
+    </div>
+  </section>
+</div>
+
+<footer class="df-outro wrap">
+  <p class="kicker">§ Keep these three things</p>
+  <h2>may 用 ∪ 從空開始，must 用 ∩ 從全集開始</h2>
+  <div class="df-takeaways">
+    <div><span>01 / SHAPE</span><h3>同一個迭代框架</h3><p>每塊一條 OUT = GEN ∪ (IN − KILL)（往回的分析把 IN、OUT 對調），路口取 ∪ 或 ∩，跑到一整輪都沒變為止。</p></div>
+    <div><span>02 / MAY vs MUST</span><h3>答案拿來做什麼，決定 ∪ 還是 ∩</h3><p>只要「可能」就要考慮（哪些定義可能到、變數可能被讀）→ ∪。要「保證」才能動手改程式（重用舊值、刪掉複製）→ ∩。</p></div>
+    <div><span>03 / DIRECTION</span><h3>問題問的是過去還是未來</h3><p>「誰寫的、算過了沒」看過去 → 往前。「之後還會不會讀」看未來 → 往回。</p></div>
+  </div>
+  <details class="df-calc">
+    <summary>核對本頁的數字（Fig. 9.13 的最終結果）</summary>
+    <div class="df-table-scroll"><table>
+      <thead><tr><th>區塊</th><th>GEN / KILL</th><th>IN（reaching）</th><th>OUT（reaching）</th><th>USE / DEF</th><th>IN（live）</th><th>OUT（live）</th><th>e_GEN / e_KILL</th><th>IN（available）</th></tr></thead>
+      <tbody>
+        <tr><td>B1</td><td>{d1 d2 d3} / {d4 d5 d6 d7}</td><td>∅</td><td>{d1 d2 d3}</td><td>{m n u1} / {i j a}</td><td>{m n u1 u2 u3}</td><td>{i j u2 u3}</td><td>{m-1} / {i+1 j-1}</td><td>∅</td></tr>
+        <tr><td>B2</td><td>{d4 d5} / {d1 d2 d7}</td><td>{d1 d2 d3 d5 d6 d7}</td><td>{d3 d4 d5 d6}</td><td>{i j} / ∅</td><td>{i j u2 u3}</td><td>{j u2 u3}</td><td>∅ / {i+1 j-1}</td><td>{m-1}</td></tr>
+        <tr><td>B3</td><td>{d6} / {d3}</td><td>{d3 d4 d5 d6}</td><td>{d4 d5 d6}</td><td>{u2} / {a}</td><td>{j u2 u3}</td><td>{j u2 u3}</td><td>∅ / ∅</td><td>{m-1}</td></tr>
+        <tr><td>B4</td><td>{d7} / {d1 d4}</td><td>{d3 d4 d5 d6}</td><td>{d3 d5 d6 d7}</td><td>{u3} / {i}</td><td>{j u2 u3}</td><td>{i j u2 u3}</td><td>∅ / {i+1}</td><td>{m-1}</td></tr>
+      </tbody>
+    </table></div>
+    <p>動畫裡每一格都是用同一組 GEN / KILL、USE / DEF 即時算出來的：reaching definitions 用演算法 10.2 由 B1 到 B4 輪流算，三輪收斂；live variables 由 B4 往 B1 算，也是三輪（最後一輪確認沒變）。EXIT 之後當作沒有任何變數 live。DEF 照課本的定義只收「讀之前就先寫」的變數，所以 B2 的 DEF 是空的。Available expressions 的全集是程式裡出現的 m-1、i+1、j-1，入口以外的 OUT 先設 U − e_KILL。</p>
+    <p>講義上這張圖畫的是 B3 接回 B2（課本是 B3 → B4），所以講義上的 IN(B2) 多了 i⁴。這一頁照課本 Fig. 9.13 / 9.15。</p>
+  </details>
+  <div class="df-sources">
+    <p class="kicker">§ Sources & next</p>
+    <ul>
+      <li>李政崑（Jenq-Kuen Lee），CS5404 Chapter 3 “Data Flow Analysis” 講義：reaching definitions、available expressions、live variables、copy propagation、partial redundancy elimination。</li>
+      <li>A. V. Aho, M. S. Lam, R. Sethi, J. D. Ullman, <em>Compilers: Principles, Techniques, and Tools</em>, 2nd ed.：§9.2.4 reaching definitions（Example 9.9、Fig. 9.13、9.15）、§9.2.5 live variables、§9.2.6 available expressions、§9.3 foundations。</li>
+    </ul>
+    <p>回到 <a href="<%- url_for('/notes/') %>">所有筆記</a>。</p>
+  </div>
+</footer>

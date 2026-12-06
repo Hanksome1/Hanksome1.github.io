@@ -35,7 +35,11 @@
   <% if (page.layout === 'rope') { %><%- js('js/explainer-core') %><%- js('js/rope') %><% } %>
   <% if (page.layout === 'cfg') { %><%- js('js/cfg') %><% } %>
   <% if (page.layout === 'lora') { %><%- js('js/explainer-core') %><%- js('js/lora') %><% } %>
+  <% if (page.layout === 'hadamard') { %><%- js('js/explainer-core') %><%- js('js/hadamard') %><% } %>
+  <% if (page.layout === 'async-fifo') { %><%- js('js/explainer-core') %><%- js('js/async-fifo') %><% } %>
   <% if (page.layout === 'uncertainty') { %><%- js('js/explainer-core') %><%- js('js/uncertainty') %><% } %>
+  <% if (page.layout === 'dataflow') { %><%- js('js/explainer-core') %><%- js('js/dataflow') %><% } %>
+  <% if (page.layout === 'ecsq') { %><%- js('js/explainer-core') %><%- js('js/ecsq') %><% } %>
   <% if (page.layout === 'uncertainty-derivation') { %><%- js('js/mathwalk') %><%- js('js/uncertainty-derivation') %><% } %>
   <% if (page.layout === 'ddpm-forward') { %><%- js('js/mathwalk') %><%- js('js/ddpm-forward') %><% } %>
   <% if (page.layout === 'translation-derivation') { %><%- js('js/mathwalk') %><%- js('js/translation-derivation') %><% } %>

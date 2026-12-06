@@ -1,0 +1,110 @@
+<header class="hd-hero wrap">
+  <p class="kicker">§ Explainer — Linear algebra / 01</p>
+  <h1>Hadamard transform<br>只用<em>加減</em>，換一組座標</h1>
+  <p class="hd-lede">同一串數字，可以用「每個位置是多少」來看，也可以問「它有多少總和、多少差異」。從兩個數字的一加一減開始，往下看這個轉換怎麼長成一張矩陣，再拆成快速的 butterfly。</p>
+  <dl class="hd-meta">
+    <div><dt>Input</dt><dd>一組能手算的數字</dd></div>
+    <div><dt>Building block</dt><dd>a + b ／ a − b</dd></div>
+    <div><dt>Fast transform</dt><dd>N log₂ N 次加減</dd></div>
+  </dl>
+  <p class="hd-hint">往下捲，或按「自動播放」。點段落可直接跳轉 ↓</p>
+</header>
+
+<div class="ex hd" data-explainer>
+  <section class="ex-track">
+    <div class="ex-stage">
+      <svg class="explainer-world hd-world" data-world role="img" aria-label="Hadamard transform 動畫：正負基底、兩點 butterfly、四乘四矩陣、八點快速轉換、反轉換和尖峰分散。完整數字與推導也列在各段說明及頁尾。"></svg>
+      <aside class="ex-panel" aria-label="動畫段落與說明">
+        <div class="ex-top">
+          <p class="ex-status"><i></i><span data-status>Overview</span></p>
+          <button type="button" class="ex-play" data-play aria-label="自動播放動畫"><span class="ex-play-icon" aria-hidden="true"></span><span data-play-label>自動播放</span></button>
+        </div>
+        <ol class="ex-stops">
+          <li><button type="button" data-stop="pair"><span>01</span>加與減<i></i></button></li>
+          <li><button type="button" data-stop="matrix"><span>02</span>±1 矩陣<i></i></button></li>
+          <li><button type="button" data-stop="fast"><span>03</span>Butterfly<i></i></button></li>
+          <li><button type="button" data-stop="inverse"><span>04</span>轉回來<i></i></button></li>
+          <li><button type="button" data-stop="spread"><span>05</span>分散尖峰<i></i></button></li>
+        </ol>
+        <div class="ex-caps">
+          <article class="ex-cap is-on" data-cap="intro">
+            <p class="kicker">Overview — A different basis</p>
+            <h3>把數字，讀成正負圖樣</h3>
+            <p>固定輸入 <code>x = [3, 1, 0, 2]</code>。每一列圖樣只做一件事：遇到 +1 就加，遇到 −1 就減。四列得到 <strong>[6, 0, 2, 4]</strong>。</p>
+            <p>第一列全是 +，讀出總和；其他列讀出不同位置之間的差異。這些圖樣彼此正交，合起來保留整個訊號。</p>
+            <div class="callout callout-note"><p>本頁使用 Sylvester 自然順序；Walsh 的 sequency order 會重新排列圖樣，不要直接把這裡的索引當作由低到高的頻率。</p></div>
+          </article>
+          <article class="ex-cap" data-cap="pair">
+            <p class="kicker">Stop 01 — Sum & difference</p>
+            <h3>最小單位：一加、一減</h3>
+            <p>把 <code>a = 3</code> 和 <code>b = 1</code> 同時送到兩個出口：上面算 <strong>3 + 1 = 4</strong>，下面算 <strong>3 − 1 = 2</strong>。交叉的連線就是 butterfly。</p>
+            <p>換成矩陣，就是兩列 <code>[+1, +1]</code>、<code>[+1, −1]</code>。係數只有 ±1，核心運算不需要一般乘法。</p>
+            <div class="callout"><p class="note-title">兩個出口都要留下</p><p>只留總和會丟失資訊；總和與差都在，就能算回 a = (4 + 2)/2、b = (4 − 2)/2。</p></div>
+          </article>
+          <article class="ex-cap" data-cap="matrix">
+            <p class="kicker">Stop 02 — Matrix × vector</p>
+            <h3>四列圖樣，各問一個問題</h3>
+            <p>對 <code>x = [3, 1, 0, 2]</code>，每列與 x 做內積：<code>3+1+0+2 = 6</code>、<code>3−1+0−2 = 0</code>、<code>3+1−0−2 = 2</code>、<code>3−1−0+2 = 4</code>。</p>
+            <p>矩陣由小的自己拼出來：<code>H₂ₙ = [Hₙ, Hₙ; Hₙ, −Hₙ]</code>。右下角整塊翻號，其他三塊照抄。</p>
+            <div class="callout callout-note"><p>本頁的 H 是未正規化矩陣，y = Hx；採用這個遞迴時，N 是 2 的次方。</p></div>
+          </article>
+          <article class="ex-cap" data-cap="fast">
+            <p class="kicker">Stop 03 — Fast Walsh–Hadamard transform</p>
+            <h3>不用把矩陣乘法重算八次</h3>
+            <p>把輸入補成 <code>[3, 1, 0, 2, 0, 0, 0, 0]</code>。第一層配相鄰兩個數，第二層配間距 2，第三層配間距 4；每一對都重用剛才的一加一減。</p>
+            <p><strong>8 個數字，只走 log₂8 = 3 層。</strong>每層 4 個 butterfly，各做 2 次加減，共 24 次。直接逐列累加需要 8 × 7 = 56 次加減。</p>
+            <div class="callout callout-note"><p>輸出 [6, 0, 2, 4, 6, 0, 2, 4]，仍是自然順序。計數不含資料搬移、符號處理和最後的正規化，也不代表實測加速倍數。</p></div>
+          </article>
+          <article class="ex-cap" data-cap="inverse">
+            <p class="kicker">Stop 04 — Normalize & invert</p>
+            <h3>除以 √N，能量就對上了</h3>
+            <p>H 的每列長度是 √N。令 <strong>Q = H/√N</strong>，就有 <code>QᵀQ = I</code>。四點例子的 Q = H₄/2，輸出變成 <code>[3, 0, 1, 2]</code>。</p>
+            <p>輸入和輸出的平方和都是 <strong>14</strong>。Sylvester 矩陣也對稱，所以 Q² = I；再做一次相同的 Q，正好回到 <code>[3, 1, 0, 2]</code>。</p>
+            <div class="callout"><p class="note-title">不要混用兩種尺度</p><p>未正規化時 H(Hx) = Nx，反轉換要除以 N；正規化時 Q(Qx) = x。</p></div>
+          </article>
+          <article class="ex-cap" data-cap="spread">
+            <p class="kicker">Stop 05 — Why quantization uses it</p>
+            <h3>把一個尖峰，攤到多個分量</h3>
+            <p>八點訊號只有一個 8，其餘是 0。經 Q₈ 後，八個分量都變成 <strong>±8/√8 ≈ ±2.83</strong>。最大絕對值下降，平方和仍然是 64。</p>
+            <p>這是量化前換座標的直覺：讓少數極端值少一點機會撐大量化範圍。但<strong>固定 H 不保證每個輸入都變均勻</strong>；全 1 訊號反而會集中到第一項。</p>
+            <div class="callout callout-note"><p>QuIP# 等方法使用隨機符號 D 搭配 Q（例如 QDx）降低對齊的機會。轉換本身可逆；之後的取整才產生量化誤差，仍需配合模型與量化器設計。</p></div>
+          </article>
+        </div>
+        <dl class="ex-facts" data-facts></dl>
+      </aside>
+      <p class="ex-more" aria-hidden="true">同一個運算，換個尺度 <span>↓</span></p>
+    </div>
+  </section>
+</div>
+
+<footer class="hd-outro wrap">
+  <p class="kicker">§ Keep these three things</p>
+  <h2>矩陣是定義，butterfly 是算法</h2>
+  <div class="hd-takeaways">
+    <div><span>01 / BASIS</span><h3>只用 ±1 的正交圖樣</h3><p>y = Hx。每個係數是一個圖樣與訊號的內積；全 + 的那列讀出總和。</p></div>
+    <div><span>02 / COMPUTE</span><h3>把中間結果重複利用</h3><p>N = 2ᵏ 時，k 層 butterfly，每層 N 次加減；核心成本是 O(N log N)。</p></div>
+    <div><span>03 / SCALE</span><h3>Q = H / √N</h3><p>正規化後保持平方和。以本頁的對稱排列，再轉一次就回到原訊號。</p></div>
+  </div>
+  <details class="hd-calculation">
+    <summary>核對八點例子的每一層數字</summary>
+    <div class="hd-table-scroll"><table>
+      <thead><tr><th>階段</th><th>數值（自然順序）</th></tr></thead>
+      <tbody>
+        <tr><td>輸入</td><td>[3, 1, 0, 2, 0, 0, 0, 0]</td></tr>
+        <tr><td>間距 1</td><td>[4, 2, 2, −2, 0, 0, 0, 0]</td></tr>
+        <tr><td>間距 2</td><td>[6, 0, 2, 4, 0, 0, 0, 0]</td></tr>
+        <tr><td>間距 4</td><td>[6, 0, 2, 4, 6, 0, 2, 4]</td></tr>
+      </tbody>
+    </table></div>
+    <p>這些是示範輸入的精確計算，沒有套用正規化。動畫中的運算數、長條高度和能量都由同一組輸入即時計算。</p>
+  </details>
+  <div class="hd-sources">
+    <p class="kicker">§ Sources & next</p>
+    <ul>
+      <li><a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.hadamard.html" target="_blank" rel="noopener">SciPy · scipy.linalg.hadamard</a>：Sylvester 建構與矩陣排列。</li>
+      <li><a href="https://github.com/Dao-AILab/fast-hadamard-transform" target="_blank" rel="noopener">Dao-AILab · fast-hadamard-transform</a>：快速 Hadamard transform 的實作與 scale 介面。</li>
+      <li><a href="https://proceedings.mlr.press/v235/tseng24a.html" target="_blank" rel="noopener">QuIP# · ICML 2024</a>：隨機 Hadamard transform 在模型量化中的應用。</li>
+    </ul>
+    <p>繼續看量化：<a href="<%- url_for('/lab/kroquant/') %>">KroQuant 圖解</a> · <a href="<%- url_for('/lab/svdquant/') %>">SVDQuant 圖解</a>。或回到 <a href="<%- url_for('/notes/') %>">所有筆記</a>。</p>
+  </div>
+</footer>

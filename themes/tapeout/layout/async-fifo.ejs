@@ -1,0 +1,131 @@
+<header class="af-hero wrap">
+  <p class="kicker">§ Explainer — Clock domain crossing / 01</p>
+  <h1>Asynchronous FIFO<br>兩個時脈，怎麼<em>安全地</em>交接資料</h1>
+  <p class="af-lede">寫端跑 100 MHz、讀端跑 62.5 MHz，中間隔一塊 8 筆的 RAM。資料本身不用跨時脈：真正要跨過去的只有兩根指標。往下看指標為什麼要換成 Gray code、為什麼要過兩級 flip-flop，以及 full / empty 怎麼只靠比對 bit 就判斷出來。</p>
+  <dl class="af-meta">
+    <div><dt>Depth</dt><dd>8 筆，指標 4 bit</dd></div>
+    <div><dt>Clocks</dt><dd>wclk 10 ns ／ rclk 16 ns</dd></div>
+    <div><dt>Crossing</dt><dd>Gray code + 2-FF synchronizer</dd></div>
+  </dl>
+  <p class="af-hint">往下捲，或按「自動播放」。點段落可直接跳轉 ↓</p>
+</header>
+
+<div class="ex af" data-explainer>
+  <section class="ex-track">
+    <div class="ex-stage">
+      <svg class="explainer-world af-world" data-world role="img" aria-label="非同步 FIFO 動畫：左邊寫端、中間 8 筆 RAM、右邊讀端，上下兩條同步器把 Gray code 指標送到對面的時脈域，底部是兩條不同頻率的時脈。另有一段特寫比較二進位與 Gray code 指標在跨時脈取樣時的差別。完整數字列在各段說明與頁尾。"></svg>
+      <aside class="ex-panel" aria-label="動畫段落與說明">
+        <div class="ex-top">
+          <p class="ex-status"><i></i><span data-status>Overview</span></p>
+          <button type="button" class="ex-play" data-play aria-label="自動播放動畫"><span class="ex-play-icon" aria-hidden="true"></span><span data-play-label>自動播放</span></button>
+        </div>
+        <ol class="ex-stops">
+          <li><button type="button" data-stop="pointers"><span>01</span>指標<i></i></button></li>
+          <li><button type="button" data-stop="binary"><span>02</span>二進位<i></i></button></li>
+          <li><button type="button" data-stop="gray"><span>03</span>Gray<i></i></button></li>
+          <li><button type="button" data-stop="sync"><span>04</span>同步器<i></i></button></li>
+          <li><button type="button" data-stop="empty"><span>05</span>Empty<i></i></button></li>
+          <li><button type="button" data-stop="full"><span>06</span>Full<i></i></button></li>
+          <li><button type="button" data-stop="recap"><span>07</span>回顧<i></i></button></li>
+        </ol>
+        <div class="ex-caps">
+          <article class="ex-cap is-on" data-cap="intro">
+            <p class="kicker">Overview — Two clocks, one RAM</p>
+            <h3>寫端和讀端，各聽各的時脈</h3>
+            <p>左邊的寫端在每個 <code>wclk</code> 上升緣寫一筆，右邊的讀端在每個 <code>rclk</code> 上升緣讀一筆。中間是一塊雙埠 RAM，兩邊各用自己的時脈存取，資料不必跨時脈。</p>
+            <p>要跨過去的是<strong>指標</strong>：讀端得知道寫到哪了才知道有沒有東西可讀，寫端得知道讀到哪了才知道還有沒有空位。</p>
+            <div class="callout callout-note"><p>中間的儲存有兩個埠：寫埠只吃 wclk，讀埠只看讀位址（或吃 rclk），不是同一顆暫存器吃兩個時脈。深度小時通常用一排 flip-flop（register file，讀端是 mux）；深度大才用 two-port / dual-port SRAM macro。指標規則保證兩邊不會同時碰同一格。</p></div>
+          </article>
+          <article class="ex-cap" data-cap="pointers">
+            <p class="kicker">Stop 01 — Read & write pointers</p>
+            <h3>兩根指標繞著 RAM 轉</h3>
+            <p><code>wptr</code> 指向下一個要寫的格子，每寫一筆加一；<code>rptr</code> 指向下一個要讀的格子。走到第 7 格之後繞回第 0 格，是一個環狀緩衝區。</p>
+            <p>位址只要 3 bit，指標卻多留 <strong>1 個 bit</strong>：繞一圈就翻一次，等一下判斷「滿」會用到。兩根指標相等就是空，但 <code>wptr</code> 活在 wclk，讀端不能直接拿來比。</p>
+          </article>
+          <article class="ex-cap" data-cap="binary">
+            <p class="kicker">Stop 02 — Why not binary</p>
+            <h3>二進位指標：一次翻四個 bit</h3>
+            <p>指標從 7 變 8 是 <code>0111 → 1000</code>，四個 bit 同時要翻。實際上每個 bit 的線路延遲都不一樣，總會有先有後。</p>
+            <p>讀端的 <code>rclk</code> 跟寫端毫無關係，可能在任何時刻取樣。取在翻到一半的時候，會讀到 <strong>6、2、0</strong> 這種既不是舊值也不是新值的數字，讀端可能以為 FIFO 是空的，或算出一個不可能的筆數。</p>
+          </article>
+          <article class="ex-cap" data-cap="gray">
+            <p class="kicker">Stop 03 — Gray code</p>
+            <h3>Gray code：每次只翻一個 bit</h3>
+            <p>把指標換成 <code>g = b ^ (b &gt;&gt; 1)</code>，相鄰兩個數只差一個 bit：7 是 <code>0100</code>、8 是 <code>1100</code>，只有最高位要翻。</p>
+            <p>不管 rclk 在哪裡取樣，拿到的<strong>不是 7 就是 8</strong>。取到舊值只是晚一拍才看到新資料，不會看到錯的數字。這個性質要求指標每次只加一，所以 FIFO 深度要是 2 的次方，繞圈時也只翻一個 bit。</p>
+          </article>
+          <article class="ex-cap" data-cap="sync">
+            <p class="kicker">Stop 04 — 2-FF synchronizer</p>
+            <h3>過兩級 flip-flop 再用</h3>
+            <p>Gray code 保證值不會錯，但取樣的那顆 flip-flop 還是可能卡在 0 和 1 之間（亞穩態）。所以 <code>wgray</code> 先進 <code>rq1</code>、下一個 rclk 再進 <code>rq2</code>，給第一級整整一個週期穩定下來，讀端只用 <code>rq2_wptr</code>。</p>
+            <p>在 51 ns，rclk 的上升緣離 wgray 改變只有 1 ns，<code>rq1</code> 進入亞穩態（閃爍的 ????），最後落在舊值。讀端晚一拍才看到第 5 筆，但從來沒看錯。另一個方向的 <code>rgray</code> 也一樣，用 wclk 過兩級變成 <code>wq2_rptr</code>。</p>
+          </article>
+          <article class="ex-cap" data-cap="empty">
+            <p class="kicker">Stop 05 — Empty</p>
+            <h3>Empty：讀端自己的指標追上同步過來的寫指標</h3>
+            <p>讀端比的是 <code>rgray == rq2_wptr</code>，兩邊都在 rclk 時脈域。讀完第 5 筆，兩者相等，EMPTY 亮起，讀端停下來。</p>
+            <p>150 ns 寫端又開始寫，但新的 wptr 要過兩級同步器才到讀端：<strong>EMPTY 晚了好幾拍才熄</strong>，150 ns 寫進的資料 195 ns 才被讀出。這段時間 FIFO 其實有資料，讀端卻以為是空的；這種錯法是安全的，頂多慢一點，絕不會讀到還沒寫的格子。</p>
+          </article>
+          <article class="ex-cap" data-cap="full">
+            <p class="kicker">Stop 06 — Full</p>
+            <h3>Full：位址相同，但寫端多繞了一圈</h3>
+            <p>讀端暫停，寫端一路寫到 <code>wptr = 14</code>（<code>1110</code>）。讀指標停在 6（<code>0110</code>）：低 3 bit 都是 <code>110</code>，指向同一格；最高位不同，表示寫端多繞了一圈，<strong>8 格全滿</strong>。</p>
+            <p>換成 Gray code，「最高位不同」變成<strong>上兩個 bit 相反、其餘相同</strong>：<code>gray(14) = 1001</code>、<code>gray(6) = 0101</code>。寫端把 <code>wq2_rptr</code> 上兩 bit 反相當作比對目標，相等就亮 FULL、擋住寫入。讀端恢復讀取後，FULL 也要等同步器兩拍才熄，一樣是保守的錯法。</p>
+          </article>
+          <article class="ex-cap" data-cap="recap">
+            <p class="kicker">Stop 07 — Recap</p>
+            <h3>只有指標跨時脈，而且只跨 Gray code</h3>
+            <p>資料留在 RAM 裡不動，跨時脈的只有兩根 Gray code 指標，各過兩級 flip-flop。Empty 在讀端判斷、Full 在寫端判斷，都只用自己時脈域裡的訊號。</p>
+            <p>同步器讓每一邊看到的對方指標都是<strong>舊的</strong>，所以讀端低估資料、寫端低估空位：FIFO 可能慢一點，但永遠不會溢位或讀空。</p>
+          </article>
+        </div>
+        <dl class="ex-facts" data-facts></dl>
+      </aside>
+      <p class="ex-more" aria-hidden="true">繼續往下捲 <span>↓</span></p>
+    </div>
+  </section>
+</div>
+
+<footer class="af-outro wrap">
+  <p class="kicker">§ Keep these three things</p>
+  <h2>跨時脈的是指標，不是資料</h2>
+  <div class="af-takeaways">
+    <div><span>01 / GRAY</span><h3>一次只翻一個 bit</h3><p>二進位指標翻到一半被取樣會得到錯值；Gray code 取到的不是舊值就是新值。</p></div>
+    <div><span>02 / SYNC</span><h3>兩級 flip-flop</h3><p>第一級可能亞穩態，給它一個週期穩定；代價是對方的指標晚 2 拍才看到。</p></div>
+    <div><span>03 / FLAGS</span><h3>多一個 bit 分出空和滿</h3><p>Empty：<code>rgray == rq2_wptr</code>。Full：<code>wgray == {~wq2_rptr[3:2], wq2_rptr[1:0]}</code>。兩個旗標都偏保守。</p></div>
+  </div>
+  <details class="af-calculation">
+    <summary>動畫裡的模擬怎麼跑的</summary>
+    <p>wclk 週期 10 ns，上升緣在 10、20、30… ns；rclk 週期 16 ns，上升緣在 3、19、35… ns。寫端在 0–55 ns 與 145–345 ns 想寫、讀端在 200–300 ns 暫停，其餘時間只要不空就讀。每個上升緣依照下面的 RTL 更新暫存器，畫面上的指標、RAM、旗標和波形都從同一份逐拍紀錄取值。</p>
+    <p>取樣緣距離被取樣的訊號改變不到 2 ns 時，視為第一級 flip-flop 亞穩態（示意用的門檻，不是任何製程的實際 setup time），並假設它落在舊值。</p>
+    <div class="af-table-scroll"><table>
+      <thead><tr><th>時間</th><th>事件</th></tr></thead>
+      <tbody>
+        <tr><td>10–50 ns</td><td>寫入 D0–D4，wptr 0 → 5</td></tr>
+        <tr><td>51 ns</td><td>第一次讀；rq1 亞穩態，落在舊值</td></tr>
+        <tr><td>115 ns</td><td>讀完 D4，rptr = 5，EMPTY</td></tr>
+        <tr><td>150 → 195 ns</td><td>寫入 D5，經同步器後才讀出</td></tr>
+        <tr><td>230 ns</td><td>wptr = 14、wq2_rptr = 6，FULL</td></tr>
+        <tr><td>307 → 330 ns</td><td>讀端恢復，FULL 兩拍後才熄、寫端繼續</td></tr>
+      </tbody>
+    </table></div>
+<pre><code>// 寫端（wclk）
+wbin_next  = wbin + (winc &amp; ~wfull);
+wgray_next = (wbin_next &gt;&gt; 1) ^ wbin_next;
+{wq2_rptr, wq1_rptr} &lt;= {wq1_rptr, rgray};
+wfull = (wgray == {~wq2_rptr[3:2], wq2_rptr[1:0]});
+
+// 讀端（rclk）
+rbin_next  = rbin + (rinc &amp; ~rempty);
+{rq2_wptr, rq1_wptr} &lt;= {rq1_wptr, wgray};
+rempty = (rgray == rq2_wptr);</code></pre>
+  </details>
+  <div class="af-sources">
+    <p class="kicker">§ Sources & next</p>
+    <ul>
+      <li><a href="http://www.sunburst-design.com/papers/CummingsSNUG2002SJ_FIFO1.pdf" target="_blank" rel="noopener">Clifford E. Cummings · Simulation and Synthesis Techniques for Asynchronous FIFO Design（SNUG 2002）</a>：Gray code 指標、兩級同步器與 full / empty 的寫法。本頁的旗標用組合邏輯比對現在的指標，原文是比對下一拍的指標再打一級暫存器，概念相同。</li>
+      <li><a href="http://www.sunburst-design.com/papers/CummingsSNUG2008Boston_CDC.pdf" target="_blank" rel="noopener">Clifford E. Cummings · Clock Domain Crossing (CDC) Design &amp; Verification Techniques（SNUG 2008）</a>：亞穩態與多 bit 訊號跨時脈的問題。</li>
+    </ul>
+    <p>回到 <a href="<%- url_for('/notes/') %>">所有筆記</a>。</p>
+  </div>
+</footer>

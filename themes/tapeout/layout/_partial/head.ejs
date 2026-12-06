@@ -77,7 +77,11 @@
 <% if (page.layout === 'rope') { %><%- css('css/rope') %><% } %>
 <% if (page.layout === 'cfg') { %><%- css('css/cfg') %><% } %>
 <% if (page.layout === 'lora') { %><%- css('css/lora') %><% } %>
+<% if (page.layout === 'hadamard') { %><%- css('css/explainer') %><%- css('css/hadamard') %><% } %>
+<% if (page.layout === 'async-fifo') { %><%- css('css/explainer') %><%- css('css/async-fifo') %><% } %>
 <% if (page.layout === 'uncertainty') { %><%- css('css/explainer') %><%- css('css/uncertainty') %><% } %>
+<% if (page.layout === 'dataflow') { %><%- css('css/explainer') %><%- css('css/dataflow') %><% } %>
+<% if (page.layout === 'ecsq') { %><%- css('css/explainer') %><%- css('css/ecsq') %><% } %>
 <% if (page.layout === 'uncertainty-derivation') { %><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:wght@400;600&display=swap"><%- css('katex/katex.min') %><%- css('css/mathwalk') %><%- css('css/uncertainty-derivation') %><% } %>
 <% if (page.layout === 'ddpm-forward') { %><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:wght@400;600&display=swap"><%- css('katex/katex.min') %><%- css('css/mathwalk') %><%- css('css/ddpm-forward') %><% } %>
 <% if (page.layout === 'translation-derivation') { %><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:wght@400;600&display=swap"><%- css('katex/katex.min') %><%- css('css/mathwalk') %><%- css('css/translation-derivation') %><% } %>
