@@ -1,0 +1,175 @@
+<%
+  // 電子學（二）（AIC）的捲動導覽（js/aic-tour.js），版型同 /lab/iclab/、/lab/vlsi/：黑底，一拍一句大標，畫面在正中間換。
+  // 貫穿全頁的例子是 HW4 的兩級 op amp：每一站學到的東西，最後都是它的一塊。
+  // 每一拍寫成下面的 <article data-beat>，沒有 JS 時就是依序排好的內容；
+  // data-w 是這一拍佔多少捲動距離，data-ch 是章節，data-scene 是用哪個畫面，data-finale 是最後拉遠的那一拍。
+  // NOTES 是筆記入口：[網址, 短標題, 小標]，完整標題直接取自筆記。
+  var NOTES = {
+    hub:     ['/notes/aic/', '筆記總覽'],
+    mos:     ['/notes/aic-mos/', 'MOS 元件'],
+    hspice:  ['/notes/aic-mos/', '手算和 HSPICE'],
+    stage:   ['/notes/aic-single-stage/', '單級放大器'],
+    freq:    ['/notes/aic-frequency-response/', '頻率響應'],
+    miller:  ['/notes/aic-frequency-response/', 'Miller 效應'],
+    mirror:  ['/notes/aic-current-mirror-cascode/', '電流鏡'],
+    cascode: ['/notes/aic-current-mirror-cascode/', 'Cascode'],
+    diff:    ['/notes/aic-differential-pair/', '差動放大器'],
+    opamp:   ['/notes/aic-opamp/', 'Op amp'],
+    fb:      ['/notes/aic-feedback/', '回授'],
+    stab:    ['/notes/aic-stability/', '穩定度與補償'],
+    hw0:     ['/notes/aic-hw0/', 'HW0 量 MOS 參數', 'HW0'],
+    hw1:     ['/notes/aic-hw1/', 'HW1 單級放大器', 'HW1'],
+    hw2:     ['/notes/aic-hw2/', 'HW2 差動對與 op amp', 'HW2'],
+    hw3:     ['/notes/aic-hw3/', 'HW3 TIA 與回授', 'HW3'],
+    hw4:     ['/notes/aic-hw4/', 'HW4 兩級 op amp', 'HW4'],
+    e1:      ['/notes/electronics/', '電子學（一）'],
+    vlsi:    ['/lab/vlsi/', 'VLSI 的動畫導覽']
+  };
+  // 筆記的 path 開頭有 /（obsidian.js 的 permalink），lab 頁的沒有，所以比對前兩邊都去掉頭尾的 /
+  function trim(s) { return String(s || '').replace(/^\/+|\/+$/g, ''); }
+  var byPath = {}, count = 0;
+  site.posts.forEach(function (p) {
+    byPath[trim(p.path)] = p;
+    if (trim(p.path) !== 'notes/aic' && (p.tags ? p.tags.map(function (t) { return t.name; }) : []).indexOf('AIC') > -1) count++;
+  });
+  site.pages.forEach(function (p) { byPath[trim(p.path).replace(/\/?index\.html$/, '')] = p; });
+  var notes = {};
+  Object.keys(NOTES).forEach(function (k) {
+    var n = NOTES[k], post = byPath[trim(n[0])];
+    notes[k] = { href: url_for(n[0]), title: post ? post.title : n[1], short: n[1], kind: n[2] || 'NOTE' };
+  });
+  function attr(s) { return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); }
+  function reads(keys) {
+    return '<p class="at-reads"><span>讀筆記</span>' + keys.map(function (k) {
+      var n = notes[k];
+      return '<a href="' + n.href + '" title="' + attr(n.title) + '">' + attr(n.short) + '</a>';
+    }).join('') + '</p>';
+  }
+%>
+<div class="at" data-at>
+  <header class="at-hero">
+    <p class="at-kick">電子學（二） · EE2260 · 清大電機</p>
+    <h1 class="at-title">一顆電晶體，<br><span>疊成</span>一顆 op amp。</h1>
+    <p class="at-lede">電子學（二）教的其實是類比積體電路：從一顆 MOS 的小訊號模型出發，組出單級放大器、電流鏡、差動對，再用回授和補償讓它穩定，最後是 HW4 的兩級 op amp。每一站都接到那一站的筆記。</p>
+    <p class="at-skip"><a href="<%- notes.hub.href %>">直接看筆記總覽（<%= count %> 篇）→</a></p>
+    <p class="at-cue" aria-hidden="true">Scroll</p>
+  </header>
+
+  <section class="at-track">
+    <div class="at-stage">
+      <div class="at-viz"><svg class="at-world" data-world viewBox="-40 -30 680 470" role="img" aria-label="電子學（二）的動畫：MOS 的 I–V 曲線與小訊號模型、square law 和 HSPICE 的對照、common source 的轉移曲線、三種單級放大器、節點的 RC 與 pole、電流鏡在不同 corner 的偏壓、cascode 的輸出阻抗與 headroom、差動對的電流分配、op amp 的 gain error、回授前後的頻率響應、不同 phase margin 的 step response、HW4 兩級 op amp 的電路，以及 Miller 補償把兩個 pole 拆開"></svg></div>
+      <div class="at-beats">
+      <article class="at-beat" data-beat="mos" data-scene="mos" data-w="1.2" data-ch="0">
+        <header class="at-head"><p class="at-kick">01 — MOS · HW0</p><h2>類比電路把電晶體當<em>水龍頭</em>。</h2></header>
+        <div class="at-cap"><p>數位電路只在乎 gate 讓它開或關；類比電路在乎流出多少電流，以及電流對 gate 電壓有多敏感，也就是 <code>g<sub>m</sub></code>。偏壓在 saturation 的 MOS，就是一個受 V<sub>GS</sub> 控制的電流源。</p><%- reads(['mos', 'hw0']) %></div>
+      </article>
+      <article class="at-beat" data-beat="spice" data-scene="spice" data-w="1.2" data-ch="0">
+        <header class="at-head"><p class="at-kick">02 — HSPICE · HW1</p><h2>電流差了 10 倍，<em>增益卻算得準</em>。</h2></header>
+        <div class="at-cap"><p>SPICE 只是一台計算機。V<sub>ov</sub> 只有 17.5 mV 時，square law 算出 1.94 µA，模擬是 19.1 µA；可是拿 <code>.op</code> 讀出的 g<sub>m</sub>、r<sub>o</sub> 手算增益，17.84 對 18.07。</p><%- reads(['hw1', 'hspice']) %></div>
+      </article>
+      <article class="at-beat" data-beat="cs" data-scene="cs" data-w="1.25" data-ch="1">
+        <header class="at-head"><p class="at-kick">03 — Common source · HW1</p><h2>增益，就是<em>轉導 × 輸出阻抗</em>。</h2></header>
+        <div class="at-cap"><p>V<sub>in</sub> 改變電流，電流流過負載變成電壓。HW1 用一顆 PMOS 當電流源負載，小訊號電阻很大、壓降卻只要一個 V<sub>ov</sub>：<code>59 µS × (16.89 MΩ ∥ 2.56 MΩ) ≈ 131.6</code>，模擬是 131.5。</p><%- reads(['stage', 'hw1', 'mos']) %></div>
+      </article>
+      <article class="at-beat" data-beat="ports" data-scene="ports" data-w="1.2" data-ch="1">
+        <header class="at-head"><p class="at-kick">04 — CS · CG · CD · HW1</p><h2>看進三個端點，<em>三種阻抗</em>。</h2></header>
+        <div class="at-cap"><p>看進 gate 是無限大，看進 source 大約 1/g<sub>m</sub>，看進 drain 是 r<sub>o</sub>。HW1 的三題就是三種接法：CS 的增益 131.5，CG 的輸入阻抗只有 3.19 kΩ，source follower 的增益 0.954、輸出阻抗 4.28 kΩ。</p><%- reads(['stage', 'hw1']) %></div>
+      </article>
+      <article class="at-beat" data-beat="pole" data-scene="pole" data-w="1.2" data-ch="1">
+        <header class="at-head"><p class="at-kick">05 — Frequency response · HW2</p><h2>每個節點，<em>都是一個 pole</em>。</h2></header>
+        <div class="at-cap"><p>節點看到的電阻乘上節點上的總電容，倒數就是 pole。HW2 差動對的輸出是 206 kΩ × 14.1 fF，算出 55.4 MHz、模擬 57.6 MHz；只算外掛的 10 fF，就差了 34%。</p><%- reads(['freq', 'hw2']) %></div>
+      </article>
+      <article class="at-beat" data-beat="mirror" data-scene="mirror" data-w="1.2" data-ch="2">
+        <header class="at-head"><p class="at-kick">06 — Current mirror · HW4</p><h2>用電流偏壓，<em>不怕製程飄</em>。</h2></header>
+        <div class="at-cap"><p>電流對 V<sub>ov</sub> 是平方關係，V<sub>th</sub> 飄幾十 mV，電流就差很多。先做一個準的 I<sub>ref</sub>，再用 diode-connected 的電晶體複製：HW4 的偏壓在 SS 自動升到 586 mV、FF 降到 455 mV。</p><%- reads(['mirror', 'hw4']) %></div>
+      </article>
+      <article class="at-beat" data-beat="cascode" data-scene="cascode" data-w="1.2" data-ch="2">
+        <header class="at-head"><p class="at-kick">07 — Cascode · HW2</p><h2>疊一顆上去，輸出阻抗<em>放大 g<sub>m</sub>r<sub>o</sub> 倍</em>。</h2></header>
+        <div class="at-cap"><p>CG 疊在 CS 上，M1 的 r<sub>o</sub> 變成 M2 的 degeneration 電阻，看進去是 <code>g<sub>m2</sub>r<sub>o2</sub> · r<sub>o1</sub></code>。代價是 headroom：每多疊一顆，1.8 V 裡就要多留一個 V<sub>ov</sub>。</p><%- reads(['cascode', 'hw0', 'hw2']) %></div>
+      </article>
+      <article class="at-beat" data-beat="diff" data-scene="diff" data-w="1.25" data-ch="2">
+        <header class="at-head"><p class="at-kick">08 — Differential pair · HW2</p><h2>只放大<em>兩條線的差</em>。</h2></header>
+        <div class="at-cap"><p>Tail current 把兩邊電流的總和固定住：共模輸入時 P 點跟著動，電流不變；差模輸入時 P 點不動，電流在兩邊之間重新分配。CMRR 是 <code>1 + 2g<sub>m</sub>R<sub>SS</sub></code>，tail 的輸出阻抗越大越好。</p><%- reads(['diff', 'hw2']) %></div>
+      </article>
+      <article class="at-beat" data-beat="gain" data-scene="gain" data-w="1.2" data-ch="3">
+        <header class="at-head"><p class="at-kick">09 — Op amp · HW2</p><h2>誤差要小於 1%，增益要 <em>60 dB</em>。</h2></header>
+        <div class="at-cap"><p>負回授加上很大的增益，兩個輸入端就 virtual short，closed-loop gain 只由電阻決定。HW2 把增益 10 的放大器接在 20、40、60 dB 的 op amp 上，誤差從 50% 降到 0.99%。</p><%- reads(['opamp', 'hw2']) %></div>
+      </article>
+      <article class="at-beat" data-beat="fb" data-scene="fb" data-w="1.25" data-ch="3">
+        <header class="at-head"><p class="at-kick">10 — Feedback · HW3</p><h2>回授是<em>用增益換</em>頻寬。</h2></header>
+        <div class="at-cap"><p>Closed-loop gain 是 <code>A / (1 + AK)</code>，AK 夠大時只剩 1/K。HW3 的 TIA 接上 50 kΩ 的 R<sub>F</sub>：轉阻增益從 125 dBΩ 降到 93.5 dBΩ，頻寬從 162 Hz 變成 3.1 kHz，輸入阻抗小了 40 倍、輸出阻抗小了 19 倍。</p><%- reads(['fb', 'hw3']) %></div>
+      </article>
+      <article class="at-beat" data-beat="pm" data-scene="pm" data-w="1.2" data-ch="3">
+        <header class="at-head"><p class="at-kick">11 — Stability · HW4</p><h2>Phase margin 不夠，<em>輸出就會晃</em>。</h2></header>
+        <div class="at-cap"><p>每個 pole 最多帶來 −90° 的相位，迴路轉到 −180° 時負回授就變成正回授。Phase margin 45° 的 step response 有 16% 的 overshoot，60° 剩 6%，所以第二個 pole 要放在 unity-gain frequency 的幾倍以外。</p><%- reads(['stab', 'fb']) %></div>
+      </article>
+      <article class="at-beat" data-beat="opamp" data-scene="opamp" data-w="1.3" data-ch="4">
+        <header class="at-head"><p class="at-kick">12 — Two-stage op amp · HW4</p><h2>差動對再接一顆 CS，<em>增益破千</em>。</h2></header>
+        <div class="at-cap"><p>HW4 的第一級是差動對，兩顆 1 GΩ 的 R<sub>sen</sub> 把輸出共模回授到 PMOS 負載；第二級是一顆 PMOS CS，偏壓全部由電流鏡給。單邊 42 倍乘上 25.8 倍，1087 V/V，也就是 60.7 dB。</p><%- reads(['hw4', 'diff', 'stage']) %></div>
+      </article>
+      <article class="at-beat" data-beat="split" data-scene="split" data-w="1.3" data-ch="4">
+        <header class="at-head"><p class="at-kick">13 — Miller compensation · HW4</p><h2>一顆 0.315 pF，<em>把兩個 pole 拆開</em>。</h2></header>
+        <div class="at-cap"><p>C<sub>c</sub> 跨在第二級兩端，被 Miller 效應放大：第一個 pole 從 131 kHz 推到 6.23 kHz，第二個從 2.65 MHz 推到 17.6 MHz，跑到 unity-gain frequency 的將近 3 倍外，phase margin 65.9°。</p><%- reads(['stab', 'miller', 'hw4']) %></div>
+      </article>
+      <article class="at-beat at-final" data-beat="final" data-scene="opamp" data-finale data-w="1.1" data-ch="4">
+        <header class="at-head"><p class="at-kick">AIC · EE2260</p><h2>這就是電子學（二）的<em>一學期</em>。</h2></header>
+        <div class="at-cap">
+          <p>HW4 的兩級 op amp 用上整學期的每一站：CS、電流鏡、差動對、回授和 Miller 補償。增益 60.7 dB、頻寬 6.2 kHz、phase margin 65.9°，功率 39.2 µW。</p>
+          <p class="at-cta"><a class="at-btn is-pri" href="<%- notes.hub.href %>">看全部 <%= count %> 篇筆記 →</a><a class="at-btn" href="<%- notes.hw4.href %>">HW4：兩級 op amp</a></p>
+        </div>
+      </article>
+      </div>
+      <nav class="at-rail" data-rail data-names="Device|Stage|Blocks|Feedback|Op amp" aria-label="章節"></nav>
+      <button type="button" class="at-play" data-play aria-label="自動播放"><span class="at-play-icon" aria-hidden="true"></span><span data-play-label>Auto-play</span></button>
+    </div>
+  </section>
+
+  <section class="at-outro wrap">
+    <p class="kicker">§ Summary</p>
+    <h2>三件事</h2>
+    <ol class="at-take">
+      <li><b>增益 = 轉導 × 輸出阻抗。</b>CS 的 <code>g<sub>m</sub>(r<sub>on</sub> ∥ r<sub>op</sub>)</code>、cascode 的 <code>g<sub>m1</sub>g<sub>m2</sub>r<sub>o1</sub>r<sub>o2</sub></code>、兩級 op amp 的 <code>(g<sub>m1</sub>/2)·g<sub>m2</sub>R<sub>1</sub>R<sub>2</sub></code>，都是同一個式子。想要增益就把輸出阻抗拉高，代價是 headroom。</li>
+      <li><b>每個節點都是一個 pole。</b>節點的 R × C 決定頻寬，高增益的節點偏偏都是高阻抗節點。回授把頻寬拉寬、阻抗變理想，換來的代價是穩定度，要用 phase margin 檢查、用 Miller 補償把 pole 拆開。</li>
+      <li><b>手算是起點，模擬是驗證。</b>0.18 µm 的電晶體不太照 square law 走，電流可以差 10 倍；但從 <code>.op</code> 讀出 g<sub>m</sub>、g<sub>ds</sub> 再手算，增益和 pole 的誤差通常在幾 % 以內。</li>
+    </ol>
+
+    <div class="table-wrap">
+      <table class="at-table">
+        <caption>課程內容（取自筆記總覽）</caption>
+        <thead><tr><th>主題</th><th>內容</th><th>作業</th><th>這頁的哪一站</th></tr></thead>
+        <tbody>
+          <tr><td><a href="<%- notes.mos.href %>">MOS 元件</a></td><td>操作區、square law、小訊號模型、channel-length modulation、body effect</td><td><a href="<%- notes.hw0.href %>">HW0</a></td><td>01–02 MOS</td></tr>
+          <tr><td><a href="<%- notes.stage.href %>">單級放大器</a></td><td>CS、CG、CD 三種接法，電阻、電流源、diode-connected 三種負載</td><td><a href="<%- notes.hw1.href %>">HW1</a></td><td>03–04 Stage</td></tr>
+          <tr><td><a href="<%- notes.freq.href %>">頻率響應</a></td><td>Bode plot、pole 與 zero、Miller 效應、各級的高頻響應</td><td><a href="<%- notes.hw2.href %>">HW2</a> Part 3</td><td>05 Freq</td></tr>
+          <tr><td><a href="<%- notes.mirror.href %>">電流鏡與 cascode</a></td><td>複製電流、拉高輸出阻抗、headroom</td><td><a href="<%- notes.hw2.href %>">HW2</a> Part 2、<a href="<%- notes.hw4.href %>">HW4</a></td><td>06–07 Mirror</td></tr>
+          <tr><td><a href="<%- notes.diff.href %>">差動放大器</a></td><td>共模與差模、半電路、CMRR、主動負載</td><td><a href="<%- notes.hw2.href %>">HW2</a> Part 1</td><td>08 Diff pair</td></tr>
+          <tr><td><a href="<%- notes.opamp.href %>">Op amp</a></td><td>virtual short、反相與非反相放大器、有限增益的誤差</td><td><a href="<%- notes.hw2.href %>">HW2</a> Part 4</td><td>09 Op amp</td></tr>
+          <tr><td><a href="<%- notes.fb.href %>">回授</a></td><td>回授的好處、四種放大器、loading 與拆迴路</td><td><a href="<%- notes.hw3.href %>">HW3</a></td><td>10 Feedback</td></tr>
+          <tr><td><a href="<%- notes.stab.href %>">穩定度與補償</a></td><td>phase margin、Miller 補償與 pole splitting</td><td><a href="<%- notes.hw4.href %>">HW4</a></td><td>11 Stability · 13 Miller</td></tr>
+          <tr><td>最後一份作業</td><td>兩級 op amp、local CMFB、電流鏡偏壓、Miller 補償</td><td><a href="<%- notes.hw4.href %>">HW4</a></td><td>12–13 Op amp</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="at-cols">
+      <div>
+        <h3>這頁連到的筆記</h3>
+        <ul>
+          <li>元件與單級電路：<a href="<%- notes.mos.href %>">MOS 元件</a>、<a href="<%- notes.stage.href %>">單級放大器</a>、<a href="<%- notes.freq.href %>">頻率響應</a></li>
+          <li>多顆電晶體的電路：<a href="<%- notes.mirror.href %>">電流鏡與 cascode</a>、<a href="<%- notes.diff.href %>">差動放大器</a>、<a href="<%- notes.opamp.href %>">Op amp</a></li>
+          <li>回授：<a href="<%- notes.fb.href %>">回授</a>、<a href="<%- notes.stab.href %>">穩定度與補償</a></li>
+          <li>作業：<a href="<%- notes.hw0.href %>">HW0</a>、<a href="<%- notes.hw1.href %>">HW1</a>、<a href="<%- notes.hw2.href %>">HW2</a>、<a href="<%- notes.hw3.href %>">HW3</a>、<a href="<%- notes.hw4.href %>">HW4</a></li>
+          <li>前一門課是<a href="<%- notes.e1.href %>">電子學（一）</a>；同一學期的<a href="<%- notes.vlsi.href %>">積體電路設計導論</a>把 MOS 當開關，看的是另一面</li>
+        </ul>
+      </div>
+      <div>
+        <h3>資料來源與畫面怎麼來的</h3>
+        <ul>
+          <li>數字都取自上面的筆記：HW1 的增益和 square law 的對照、HW2 的頻寬和 gain error、HW3 TIA 的 open loop 與 closed loop、HW4 的三個 corner、pole 位置和 phase margin。</li>
+          <li>I–V 曲線、轉移曲線和差動對的電流是照 square law 畫的示意圖；Bode plot 用筆記上的 DC 增益和 pole、zero 位置照一階、二階模型畫；step response 是兩個 pole 的模型，ω<sub>p2</sub>/ω<sub>u</sub> 取 1、1.7、4。</li>
+          <li>Cascode 的 headroom 長條每顆電晶體取 0.2 V，是示意；補償前的 phase margin 約 8° 是用表上的 pole、zero 估的，筆記只寫了「很差」。電路圖只保留連接關係，HW4 在 V<sub>on1</sub> 那邊複製的第二級沒有畫。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
