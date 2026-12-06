@@ -1,0 +1,211 @@
+<header class="mw-hero wrap mw-up">
+  <p class="kicker">§ Walkthrough — 量子力學 / 對稱</p>
+  <h1>照一下鏡子<br>宇稱什麼時候<em>守恆</em></h1>
+  <p class="mw-lede">平移和時間平移是連續的，宇稱不是：它把每個點送到對面，$x \to -x$，做兩次就回到原處。Shankar §11.4 從這一句定義推出宇稱只有 $\pm 1$ 兩個值、$X$ 和 $P$ 都變號、位能左右對稱時 $[\Pi, H] = 0$，最後看 ${}^{60}\mathrm{Co}$ 的 $\beta$ 衰變怎麼證明自然界分得出左右。這一頁把這段推一次。右邊一次只放一個式子，上面小字是它從哪一式來；講到哪一項，那一項就變色或推近，底下標出它的意思和代入的數字。</p>
+  <dl class="mw-meta">
+    <div><dt>出處</dt><dd>Shankar, <i>Principles of QM</i>, §11.4</dd></div>
+    <div><dt>代入</dt><dd>對稱的井、偏一邊的井、${}^{60}\mathrm{Co}$ 的 $\beta$ 衰變</dd></div>
+    <div><dt>單位</dt><dd>$\hbar = m = \omega = 1$</dd></div>
+  </dl>
+  <p class="mw-hint">往下捲 ↓<button class="hero-play" type="button" data-play-hero hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg>自動播放</button></p>
+</header>
+
+<div class="mw" data-mw>
+  <div class="mw-text">
+    <nav class="rail" aria-label="播放與章節">
+      <div class="rail-row">
+        <div class="player" data-player data-l-idle="自動播放" data-l-run="暫停" data-l-done="重播">
+          <button class="pl-btn" type="button" data-play><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg><span data-play-label>自動播放</span></button>
+          <span class="pl-spd" role="group" aria-label="播放速度"><button type="button" data-spd="0.5">0.5×</button><button type="button" data-spd="1">1×</button><button type="button" data-spd="1.5">1.5×</button><button type="button" data-spd="2">2×</button></span>
+        </div>
+        <span class="rail-c" data-hud-c></span>
+      </div>
+      <ol class="chaps" data-chaps></ol>
+    </nav>
+
+    <!-- notes that need math: a step's note '#id' copies this span's rendered HTML -->
+    <div class="mw-src" hidden>
+      <span data-note="n-m">原本在 $-x$ 的，現在在 $x$</span>
+      <span data-note="n-odd">$X$ 是奇的</span>
+      <span data-note="n-k">$(-P)^2 = P^2$：不變</span>
+      <span data-note="s-mom">代進 $\langle x|p\rangle = e^{ipx/\hbar}/\sqrt{2\pi\hbar}$</span>
+      <span data-note="s-evo">$U(t) = e^{-iHt/\hbar}$ 是 $H$ 的函數</span>
+      <span data-note="s-mn">換成兩個態，宇稱 $(-1)^m$、$(-1)^n$</span>
+      <span data-note="s-sel">夾在宇稱本徵態中間，插入 $\Pi^\dagger\Pi = I$</span>
+    </div>
+
+    <section class="step" data-step="overview"><div class="step-in">
+      <p class="kicker">00 · 概觀</p>
+      <h2>一整面黑板</h2>
+      <p>右邊是整段推導，15 行。先定義宇稱，看它怎麼翻波函數 <i class="mr ch" data-ch="def">01</i>；從 $\Pi^2 = I$ 推出它是厄米的，本徵值只有 $\pm 1$ <i class="mr ch" data-ch="eig">02</i>。接著看 $X$、$P$ 被翻之後怎麼變 <i class="mr ch" data-ch="ops">03</i>，位能左右對稱時 $[\Pi, H] = 0$，宇稱守恆 <i class="mr ch" data-ch="cons">04</i>，由此得到選擇定則 <i class="mr ch" data-ch="sel">05</i>。最後是 1957 年的鈷 60 實驗：弱作用不守宇稱 <i class="mr ch" data-ch="wu">06</i>。</p>
+      <p>三個例子：A 是對稱的井 $V = x^2/2$，波包從 $x = 1$ 帶著動量 $0.8$ 出發；B 是偏一邊的井 $V = (x-1)^2/2$，波包從 $x = 0$ 靜止出發，一開始是偶函數；C 是鈷 60，極化 $P = 0.6$、電子速度 $v/c = 0.6$。最後代進黑板 <i class="mr ch" data-ch="run">07</i>：B 從第 9 行開始一路出事，C 卡在最後一行。</p>
+      <div data-board>$$\begin{aligned}
+\T{r1}{\Pi\,|x\rangle} &\T{r1}{{} = |{-x}\rangle} \\
+\T{r2}{\langle x|\Pi|\psi\rangle} &\T{r2}{{} = \psi(-x)} \\
+\T{r3}{\Pi^2} &\T{r3}{{} = I} \\[8pt]
+\T{r4}{\Pi} &\T{r4}{{} = \Pi^{-1} = \Pi^\dagger} \\
+\T{r5}{\Pi\,|\psi_\pm\rangle} &\T{r5}{{} = \pm|\psi_\pm\rangle} \\[8pt]
+\T{r6}{\Pi\,|p\rangle} &\T{r6}{{} = |{-p}\rangle} \\
+\T{r7}{\Pi^\dagger X\,\Pi} &\T{r7}{{} = -X} \\
+\T{r8}{\Pi^\dagger P\,\Pi} &\T{r8}{{} = -P} \\[8pt]
+\T{r9}{\Pi^\dagger H(X, P)\,\Pi} &\T{r9}{{} = H(-X, -P)} \\
+\T{r10}{[\Pi, H]} &\T{r10}{{} = 0} \\
+\T{r11}{\Pi\,U(t)} &\T{r11}{{} = U(t)\,\Pi} \\[8pt]
+\T{r12}{\langle\psi_\pm|X|\psi_\pm\rangle} &\T{r12}{{} = 0} \\
+\T{r13}{\langle m|X|n\rangle} &\T{r13}{{} = 0 \ \text{ if } (-1)^{m+n} = 1} \\[8pt]
+\T{r14}{{}^{60}\mathrm{Co}} &\T{r14}{{} \to {}^{60}\mathrm{Ni} + e^- + \bar\nu} \\
+\T{r15}{W(\theta)} &\T{r15}{{} = 1 + A\,P\,(v/c)\cos\theta}
+\end{aligned}$$</div>
+    </div></section>
+
+    <section class="step" data-step="def"><div class="step-in">
+      <p class="kicker">01 · 定義</p>
+      <h2>宇稱：把 x 送到 −x</h2>
+      <p>古典力學裡，宇稱把粒子對原點反射：$x \to -x$，$p \to -p$。量子力學照這個樣子定義宇稱算符 $\Pi$：作用在位置本徵態上，$|x\rangle$ 變成 $|{-x}\rangle$。$|x\rangle$ 是一組完備基底，所以這一行就把 $\Pi$ 定義完了。</p>
+      <p>例子 A 的波包峰在 $x = 1$，翻完峰在 $-1$。</p>
+      <div data-eq="def">$$\T{P}{\Pi}\,\T{x}{|x\rangle} = \T{mx}{|{-x}\rangle}$$</div>
+    </div></section>
+
+    <section class="step" data-step="wave"><div class="step-in">
+      <p class="kicker">01 · 定義</p>
+      <h2>波函數怎麼翻：ψ(−x)</h2>
+      <p>把 $|\psi\rangle$ 用 $|x\rangle$ 展開，$\Pi$ 把每個 $|x\rangle$ 換成 $|{-x}\rangle$；換變數 $x' = -x$，係數就變成 $\psi(-x')$。所以 $\Pi|\psi\rangle$ 的波函數是 $\psi(-x)$，原來的鏡像。</p>
+      <p>往下捲，A 的波包翻過原點。$|\psi|^2$ 的峰從 $1$ 到 $-1$；實部的波紋本來往右走，翻完往左走，所以 $\langle P\rangle$ 從 $0.80$ 變成 $-0.80$。</p>
+      <div data-eq="wave">$$\Pi|\psi\rangle = \int dx\,|{-x}\rangle\langle x|\psi\rangle = \int dx'\,|x'\rangle\,\T{m}{\psi(-x')}$$</div>
+    </div></section>
+
+    <section class="step" data-step="sq"><div class="step-in">
+      <p class="kicker">01 · 定義</p>
+      <h2>翻兩次：Π² = I</h2>
+      <p>再翻一次，$|{-x}\rangle$ 變回 $|x\rangle$。對整組基底都成立，所以 $\Pi^2 = I$。這是宇稱跟平移最大的不同：兩次平移 $\varepsilon$ 是平移 $2\varepsilon$，永遠回不到原處；兩次宇稱就回到原處。</p>
+      <p>例子 A 翻兩次，峰又回到 $x = 1$，$\langle P\rangle$ 又是 $0.80$。</p>
+      <div data-eq="sq">$$\Pi^2|x\rangle = \Pi\,|{-x}\rangle = |x\rangle \quad\Longrightarrow\quad \T{sq}{\Pi^2 = I}$$</div>
+    </div></section>
+
+    <section class="step" data-step="herm"><div class="step-in">
+      <p class="kicker">02 · 本徵值</p>
+      <h2>Π 既么正又厄米</h2>
+      <p>$\Pi^2 = I$ 說 $\Pi$ 是自己的反算符。$\Pi$ 把正交歸一的 $|x\rangle$ 送到正交歸一的 $|{-x}\rangle$，所以是么正的，$\Pi^\dagger = \Pi^{-1}$。兩個合起來，$\Pi^\dagger = \Pi$：宇稱是厄米的，是一個可以量的物理量。平移算符 $T(\varepsilon)$ 么正但不厄米，這裡又不一樣。</p>
+      <p>例子 A 和 B 翻完，總機率都還是 $1.000$。</p>
+      <div data-eq="herm">$$\Pi = \T{inv}{\Pi^{-1}} = \T{dag}{\Pi^\dagger}$$</div>
+    </div></section>
+
+    <section class="step" data-step="eig"><div class="step-in">
+      <p class="kicker">02 · 本徵值</p>
+      <h2>本徵值只有 ±1</h2>
+      <p>設 $\Pi|\psi\rangle = \lambda|\psi\rangle$，再作用一次得到 $\lambda^2|\psi\rangle$，又要等於 $\Pi^2|\psi\rangle = |\psi\rangle$，所以 $\lambda^2 = 1$。$\Pi$ 是厄米的，$\lambda$ 是實數，只剩 $+1$ 和 $-1$：本徵值 $+1$ 的是偶函數，$-1$ 的是奇函數。</p>
+      <p>例子 B 一開始是以原點為中心的高斯，偶函數，宇稱 $+1$。A 偏在 $x = 1$，不是本徵態。</p>
+      <div data-eq="eig">$$\Pi|\psi\rangle = \lambda|\psi\rangle \;\Rightarrow\; \lambda^2 = 1 \;\Rightarrow\; \T{pm}{\lambda = \pm 1}$$</div>
+    </div></section>
+
+    <section class="step" data-step="split"><div class="step-in">
+      <p class="kicker">02 · 本徵值</p>
+      <h2>任何波函數都拆成一偶一奇</h2>
+      <p>不是本徵態也沒關係：$\psi(x)$ 加上自己的鏡像除以 2 是偶的，減掉鏡像除以 2 是奇的，兩塊加起來就是 $\psi$。量宇稱得到 $+1$ 的機率，就是偶的那一塊的機率 $\int|\psi_e|^2dx$，也可以寫成 $\langle(1 + \Pi)/2\rangle$。</p>
+      <p>例子 A：偶的那塊佔 $0.597$，奇的佔 $0.403$。這個 A 是諧振子的同調態，偶的機率是 $(1 + e^{-(x_0^2 + p_0^2)})/2$，$x_0 = 1$、$p_0 = 0.8$。</p>
+      <div data-eq="split">$$\psi(x) = \T{e}{\tfrac12\big[\psi(x) + \psi(-x)\big]} + \T{o}{\tfrac12\big[\psi(x) - \psi(-x)\big]}$$</div>
+    </div></section>
+
+    <section class="step" data-step="mom"><div class="step-in">
+      <p class="kicker">03 · 算符怎麼變</p>
+      <h2>動量也翻過去</h2>
+      <p>平面波 $\langle x|p\rangle = e^{ipx/\hbar}/\sqrt{2\pi\hbar}$ 裡，$x$ 換成 $-x$ 跟 $p$ 換成 $-p$ 是同一件事。所以 $\Pi|p\rangle = |{-p}\rangle$，Shankar 的式 11.4.3 不用另外假設，是從位置的定義推出來的。動量空間的波函數一樣變成 $\phi(-p)$。</p>
+      <p>例子 A 的 $\phi(p)$ 峰在 $0.8$，翻完在 $-0.8$。</p>
+      <div data-eq="mom">$$\Pi\,|p\rangle = \T{mp}{|{-p}\rangle}$$</div>
+    </div></section>
+
+    <section class="step" data-step="ops"><div class="step-in">
+      <p class="kicker">03 · 算符怎麼變</p>
+      <h2>翻完，X 和 P 都變號</h2>
+      <p>上面說的是態怎麼變，也可以說成算符怎麼變。$\langle\psi|\Pi^\dagger X\Pi|\psi\rangle$ 寫成積分，$\int\psi^*(-x)\,x\,\psi(-x)\,dx$，換變數 $x \to -x$ 就是 $-\langle X\rangle$；對所有 $\psi$ 成立，所以 $\Pi^\dagger X\Pi = -X$。$P$ 同理。</p>
+      <p>例子 A：$\langle X\rangle$ 從 $1.00$ 變 $-1.00$，$\langle P\rangle$ 從 $0.80$ 變 $-0.80$。</p>
+      <div data-eq="ops">$$\T{X}{\Pi^\dagger X\,\Pi = -X}, \qquad \T{P}{\Pi^\dagger P\,\Pi = -P}$$</div>
+    </div></section>
+
+    <section class="step" data-step="Hinv"><div class="step-in">
+      <p class="kicker">04 · 守恆</p>
+      <h2>H 翻完變不變</h2>
+      <p>$H = P^2/2m + V(X)$。$X$ 和 $P$ 都換號：動能是 $P$ 的平方，不變；位能變成 $V(-X)$。所以 $H$ 宇稱不變，就是位能左右對稱，$V(-x) = V(x)$。</p>
+      <p>例子 A 的 $V = x^2/2$，翻完一樣。例子 B 的 $V = (x-1)^2/2$，翻完是 $(x+1)^2/2$，多了 $2x$：井偏在右邊，鏡子裡偏在左邊。這一格在黑板上標成橘色。</p>
+      <div data-eq="Hinv">$$\Pi^\dagger H(X, P)\,\Pi = \T{k}{\frac{P^2}{2m}} + \T{V}{V(-X)}$$</div>
+    </div></section>
+
+    <section class="step" data-step="comm"><div class="step-in">
+      <p class="kicker">04 · 守恆</p>
+      <h2>對稱的位能：[Π, H] = 0</h2>
+      <p>$\Pi^\dagger H\Pi = H$ 兩邊左乘 $\Pi$，就是 $H\Pi = \Pi H$。$\Pi$ 和 $H$ 對易，可以找到共同的本徵基底。一維的束縛態沒有簡併，所以每個能量本徵態都自動有固定的宇稱：諧振子第 $n$ 個態的宇稱是 $(-1)^n$。Shankar 的例子：盒子放在 $-L/2$ 到 $L/2$ 時本徵態有固定宇稱，放在 $0$ 到 $L$ 時沒有。</p>
+      <p>例子 B 不對易：$[\Pi, H]$ 作用在它一開始的偶函數上，是 $2x\,\psi$，長度 $1.41$。</p>
+      <div data-eq="comm">$$V(-x) = V(x) \quad\Longrightarrow\quad \T{c}{[\Pi, H] = 0}$$</div>
+    </div></section>
+
+    <section class="step" data-step="evo"><div class="step-in">
+      <p class="kicker">04 · 守恆</p>
+      <h2>宇稱不隨時間變</h2>
+      <p>$\Pi$ 跟 $H$ 對易，就跟 $U(t) = e^{-iHt/\hbar}$ 對易（Shankar 式 11.4.9）。意思是：我從 $|\psi(0)\rangle$ 開始，別人從鏡像 $\Pi|\psi(0)\rangle$ 開始，之後任何時刻兩個態都還是鏡像。特別是一開始宇稱是 $+1$ 的態，之後一直是 $+1$（Shankar 習題 11.4.1）。不過宇稱是離散的，古典力學裡沒有對應的守恆量。</p>
+      <p>往下捲，$t$ 從 0 走到 $\pi$。A 在對稱的井裡來回擺，偶的機率一直是 $0.597$。B 一開始是偶函數，機率 $1.000$；井偏在右邊，波包被拉過去，$t = \pi/2$ 時剩 $0.568$，$t = \pi$ 時 $0.509$，幾乎一半一半。</p>
+      <div data-eq="evo">$$\T{l}{\Pi\,U(t)} = \T{r}{U(t)\,\Pi}$$</div>
+    </div></section>
+
+    <section class="step" data-step="sel"><div class="step-in">
+      <p class="kicker">05 · 選擇定則</p>
+      <h2>宇稱本徵態的 ⟨X⟩ 是 0</h2>
+      <p>宇稱有用的地方在這裡。$|\psi_\pm\rangle$ 被 $\Pi$ 翻只多一個 $\pm 1$，兩邊各一個，相乘是 $1$；中間的 $X$ 翻完變號。所以 $\langle X\rangle$ 等於自己的負號，只能是 0。不用解任何方程。</p>
+      <p>例子 A 的基態以原點為中心，$\langle X\rangle = 0$。例子 B 的基態以 $x = 1$ 為中心，$\langle X\rangle = 1.00$：它不是宇稱本徵態，偶的機率只有 $0.684$。</p>
+      <div data-eq="sel">$$\langle\psi_\pm|X|\psi_\pm\rangle = \langle\psi_\pm|\Pi^\dagger\,\T{X}{X}\,\Pi|\psi_\pm\rangle = \T{z}{-\langle\psi_\pm|X|\psi_\pm\rangle}$$</div>
+    </div></section>
+
+    <section class="step" data-step="mn"><div class="step-in">
+      <p class="kicker">05 · 選擇定則</p>
+      <h2>X 只連接宇稱相反的態</h2>
+      <p>同樣的手法用在兩個不同的態：$\Pi$ 從左右各翻出 $(-1)^m$ 和 $(-1)^n$，$X$ 再給一個 $-1$。$m + n$ 是偶數時整個是自己的負號，等於 0。光透過 $X$ 跟原子作用，所以原子只在宇稱相反的兩個態之間吸收或放出光。</p>
+      <p>例子 A：$\langle 0|X|n\rangle$ 只有 $n = 1$ 不是 0，等於 $0.707$。例子 B 的井偏了，$\langle 0|X|0\rangle = 1.00$，$m + n = 0$ 是偶數卻不是 0，這一格標成橘色。</p>
+      <div data-eq="mn">$$\langle m|X|n\rangle = \T{s}{(-1)^{m+n+1}}\,\langle m|X|n\rangle$$</div>
+    </div></section>
+
+    <section class="step" data-step="wu"><div class="step-in">
+      <p class="kicker">06 · 鏡子壞了</p>
+      <h2>鈷 60 的 β 衰變</h2>
+      <p>1956 年以前，大家都假設自然定律在鏡子裡一樣。Lee 和 Yang 指出弱作用從沒被檢查過；吳健雄的實驗用的是鈷 60 的 $\beta$ 衰變：把原子核的自旋都排成朝上，數電子往上飛和往下飛的各有多少。</p>
+      <p>Shankar 的論證：我做實驗 A，自旋朝上。在一面跟自旋軸平行的鏡子裡，自旋是一種轉動，會反過來變成朝下；電子沿著鏡面飛，方向不變。如果鏡子裡的情形 M 也能真的發生，它就要跟另一個真實實驗 B（自旋朝下）一樣。</p>
+      <div data-eq="wu">$${}^{60}\mathrm{Co} \;\to\; {}^{60}\mathrm{Ni} + \T{e}{e^-} + \bar\nu$$</div>
+    </div></section>
+
+    <section class="step" data-step="W"><div class="step-in">
+      <p class="kicker">06 · 鏡子壞了</p>
+      <h2>電子偏好逆著自旋飛</h2>
+      <p>電子的角分布是 $W(\theta) = 1 + A\,P\,(v/c)\cos\theta$，$\theta$ 是電子跟自旋的夾角。鏡子裡的 M 把自旋翻了、電子沒翻，偏好的方向從「逆著自旋」變成「順著自旋」。要 M 和真實的 B 一樣，只能 $A = 0$，上下一樣多。</p>
+      <p>往下捲，$A$ 從 $0$ 走到 $-1$。$P\,v/c = 0.36$，量到的 $A = -1$：順著自旋和逆著自旋的比是 $0.64 : 1.36$，鏡子裡是 $1.36 : 0.64$，跟 B 對不起來。弱作用的 $H$ 怎麼重新定義系統都沒辦法做成宇稱不變。</p>
+      <div data-eq="W">$$W(\theta) = 1 + \T{A}{A}\,\T{P}{P\,\frac{v}{c}}\cos\theta$$</div>
+    </div></section>
+
+    <section class="step" data-step="run"><div class="step-in">
+      <p class="kicker">07 · 代入三個例子</p>
+      <h2>把 A、B、C 代進黑板</h2>
+      <p>回到黑板，一欄一個例子，填第 2 到 15 行：峰翻到哪、偶的機率、$\langle X\rangle$ 和 $\langle P\rangle$，然後是位能翻完多出多少、$[\Pi, H]$、偶的機率隨時間怎麼變、矩陣元，最後是鈷 60 的上下比。</p>
+      <p>前 8 行只用到 $\Pi$ 的定義，A 和 B 都成立。B 從第 9 行開始出事：井偏一邊，$H$ 不是宇稱不變，偶的機率從 $1.000$ 掉到 $0.509$，基態的 $\langle X\rangle = 1.00$。C 卡在最後一行：$A = -1$，鏡子裡的實驗不會發生。</p>
+    </div></section>
+
+    <section class="step" data-step="end"><div class="step-in">
+      <p class="kicker">08 · 回顧</p>
+      <h2>整面黑板，填上三個例子</h2>
+      <p>整段推導只用了 $\Pi^2 = I$ 和 Ehrenfest 定理的老句型：前者讓宇稱只有 $\pm 1$，後者把 $[\Pi, H] = 0$ 變成守恆。跟平移一樣，對稱給出守恆量；跟平移不一樣，這個對稱可以壞掉。橘色是兩種壞法：B 是位能本身偏一邊，換一個座標原點就好了；C 是弱作用本身分得出左右，沒有辦法換。</p>
+    </div></section>
+  </div>
+
+  <div class="mw-stage" data-stage role="img" aria-label="推導舞台：一次一個式子，開頭和結尾是整面黑板">
+    <div class="mw-board-host" data-board-host></div><div class="mw-eqs" data-eqs></div>
+    <svg class="mw-ov" data-ov aria-hidden="true"></svg><div class="mw-notes" data-notes aria-hidden="true"></div>
+    <div class="mw-figwrap" data-figwrap aria-hidden="true"><p class="mw-fig-title" data-fig-title></p><div class="mw-figs" data-figs></div></div>
+  </div>
+</div>
+
+<footer class="mw-outro wrap mw-up">
+  <p class="kicker">Sources</p>
+  <ul class="mw-sources">
+    <li>R. Shankar, <i>Principles of Quantum Mechanics</i>, 2nd ed., §11.4 “Parity Invariance”：$\Pi|x\rangle = |{-x}\rangle$、$\Pi^2 = I$、$\Pi^\dagger X\Pi = -X$、$[\Pi, H] = 0$、式 11.4.9 的 $\Pi U = U\Pi$、圖 11.2 的鈷 60 實驗與習題 11.4.1。</li>
+    <li>T. D. Lee and C. N. Yang, <i>Phys. Rev.</i> <b>104</b>, 254 (1956)；C. S. Wu, E. Ambler, R. W. Hayward, D. D. Hoppes and R. P. Hudson, <i>Phys. Rev.</i> <b>105</b>, 1413 (1957)。</li>
+    <li>選擇定則與 $W(\theta)$ 的寫法照課堂講義 <i>Symmetries and Conservation Laws</i>（Quantum Mechanics I, Week 13）第 3 個主題。</li>
+    <li>相關推導：<a href="/lab/translation-derivation/">空間平移與動量守恆</a>、<a href="/lab/time-translation-derivation/">時間平移與能量守恆</a>。</li>
+    <li>圖上和黑板上的數字都由頁面上的程式算出來：$\hbar = m = \omega = 1$；A、B 的波包都是寬度跟基態一樣的高斯（同調態），偶的機率用網格積分 $\int|\psi_e|^2dx$，波包中心照古典軌跡走；矩陣元 $\langle m|X|n\rangle$ 用 Hermite 函數數值積分；鈷 60 取 $P = 0.6$、$v/c = 0.6$。</li>
+  </ul>
+</footer>
