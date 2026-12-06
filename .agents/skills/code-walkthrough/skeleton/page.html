@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bisect Walkthrough</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>/*ENGINE_CSS*/</style>
+<style>
+/* this page's figures */
+.fig .span { fill: none; stroke: var(--c2); stroke-width: 2; }
+.fig .ins-l { stroke: var(--accent); stroke-width: 3; }
+</style>
+</head>
+<body>
+<p class="cw-unbuilt" style="margin:0;padding:12px 16px;background:#ff5418;color:#fff;font:600 14px/1.5 system-ui,sans-serif">這是模板，不是成品：先跑 <code>python3 scripts/build.py &lt;這個資料夾&gt;</code>，再開產生的 index.html。</p>
+<header class="hero">
+  <p class="kicker">§ Code walkthrough</p>
+  <h1>bisect：二分搜尋怎麼找到插入點</h1>
+  <p class="lede">跟著一個例子讀完 <code>search.py</code>：把 20 插進一個排好的 list。右邊的程式碼會推近到正在講的那幾行；圖上的指標和變數值，都是實際執行這個例子記錄下來的。</p>
+  <figure class="excerpt"><figcaption>例子</figcaption><pre><code>insort([3, 8, 12, 15, 21, 30, 34, 40], 20)</code></pre></figure>
+  <p class="hint">往下捲 ↓<button class="hero-play" type="button" data-play-hero hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg>自動播放</button></p>
+</header>
+
+<main class="cw" data-cw>
+  <div class="cw-text">
+    <nav class="rail" aria-label="播放與章節">
+      <div class="rail-row">
+        <div class="player" data-player data-l-idle="自動播放" data-l-run="暫停" data-l-done="重播">
+          <button class="pl-btn" type="button" data-play><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg><span data-play-label>自動播放</span></button>
+          <span class="pl-spd" role="group" aria-label="播放速度"><button type="button" data-spd="0.5">0.5×</button><button type="button" data-spd="1">1×</button><button type="button" data-spd="1.5">1.5×</button><button type="button" data-spd="2">2×</button></span>
+        </div>
+        <span class="rail-c" data-hud-c></span>
+      </div>
+      <ol class="chaps" data-chaps></ol>
+    </nav>
+
+    <section class="step" data-step="overview"><div class="step-in">
+      <p class="kicker">00 · 概觀</p>
+      <h2>先看全貌：兩個函式、一條路</h2>
+      <p><code>search.py</code> 只有兩個函式。<b>bisect_left</b> 在排好的 list 裡找第一個 ≥ x 的位置 <i class="mr ch" data-ch="bisect">01</i>，<b>insort</b> 拿這個位置把 x 插進去 <i class="mr ch" data-ch="insort">02</i>。</p>
+      <p>例子是把 20 插進 [3, 8, 12, 15, 21, 30, 34, 40]。往下捲，圖上每一段依序亮起，右邊的程式碼同時框出它在哪裡。</p>
+      <!--X:overview-->
+    </div></section>
+
+    <section class="step" data-step="bisect"><div class="step-in">
+      <p class="kicker">01 · bisect_left</p>
+      <h2>用 [lo, hi) 夾住答案</h2>
+      <p>一開始答案可能在任何位置，所以 lo = 0、hi = len(a) <i class="mr" data-n="1">1</i>。迴圈每一圈把區間砍半 <i class="mr" data-n="2">2</i>，直到 lo == hi，那就是答案 <i class="mr" data-n="3">3</i>。</p>
+      <p>區間左閉右開：lo 可能就是答案，hi 一定不在答案左邊。</p>
+      <!--X:bisect-->
+    </div></section>
+
+    <section class="step" data-step="loop"><div class="step-in">
+      <p class="kicker">01 · bisect_left</p>
+      <h2>一圈一圈跑：mid 往哪邊收</h2>
+      <p>每圈取中間的 mid <i class="mr" data-n="1">1</i>，看 a[mid] 是不是比 x 小 <i class="mr" data-n="2">2</i>：比較小，答案就在 mid 右邊，lo = mid + 1；否則 mid 可能就是答案，hi = mid。</p>
+      <p>往下捲，游標照實際的執行順序走：a[4] = 21 ≥ 20，hi = 4；a[2] = 12 &lt; 20，lo = 3；a[3] = 15 &lt; 20，lo = 4。三圈之後 lo = hi = 4。</p>
+      <!--X:loop-->
+    </div></section>
+
+    <section class="step" data-step="insort"><div class="step-in">
+      <p class="kicker">02 · insort</p>
+      <h2>insort：找到位置就插進去</h2>
+      <p>insort 先呼叫 bisect_left 拿到 i = 4 <i class="mr" data-n="1">1</i>，再用 list.insert 放進去 <i class="mr" data-n="2">2</i>。20 落在 15 和 21 之間，list 仍然是排好的。</p>
+      <p>找的是第一個 ≥ x 的位置，所以 x 已經在 list 裡時，會插在相同值的左邊。</p>
+      <!--X:insort-->
+    </div></section>
+
+    <section class="step" data-step="end"><div class="step-in">
+      <p class="kicker">03 · 回顧</p>
+      <h2>走過一遍</h2>
+      <p>bisect_left 用 [lo, hi) 每圈砍半，8 個元素 3 圈就收斂到 4；insort 在那裡插入 20。</p>
+      <!--X:end-->
+    </div></section>
+  </div>
+
+  <div class="cw-stage" data-stage>
+    <svg class="world" data-world role="img" aria-label="search.py 的程式碼，鏡頭跟著說明推近"></svg>
+    <aside class="inset" data-inset aria-hidden="true">
+      <p class="inset-k" data-inset-title></p>
+      <dl class="watch" data-watch></dl>
+      <div class="figs" data-figs></div>
+    </aside>
+  </div>
+</main>
+
+<footer class="foot">
+  <p class="kicker">§ Sources</p>
+  <p>程式碼：<code>search.py</code>，原樣顯示。游標和變數值：用 <code>sys.settrace</code> 實際執行 <code>insort(a, 20)</code> 記錄。</p>
+</footer>
+
+<script type="application/json" id="cw-data">/*DATA*/</script>
+<script>/*ENGINE_JS*/</script>
+<script>
+CodeWalk({
+  figs: {
+    // a 的每一格、mid 指標、[lo, hi) 區間；insort 那一步（figMode "insert"）標出插入點
+    arr: { title: 'Fig · lo、hi、mid', trace: 'search', make: function (api) {
+      var A = api.TR.a, X = api.TR.x, W = 76, X0 = 20, CW = W - 8;
+      var s = api.svg('arr', X0 * 2 + A.length * W - 8, 196), g = api.el('g', {}, s);
+      function xl(i) { return X0 + i * W; }
+      api.T(g, X0, 18, 'a（排好的）· x = ' + X, 'fl');
+      var cells = A.map(function (v, i) {
+        api.T(g, xl(i) + CW / 2, 114, i, 'cell-a', 'middle');
+        return { r: api.R(g, xl(i), 52, CW, 44, 'cell', 6), t: api.T(g, xl(i) + CW / 2, 80, v, 'cell-t', 'middle') };
+      });
+      var midG = api.el('g', {}, g);
+      api.P(midG, 'M-7 36L7 36L0 48Z', 'ptr is-hot'); api.T(midG, 11, 46, 'mid', 'ptr-t is-hot');
+      var span = api.P(g, 'M0 0', 'span'), loT = api.T(g, 0, 150, 'lo', 'ptr-t'), hiT = api.T(g, 0, 150, 'hi', 'ptr-t', 'end');
+      var ins = api.el('g', {}, g), insT;
+      api.P(ins, 'M0 44V104', 'ins-l'); insT = api.T(ins, 0, 176, '', 'ptr-t is-hot', 'middle');
+      function at(ev, k) { return ev && ev.vars && ev.vars[k] != null ? ev.vars[k] : null; }
+      function glide(st, k) {   // 每個事件的後段滑向下一個事件的值
+        var a = at(st.ev, k), b = at(st.next, k);
+        return a == null || b == null ? a : api.lerp(a, b, api.ease(api.seg(st.frac, 0.55, 1)));
+      }
+      return { node: s, set: function (st) {
+        var insert = st.mode === 'insert', lo = glide(st, 'lo'), hi = glide(st, 'hi'), m = glide(st, 'mid');
+        var loI = at(st.ev, 'lo'), hiI = at(st.ev, 'hi'), mI = at(st.ev, 'mid');
+        cells.forEach(function (c, i) {
+          var live = loI == null || (i >= loI && i < hiI), hot = !insert && live && i === mI;
+          api.cls(c.r, 'is-ghost', !insert && !live); api.cls(c.r, 'is-hot', hot); api.cls(c.t, 'is-hot', hot);
+        });
+        api.op(midG, m == null || insert ? 0 : 1);
+        if (m != null) api.set(midG, 'transform', 'translate(' + (xl(m) + CW / 2).toFixed(1) + ' 0)');
+        var on = lo != null && !insert;
+        [span, loT, hiT].forEach(function (e) { api.op(e, on ? 1 : 0); });
+        if (on) {
+          var a = xl(lo), b = Math.max(a, xl(hi) - 8), same = loI === hiI;
+          api.set(span, 'd', 'M' + a.toFixed(1) + ' 124V132H' + b.toFixed(1) + 'V124');
+          api.set(loT, 'x', a.toFixed(1)); api.set(hiT, 'x', b.toFixed(1));
+          api.txt(loT, same ? 'lo = hi = ' + loI : 'lo'); api.txt(hiT, same ? '' : 'hi');
+        }
+        api.op(ins, insert ? 1 : 0);
+        if (insert) { api.set(ins, 'transform', 'translate(' + (xl(api.TR.index) - 4) + ' 0)'); api.txt(insT, 'insert ' + X + ' → index ' + api.TR.index); }
+      } };
+    } }
+  }
+});
+</script>
+</body>
+</html>
