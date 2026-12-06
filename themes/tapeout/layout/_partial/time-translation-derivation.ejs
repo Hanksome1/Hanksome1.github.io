@@ -1,0 +1,198 @@
+<header class="mw-hero wrap mw-up">
+  <p class="kicker">§ Walkthrough — 量子力學 / 對稱</p>
+  <h1>晚一點再做同一個實驗<br>能量為什麼<em>守恆</em></h1>
+  <p class="mw-lede">同一個實驗今天做和明天做，結果應該一樣。Shankar §11.3 把這句話翻成 $\partial H/\partial t = 0$，再用 Ehrenfest 定理得到能量守恆。接著往下推一步：不隨時間變的系綜，密度算符只能是 $H$ 的函數，最大熵再把它定成 $e^{-H/kT}/Z$。這一頁把這段推一次。右邊一次只放一個式子，上面小字是它從哪一式來；講到哪一項，那一項就變色或推近，底下標出它的意思和代入的數字。</p>
+  <dl class="mw-meta">
+    <div><dt>出處</dt><dd>Shankar, <i>Principles of QM</i>, §11.3、§4.2</dd></div>
+    <div><dt>代入</dt><dd>諧振子：疊加態、$kT = \hbar\omega$ 的熱平衡、搖晃的彈簧</dd></div>
+    <div><dt>單位</dt><dd>$\hbar = m = \omega = 1$</dd></div>
+  </dl>
+  <p class="mw-hint">往下捲 ↓<button class="hero-play" type="button" data-play-hero hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg>自動播放</button></p>
+</header>
+
+<div class="mw" data-mw>
+  <div class="mw-text">
+    <nav class="rail" aria-label="播放與章節">
+      <div class="rail-row">
+        <div class="player" data-player data-l-idle="自動播放" data-l-run="暫停" data-l-done="重播">
+          <button class="pl-btn" type="button" data-play><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg><span data-play-label>自動播放</span></button>
+          <span class="pl-spd" role="group" aria-label="播放速度"><button type="button" data-spd="0.5">0.5×</button><button type="button" data-spd="1">1×</button><button type="button" data-spd="1.5">1.5×</button><button type="button" data-spd="2">2×</button></span>
+        </div>
+        <span class="rail-c" data-hud-c></span>
+      </div>
+      <ol class="chaps" data-chaps></ol>
+    </nav>
+
+    <!-- notes that need math: a step's note '#id' copies this span's rendered HTML -->
+    <div class="mw-src" hidden>
+      <span data-note="n-small">$\varepsilon$ 很小：走一步</span>
+      <span data-note="n-HH">$H$ 跟自己對易：永遠 $0$</span>
+      <span data-note="n-func">只是 $H$ 的函數</span>
+      <span data-note="s-off">在能量基底取 $\langle E_\alpha|\,\cdot\,|E_\beta\rangle$</span>
+      <span data-note="s-gibbs">代回 $\rho = \sum_\alpha P_\alpha|E_\alpha\rangle\langle E_\alpha|$</span>
+    </div>
+
+    <section class="step" data-step="overview"><div class="step-in">
+      <p class="kicker">00 · 概觀</p>
+      <h2>一整面黑板</h2>
+      <p>右邊是整段推導，13 行。先看時間演化算符 $U(t)$ 的生成元是 $H$ <i class="mr ch" data-ch="gen">01</i>；再把同一個實驗在兩個時間各做一次，要求結果一樣，得到 $\partial H/\partial t = 0$ <i class="mr ch" data-ch="twice">02</i>。Ehrenfest 定理接著給出能量守恆 <i class="mr ch" data-ch="cons">03</i>。後半段換成系綜：密度算符不隨時間變的條件是 $[\rho, H] = 0$ <i class="mr ch" data-ch="still">04</i>，在這個條件下讓熵最大，就是 Boltzmann 分布 <i class="mr ch" data-ch="maxent">05</i>。</p>
+      <p>三個例子都是諧振子：A 是疊加態 $(|0\rangle + |1\rangle)/\sqrt{2}$，B 是 $kT = \hbar\omega$ 的熱平衡，C 是從 $x = 1$ 放開的波包，但彈簧被人搖著，$\omega(t) = 1 + 0.1\sin 2t$。最後代進黑板 <i class="mr ch" data-ch="run">06</i>：C 卡在 $\partial H/\partial t$ 和守恆那兩行，A 能量守恆，卻卡在 $[\rho, H] = 0$。</p>
+      <div data-board>$$\begin{aligned}
+\T{r1}{U(t)} &\T{r1}{{} = e^{-iHt/\hbar}} \\
+\T{r2}{H} &\T{r2}{{} = i\hbar\,dU/dt\,|_{t=0}} \\[8pt]
+\T{r3}{|\psi(t_1+\varepsilon)\rangle} &\T{r3}{{} = [I - i\varepsilon H(t_1)/\hbar]\,|\psi_0\rangle} \\
+\T{r4}{\delta\psi} &\T{r4}{{} = -i\varepsilon\,[H(t_2) - H(t_1)]\,|\psi_0\rangle/\hbar} \\
+\T{r5}{\partial H/\partial t} &\T{r5}{{} = 0} \\[8pt]
+\T{r6}{i\hbar\,d\langle H\rangle/dt} &\T{r6}{{} = \langle[H, H]\rangle + i\hbar\langle\partial H/\partial t\rangle} \\
+\T{r7}{d\langle H\rangle/dt} &\T{r7}{{} = 0} \\[8pt]
+\T{r8}{\rho(t)} &\T{r8}{{} = U(t)\,\rho(0)\,U^\dagger(t)} \\
+\T{r9}{\rho_{\alpha\beta}(t)} &\T{r9}{{} = \rho_{\alpha\beta}(0)\,e^{-i(E_\alpha - E_\beta)t/\hbar}} \\
+\T{r10}{[\rho, H]} &\T{r10}{{} = 0} \\[8pt]
+\T{r11}{S} &\T{r11}{{} = -k\textstyle\sum_\alpha P_\alpha \ln P_\alpha} \\
+\T{r12}{P_\alpha} &\T{r12}{{} = e^{-E_\alpha/kT}/Z} \\
+\T{r13}{\rho} &\T{r13}{{} = e^{-H/kT}/Z}
+\end{aligned}$$</div>
+    </div></section>
+
+    <section class="step" data-step="U"><div class="step-in">
+      <p class="kicker">01 · 生成元</p>
+      <h2>把態往後推 t：U(t)</h2>
+      <p>第四個假設說，態隨時間走是 $|\psi(t)\rangle = U(t)|\psi(0)\rangle$。$H$ 不顯含時間時，$U(t) = e^{-iHt/\hbar}$。把它放在上一頁的平移算符旁邊，兩個長得一樣：空間平移是 $P$ 的指數，時間平移是 $H$ 的指數。</p>
+      <p>例子 A 是 $|0\rangle$ 和 $|1\rangle$ 各一半，能量 $0.5$ 和 $1.5$。$U(t)$ 讓兩項各轉自己的相位，相差 $e^{-it}$；轉半圈（$t = \pi$）時 $\langle x\rangle$ 從 $0.71$ 變成 $-0.71$。</p>
+      <div data-eq="U">$$\T{U}{U(t)} = e^{-i\,\T{H}{H}\,t/\hbar} \qquad\quad T(\varepsilon) = e^{-i\varepsilon\,\T{P}{P}/\hbar}$$</div>
+    </div></section>
+
+    <section class="step" data-step="gen"><div class="step-in">
+      <p class="kicker">01 · 生成元</p>
+      <h2>H 是時間平移的生成元</h2>
+      <p>對 $t$ 微分再令 $t = 0$，指數拉下來一個 $-iH/\hbar$，乘上 $i\hbar$ 就剩 $H$。反過來讀：很短的時間 $\varepsilon$ 內，$U(\varepsilon) \approx I - i\varepsilon H/\hbar$，跟 $T(\varepsilon) \approx I - i\varepsilon P/\hbar$ 是同一個形狀。所以 $H$ 對時間的角色，就是 $P$ 對空間的角色。</p>
+      <p>例子 A 的 $\langle H\rangle = 1.00$，B 的 $\langle H\rangle = 1.08$。C 一開始也是 $1.00$，但它的 $H$ 會跟著彈簧變，下一章就從這裡出問題。</p>
+      <div data-eq="gen">$$\T{H}{H} = i\hbar\,\T{d}{\frac{dU}{dt}\Big|_{t=0}}$$</div>
+    </div></section>
+
+    <section class="step" data-step="once"><div class="step-in">
+      <p class="kicker">02 · 同一個實驗做兩次</p>
+      <h2>在 t₁ 開始，走一小步</h2>
+      <p>Shankar 的論證不假設 $H$ 不含時間。在 $t_1$ 準備好 $|\psi_0\rangle$，讓它走一段很短的 $\varepsilon$。照薛丁格方程，這一小步是 $-i\varepsilon H(t_1)/\hbar$ 作用在 $|\psi_0\rangle$ 上：走哪個方向，由那個時刻的 $H$ 決定。</p>
+      <p>例子 C 的 $H(t) = P^2/2 + \omega(t)^2X^2/2$。在 $t_1 = 0$ 時 $\omega = 1.00$，跟固定的彈簧一樣。</p>
+      <div data-eq="once">$$|\psi(t_1+\varepsilon)\rangle = \T{br}{\Big[\,\T{I}{I} \;\T{s}{-\; \frac{i\varepsilon}{\hbar}\,H(t_1)}\,\Big]}\,|\psi_0\rangle$$</div>
+    </div></section>
+
+    <section class="step" data-step="twice"><div class="step-in">
+      <p class="kicker">02 · 同一個實驗做兩次</p>
+      <h2>換到 t₂ 再做一次，相減</h2>
+      <p>在另一個時刻 $t_2$ 用同一個 $|\psi_0\rangle$ 重做。兩次走完的差 $\delta\psi$ 只剩 $H(t_2) - H(t_1)$ 那一項，$I$ 消掉了。結果要一樣，就是 $\delta\psi = 0$。</p>
+      <p>例子 C：$t_2 = \pi/4$ 時 $\omega = 1.10$，$H(t_2) - H(t_1) = 0.105\,X^2$。作用在從 $x = 1$ 放開的波包上，$\|\delta\psi\|/\varepsilon = 0.23$：晚一點做，同一個起點會走到不同的地方。A 和 B 的彈簧不動，差是 0。</p>
+      <div data-eq="twice">$$\delta\psi = -\frac{i\varepsilon}{\hbar}\,\T{d}{\big[H(t_2) - H(t_1)\big]}\,|\psi_0\rangle$$</div>
+    </div></section>
+
+    <section class="step" data-step="dHdt"><div class="step-in">
+      <p class="kicker">02 · 同一個實驗做兩次</p>
+      <h2>H 不能顯含時間</h2>
+      <p>$|\psi_0\rangle$ 是任意的，所以算符本身要相等，$H(t_2) = H(t_1)$；$t_1, t_2$ 也是任意的，所以 $H$ 根本不能跟 $t$ 有關。這就是時間平移不變的意思。</p>
+      <p>例子 C 的 $\partial H/\partial t = \omega\omega' X^2$，在 $t = 0$ 時 $\omega' = 0.2$，期望值 $\langle\partial H/\partial t\rangle = 0.30$。這一格在黑板上標成橘色。</p>
+      <div data-eq="dHdt">$$H(t_2) = H(t_1) \quad\Longrightarrow\quad \T{d}{\frac{\partial H}{\partial t} = 0}$$</div>
+    </div></section>
+
+    <section class="step" data-step="ehr"><div class="step-in">
+      <p class="kicker">03 · 能量守恆</p>
+      <h2>Ehrenfest，Ω 取 H 本身</h2>
+      <p>Ehrenfest 定理說 $i\hbar\,d\langle\Omega\rangle/dt = \langle[\Omega, H]\rangle$；如果 $\Omega$ 顯含時間，右邊多一項 $i\hbar\langle\partial\Omega/\partial t\rangle$（Shankar 的註腳）。取 $\Omega = H$，對易子那一項是 $H$ 跟自己對易，永遠是 0。能量變不變，只看第二項。</p>
+      <p>所以三個例子的 $\langle[H, H]\rangle$ 都是 0。A 和 B 的第二項也是 0；C 在 $t = 0$ 時第二項是 $0.30$，能量正在被灌進去。</p>
+      <div data-eq="ehr">$$i\hbar\,\frac{d\langle H\rangle}{dt} = \T{c}{\langle[H, H]\rangle} + i\hbar\,\T{p}{\Big\langle\frac{\partial H}{\partial t}\Big\rangle}$$</div>
+    </div></section>
+
+    <section class="step" data-step="cons"><div class="step-in">
+      <p class="kicker">03 · 能量守恆</p>
+      <h2>能量守恆</h2>
+      <p>時間平移不變時第二項也是 0，$\langle H\rangle$ 不隨時間變。這跟上一頁的動量守恆是同一個句型：空間哪裡都一樣，動量守恆；時間哪時都一樣，能量守恆。Shankar 也提醒，系統要畫得夠大：放電中的電容器旁邊的氫原子，$H$ 跟時間有關，把電容器上的電荷也算進來就沒有了。</p>
+      <p>往下捲，$t$ 從 0 走到 10。固定的彈簧上，波包來回擺，$\langle H\rangle$ 一直是 $1.00$。搖晃的彈簧上，$\langle H\rangle$ 一路忽上忽下地變大，到 $t = 10$ 是 $2.35$：搖的頻率剛好是振子的兩倍，能量越灌越多。</p>
+      <div data-eq="cons">$$\T{l}{\frac{d\langle H\rangle}{dt}} = \T{z}{0}$$</div>
+    </div></section>
+
+    <section class="step" data-step="rho"><div class="step-in">
+      <p class="kicker">04 · 不隨時間變的態</p>
+      <h2>系綜：密度算符怎麼走</h2>
+      <p>能量守恆不代表什麼都不動，例子 A 的能量一直是 $1.00$，$\langle x\rangle$ 卻在擺。要問「什麼態完全不隨時間變」，得換成系綜的語言。Shankar §4.2 的密度算符 $\rho = \sum_i p_i\,|\psi_i\rangle\langle\psi_i|$ 記下每個態和它的機率；每個 $|\psi_i\rangle$ 各自照 $U(t)$ 走，所以 $\rho$ 兩邊各乘一個 $U$。</p>
+      <p>A 是純態，$\mathrm{tr}\,\rho^2 = 1.00$；B 是混態，$\mathrm{tr}\,\rho^2 = 0.46$。$U$ 是么正的，這兩個數不會隨時間變。</p>
+      <div data-eq="rho">$$\T{r}{\rho(t)} = \T{U}{U(t)}\,\rho(0)\,\T{Ud}{U^\dagger(t)}$$</div>
+    </div></section>
+
+    <section class="step" data-step="off"><div class="step-in">
+      <p class="kicker">04 · 不隨時間變的態</p>
+      <h2>在能量基底：非對角項在轉</h2>
+      <p>在 $H$ 的本徵基底取矩陣元。$H$ 不含時間時，$|E_\alpha\rangle$ 只多一個相位 $e^{-iE_\alpha t/\hbar}$（Shankar 11.3.8），左右兩邊的相位一相乘，剩下能量差。對角項 $\alpha = \beta$ 不動，非對角項以頻率 $(E_\alpha - E_\beta)/\hbar$ 轉圈。</p>
+      <p>往下捲，$t$ 從 0 走到 $2\pi$。A 的非對角項 $\rho_{01} = 0.50$，以頻率 1 轉，機率分布左右晃，$\langle x\rangle = 0.71\cos t$。B 沒有非對角項，分布一動也不動。</p>
+      <div data-eq="off">$$\rho_{\alpha\beta}(t) = \T{r0}{\rho_{\alpha\beta}(0)}\;\T{ph}{e^{-i(E_\alpha - E_\beta)t/\hbar}}$$</div>
+    </div></section>
+
+    <section class="step" data-step="still"><div class="step-in">
+      <p class="kicker">04 · 不隨時間變的態</p>
+      <h2>不動的條件：[ρ, H] = 0</h2>
+      <p>把 $\rho(t) = U\rho U^\dagger$ 對時間微分，得到 $i\hbar\,d\rho/dt = [H, \rho]$。$\rho$ 不隨時間變，就是它跟 $H$ 對易；在能量基底裡，就是所有非對角項都是 0，$\rho = \sum_\alpha P_\alpha |E_\alpha\rangle\langle E_\alpha|$，只剩每個能階的機率。</p>
+      <p>A 的 $[\rho, H]$ 的非對角項是 $0.50$，所以 A 雖然能量守恆，卻不是平衡態，這一格在黑板上標成橘色。B 的 $[\rho, H] = 0$。</p>
+      <div data-eq="still">$$\frac{d\rho}{dt} = 0 \quad\Longleftrightarrow\quad \T{c}{[\rho, H] = 0}$$</div>
+    </div></section>
+
+    <section class="step" data-step="S"><div class="step-in">
+      <p class="kicker">05 · 最亂的態</p>
+      <h2>熵：只看每個能階的機率</h2>
+      <p>$[\rho, H] = 0$ 只說 $\rho$ 在能量基底是對角的，沒說 $P_\alpha$ 是多少。平衡態是守住能量之下最亂的態，亂的程度用 von Neumann 熵量。$\rho$ 對角時，$\rho\ln\rho$ 也是對角的，跡就是 $\sum P_\alpha\ln P_\alpha$。</p>
+      <p>A 是純態，只有一個 $P = 1$，$S = 0$。B 的 $S/k = 1.04$。</p>
+      <div data-eq="S">$$S = -k\,\mathrm{tr}(\rho\ln\rho) = -k\sum_\alpha \T{P}{P_\alpha}\ln P_\alpha$$</div>
+    </div></section>
+
+    <section class="step" data-step="lag"><div class="step-in">
+      <p class="kicker">05 · 最亂的態</p>
+      <h2>守住兩個條件，讓 S 最大</h2>
+      <p>兩個條件：機率加起來是 1，$\sum P_\alpha = 1$；平均能量固定，$\sum P_\alpha E_\alpha = U$。各配一個拉格朗日乘數 $a$、$b$，對 $P_\alpha$ 微分令它等於 0。每個能階得到同一個式子，只有 $E_\alpha$ 不同。</p>
+      <p>往下捲，用截到三個能階（$E = 0, 1, 2$）的振子試一次，平均能量固定在 $U = 0.425$，只剩 $P_1$ 能動。$S$ 最大的地方在 $P_1 = 0.245$，這時 $P_1/P_0 = P_2/P_1 = 0.368$：相鄰能階的比例一樣，正好是 $e^{-1}$。</p>
+      <div data-eq="lag">$$-\ln P_\alpha - 1 - \T{a}{a} - \T{b}{b\,E_\alpha} = 0$$</div>
+    </div></section>
+
+    <section class="step" data-step="boltz"><div class="step-in">
+      <p class="kicker">05 · 最亂的態</p>
+      <h2>Boltzmann 分布</h2>
+      <p>解出 $P_\alpha \propto e^{-bE_\alpha}$，$a$ 只負責讓總和是 1，收進分母 $Z$。$b$ 就是我們叫做溫度的東西，$b = 1/kT$。能量差一個 $kT$，機率就差 $e$ 倍。</p>
+      <p>例子 B，$kT = 1$：$P_0, P_1, P_2 = 0.632, 0.233, 0.086$，相鄰的比都是 $0.368$。上一步三個能階的最大值也落在 $0.368$，就是 $kT = 1$。</p>
+      <div data-eq="boltz">$$P_\alpha = \frac{e^{-E_\alpha/kT}}{\T{Z}{Z}}, \qquad \T{b}{b = \frac{1}{kT}}$$</div>
+    </div></section>
+
+    <section class="step" data-step="gibbs"><div class="step-in">
+      <p class="kicker">05 · 最亂的態</p>
+      <h2>ρ 只是 H 的函數</h2>
+      <p>把 $P_\alpha$ 代回 $\rho = \sum P_\alpha|E_\alpha\rangle\langle E_\alpha|$。$e^{-E_\alpha/kT}$ 作用在 $|E_\alpha\rangle$ 上可以換成 $e^{-H/kT}$，剩下的 $\sum|E_\alpha\rangle\langle E_\alpha| = I$。$\rho$ 是 $H$ 的函數，自然跟 $H$ 對易，回到上一章的條件。</p>
+      <p>例子 B：$Z = \mathrm{tr}\,e^{-H/kT} = 0.960$，平均能量 $1.082$，位置分布是寬度 $\sqrt{1.082}$ 的高斯，不隨時間變。</p>
+      <div data-eq="gibbs">$$\rho = \sum_\alpha \frac{e^{-E_\alpha/kT}}{Z}\,|E_\alpha\rangle\langle E_\alpha| = \frac{\T{e}{e^{-H/kT}}}{\T{Z}{Z}}$$</div>
+    </div></section>
+
+    <section class="step" data-step="run"><div class="step-in">
+      <p class="kicker">06 · 代入三個例子</p>
+      <h2>把 A、B、C 代進黑板</h2>
+      <p>回到黑板，一欄一個例子，填第 4 到 13 行：兩次實驗的差、$\langle\partial H/\partial t\rangle$、$\langle[H, H]\rangle$、$\langle H\rangle$ 怎麼變，然後是 $\mathrm{tr}\,\rho^2$、非對角項、$[\rho, H]$、熵和機率。</p>
+      <p>B 每一行都成立。C 卡在第 5 和第 7 行：彈簧在動，$H$ 顯含時間，$\langle H\rangle$ 從 $1.00$ 變成 $2.35$。A 的能量守恆，前 9 行都沒問題，卻卡在第 10 行：非對角項在轉，所以它不是平衡態。能量守恆和平衡是兩件事。</p>
+    </div></section>
+
+    <section class="step" data-step="end"><div class="step-in">
+      <p class="kicker">07 · 回顧</p>
+      <h2>整面黑板，填上三個例子</h2>
+      <p>前半段跟空間平移一模一樣：生成元是 $H$，時間平移不變就是 $\partial H/\partial t = 0$，Ehrenfest 定理把它變成能量守恆。後半段把同一個條件用在系綜上：不隨時間變，就是 $[\rho, H] = 0$；再要求最亂，就是 $e^{-H/kT}/Z$。橘色是兩個例外：搖晃的彈簧破壞了時間平移不變，疊加態守住能量卻不平衡。</p>
+    </div></section>
+  </div>
+
+  <div class="mw-stage" data-stage role="img" aria-label="推導舞台：一次一個式子，開頭和結尾是整面黑板">
+    <div class="mw-board-host" data-board-host></div><div class="mw-eqs" data-eqs></div>
+    <svg class="mw-ov" data-ov aria-hidden="true"></svg><div class="mw-notes" data-notes aria-hidden="true"></div>
+    <div class="mw-figwrap" data-figwrap aria-hidden="true"><p class="mw-fig-title" data-fig-title></p><div class="mw-figs" data-figs></div></div>
+  </div>
+</div>
+
+<footer class="mw-outro wrap mw-up">
+  <p class="kicker">Sources</p>
+  <ul class="mw-sources">
+    <li>R. Shankar, <i>Principles of Quantum Mechanics</i>, 2nd ed., §11.3 “Time Translational Invariance”：在 $t_1$、$t_2$ 各做一次實驗，推出 $\partial H/\partial t = 0$ 和能量守恆；§4.2 的密度矩陣 $\rho = \sum p_i|i\rangle\langle i|$ 與 $\mathrm{tr}\,\rho^2 \le 1$。</li>
+    <li>密度算符的平衡條件和最大熵推 Boltzmann 分布，照課堂講義 <i>Symmetries and Conservation Laws</i>（Quantum Mechanics I, Week 13）第 2 個主題的順序。</li>
+    <li>相關推導：<a href="/lab/translation-derivation/">空間平移與動量守恆</a>、<a href="/lab/parity-derivation/">宇稱</a>、<a href="/lab/uncertainty-derivation/">測不準關係</a>。</li>
+    <li>圖上和黑板上的數字都由頁面上的程式算出來：$\hbar = m = \omega = 1$，$E_n = n + \tfrac12$；疊加態 $(|0\rangle + |1\rangle)/\sqrt{2}$；熱平衡 $kT = 1$，取 200 個能階；搖晃的彈簧 $\omega(t) = 1 + 0.1\sin 2t$，波包從 $x = 1$ 靜止放開，高斯波包的一階、二階矩用 RK4 積分，步長 0.001。</li>
+  </ul>
+</footer>
