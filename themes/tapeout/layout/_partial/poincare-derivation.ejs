@@ -1,0 +1,217 @@
+<header class="mw-hero wrap mw-up">
+  <p class="kicker">§ Walkthrough — 量子力學 / 對稱與守恆</p>
+  <h1>Poincaré 群<br>從 boost 推到<em>左手和右手</em></h1>
+  <p class="mw-lede">Shankar 用兩招推出轉動的生成元：很小的變換寫成 $I - i\varepsilon G$，$G$ 就是生成元（§11.2）；沿 $x$、$y$、$-x$、$-y$ 各轉一點繞一圈，差的那一點給出 $[L_x, L_y] = i\hbar L_z$（§12.4）。這一頁把同樣兩招用在 boost 上：先得到 $[K_1, K_2] = -iJ_3$，兩個 boost 合起來多出一個轉動；再把 $\J$、$\K$ 拆成兩份互不相干的角動量，看鏡子為什麼把左手換成右手。右邊一次只放一個式子，上面小字是它從哪一式來。橘色是 boost，藍色是轉動。</p>
+  <dl class="mw-meta">
+    <div><dt>例子</dt><dd>兩個等速的 boost：$0.1c$、$0.6c$、$0.9c$</dd></div>
+    <div><dt>表示</dt><dd>作用在 $(ct, x, y, z)$ 的 $4 \times 4$ 矩陣，$\hbar = 1$</dd></div>
+    <div><dt>方法</dt><dd>Shankar §11.2 的生成元、§12.4 的繞一圈</dd></div>
+  </dl>
+  <p class="mw-hint">往下捲 ↓<button class="hero-play" type="button" data-play-hero hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg>自動播放</button></p>
+</header>
+
+<div class="mw" data-mw>
+  <div class="mw-text">
+    <nav class="rail" aria-label="播放與章節">
+      <div class="rail-row">
+        <div class="player" data-player data-l-idle="自動播放" data-l-run="暫停" data-l-done="重播">
+          <button class="pl-btn" type="button" data-play><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg><span data-play-label>自動播放</span></button>
+          <span class="pl-spd" role="group" aria-label="播放速度"><button type="button" data-spd="0.5">0.5×</button><button type="button" data-spd="1">1×</button><button type="button" data-spd="1.5">1.5×</button><button type="button" data-spd="2">2×</button></span>
+        </div>
+        <span class="rail-c" data-hud-c></span>
+      </div>
+      <ol class="chaps" data-chaps></ol>
+    </nav>
+
+    <!-- notes that need math: a step's note '#id' copies this span's rendered HTML -->
+    <div class="mw-src" hidden>
+      <span data-note="n-jj">$= iJ_3$</span>
+      <span data-note="n-jk">例：$[J_1, K_2] = iK_3$</span>
+      <span data-note="n-t1">$iJ_3$</span>
+      <span data-note="n-t2">$-K_3 - K_3$</span>
+      <span data-note="n-t4">$-(-iJ_3) = iJ_3$</span>
+      <span data-note="n-u1">$iJ_3$</span>
+      <span data-note="n-u2">$+K_3 - K_3 = 0$</span>
+      <span data-note="n-u4">$-iJ_3$</span>
+      <span data-note="n-sw">$(0, \tfrac12) \leftrightarrow (\tfrac12, 0)$</span>
+    </div>
+
+    <section class="step" data-step="overview"><div class="step-in">
+      <p class="kicker">00 · 概觀</p>
+      <h2>一整面黑板</h2>
+      <p>右邊是整段推導，13 行。先把 boost 寫成指數，找出它的生成元 $K_1$ <i class="mr ch" data-ch="gen">01</i>；再看兩個 boost 怎麼合成：同一軸時速度怎麼加，不同軸時多出什麼 <i class="mr ch" data-ch="comp">02</i>。</p>
+      <p>接著把六個生成元拆成兩份角動量 <i class="mr ch" data-ch="split">03</i>，最後照鏡子 <i class="mr ch" data-ch="mirror">04</i>。數字的部分代入三組 boost <i class="mr ch" data-ch="run">05</i>。往下捲，一次看一式。</p>
+      <div data-board>$$\begin{aligned}
+\T{r1}{\tanh\alpha} &\T{r1}{{} = \beta} \\
+\T{r2}{K_1} &\T{r2}{{} = i\,\tfrac{d\Lambda}{d\alpha}\big|_{0}} \\
+\T{r3}{\Lambda(\alpha)} &\T{r3}{{} = e^{-i\alpha K_1}} \\[8pt]
+\T{r4}{\Lambda(\alpha_1)\Lambda(\alpha_2)} &\T{r4}{{} = \Lambda(\alpha_1 + \alpha_2)} \\
+\T{r5}{\beta} &\T{r5}{{} = \tfrac{\beta_1 + \beta_2}{1 + \beta_1\beta_2}} \\
+\T{r6}{[J_1, J_2]} &\T{r6}{{} = iJ_3} \\
+\T{r7}{[K_1, K_2]} &\T{r7}{{} = -iJ_3} \\
+\T{r8}{[J_i, K_j]} &\T{r8}{{} = i\epsilon_{ijk}K_k} \\[8pt]
+\T{r9}{\A,\ \B} &\T{r9}{{} = \tfrac12(\J \pm i\K)} \\
+\T{r10}{[A_i, A_j]} &\T{r10}{{} = i\epsilon_{ijk}A_k} \\
+\T{r11}{[A_i, B_j]} &\T{r11}{{} = 0} \\
+\T{r12}{\dim} &\T{r12}{{} = (2j_A + 1)(2j_B + 1)} \\[8pt]
+\T{r13}{\K \to -\K} &\T{r13}{{} \Rightarrow \A \leftrightarrow \B}
+\end{aligned}$$</div>
+    </div></section>
+
+    <section class="step" data-step="lt"><div class="step-in">
+      <p class="kicker">01 · 生成元</p>
+      <h2>從 Lorentz 變換開始</h2>
+      <p>參考系沿 $x$ 以速度 $v$ 移動，$\beta = v/c$，$\gamma = 1/\sqrt{1 - \beta^2}$。$ct$ 和 $x$ 互相混在一起，$y$、$z$ 不動，所以只寫 $(ct, x)$ 這一塊 $2 \times 2$；完整的 $4 \times 4$ 矩陣在另外兩行兩列是單位矩陣。</p>
+      <p>例子是原講義的火箭，$v = 0.6c$：$\gamma = 1.25$，非對角項 $\gamma\beta = 0.75$。</p>
+      <div data-eq="lt">$$\begin{pmatrix} ct' \\ x' \end{pmatrix} = \T{g}{\gamma}\begin{pmatrix} 1 & \T{gb}{-\beta} \\ -\beta & 1 \end{pmatrix}\begin{pmatrix} ct \\ x \end{pmatrix}$$</div>
+    </div></section>
+
+    <section class="step" data-step="rap"><div class="step-in">
+      <p class="kicker">01 · 生成元</p>
+      <h2>換成 rapidity</h2>
+      <p>$\gamma^2 - (\gamma\beta)^2 = 1$，跟 $\cosh^2 - \sinh^2 = 1$ 同一個形狀，所以可以令 $\gamma = \cosh\alpha$、$\gamma\beta = \sinh\alpha$。兩式相除得 $\tanh\alpha = \beta$。$\alpha$ 叫 rapidity，對 boost 的角色就像角度對轉動：$\cos$、$\sin$ 換成 $\cosh$、$\sinh$。</p>
+      <p>例子：$\alpha = \operatorname{artanh} 0.6 = 0.693$，$\cosh\alpha = 1.25$、$\sinh\alpha = 0.75$。慢的時候 $\alpha \approx \beta$。</p>
+      <div data-eq="lam">$$\Lambda(\alpha) = \begin{pmatrix} \T{ch}{\cosh\alpha} & -\sinh\alpha \\ -\sinh\alpha & \cosh\alpha \end{pmatrix}, \qquad \T{th}{\tanh\alpha = \beta}$$</div>
+    </div></section>
+
+    <section class="step" data-step="inv"><div class="step-in">
+      <p class="kicker">01 · 生成元</p>
+      <h2>圓和雙曲線</h2>
+      <p>轉動把 $x$ 和 $y$ 混在一起，保住 $x^2 + y^2$，所以點沿著圓走。boost 把 $ct$ 和 $x$ 混在一起，保住的是 $(ct)^2 - x^2$，因為 $\cosh^2\alpha - \sinh^2\alpha = 1$；點沿著雙曲線走。</p>
+      <p>往下捲，$\theta$ 和 $\alpha$ 一起從 0 加到 1.5。圓上的點轉一圈會回到原處；雙曲線不會封閉，$\alpha$ 可以一直加，$\tanh\alpha$ 卻永遠小於 1。走到 $\alpha = 0.69$ 時正好是 $0.6c$。</p>
+      <div data-eq="inv">$$\T{ro}{x'^2 + y'^2 = x^2 + y^2} \qquad \T{bo}{(ct')^2 - x'^2 = (ct)^2 - x^2}$$</div>
+    </div></section>
+
+    <section class="step" data-step="gen"><div class="step-in">
+      <p class="kicker">01 · 生成元</p>
+      <h2>很小的 boost 多出來的那一項</h2>
+      <p>Shankar 定義平移的生成元：$T(\varepsilon) = I - i\varepsilon P/\hbar$，多出來的那一項除以 $-i\varepsilon$ 就是 $P$。boost 照做：$\alpha$ 很小時 $\cosh\alpha \approx 1$、$\sinh\alpha \approx \alpha$，$\Lambda(\delta\alpha) = I - i\,\delta\alpha\,K_1$，所以 $K_1 = i\,d\Lambda/d\alpha$ 在 $\alpha = 0$ 的值。</p>
+      <p>不同的地方在 $-i$ 的擺法。$K_1$ 對稱地放兩個 $-i$，取共軛轉置後變成 $+i$：$K_1^\dagger = -K_1$，不是 Hermitian。原因是 $\Lambda$ 保住的是 $(ct)^2 - x^2$，不是長度平方和，所以不是 unitary 矩陣。轉動的 $J_3$ 放的是 $-i$ 和 $+i$，是 Hermitian。</p>
+      <div data-eq="gen">$$\T{kl}{K_1} = i\,\frac{d\Lambda}{d\alpha}\bigg|_{\alpha = 0} = \begin{pmatrix} 0 & \T{m1}{-i} & 0 & 0 \\ \T{m2}{-i} & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \end{pmatrix}$$</div>
+    </div></section>
+
+    <section class="step" data-step="exp"><div class="step-in">
+      <p class="kicker">01 · 生成元</p>
+      <h2>一小段一小段乘起來</h2>
+      <p>有限的 boost 切成 $N$ 段，每段 $\alpha/N$，一段一段乘；$N \to \infty$ 的極限就是指數。這跟 Shankar 式 (12.4.12) 從無窮小轉動組出有限轉動是同一步。</p>
+      <p>往下捲，$N$ 從 1 加到 64。圖上從事件 $(ct, x) = (1, 0)$ 出發，每段走一小步：$N = 1$ 只走一步直線，$ct$ 停在 1；$N$ 越大，折線越貼近雙曲線，終點收斂到 $(1.25, -0.75)$，也就是 $\cosh\alpha$ 和 $-\sinh\alpha$。</p>
+      <div data-eq="exp">$$\Lambda(\alpha) = \lim_{N \to \infty}\Big(\T{sm}{I - \frac{i\alpha}{N}K_1}\Big)^{N} = \T{ex}{e^{-i\alpha K_1}}$$</div>
+    </div></section>
+
+    <section class="step" data-step="add"><div class="step-in">
+      <p class="kicker">02 · 合成</p>
+      <h2>同一軸：rapidity 直接相加</h2>
+      <p>兩個 boost 都沿 $x$，用的是同一個 $K_1$。$K_1$ 和自己對易，兩個指數可以合成一個，指數直接相加。這就是 rapidity 好用的地方：速度不能直接加，rapidity 可以。</p>
+      <p>例子：火箭以 $0.6c$ 飛，往前發射一個相對火箭 $0.6c$ 的探測器。$\alpha = 0.693 + 0.693 = 1.386$。</p>
+      <div data-eq="add">$$\Lambda(\alpha_1)\,\Lambda(\alpha_2) = e^{-i\alpha_1 K_1}\,e^{-i\alpha_2 K_1} = \Lambda(\T{sum}{\alpha_1 + \alpha_2})$$</div>
+    </div></section>
+
+    <section class="step" data-step="vel"><div class="step-in">
+      <p class="kicker">02 · 合成</p>
+      <h2>換回速度：相對論速度相加</h2>
+      <p>把 $\alpha_1 + \alpha_2$ 代進 $\tanh$，用和角公式 $\tanh(a + b) = (\tanh a + \tanh b)/(1 + \tanh a \tanh b)$，再把 $\tanh\alpha_i$ 換回 $\beta_i$，就是相對論的速度相加。兩個 rapidity 加起來可以任意大，$\tanh$ 仍然小於 1：這就是光速上限。</p>
+      <p>往下捲，兩個 boost 的速度一起從 0 加到 $0.95c$。$0.6c$ 加 $0.6c$ 直接相加是 $1.2c$，真正的結果是 $0.882c$。速度小時兩條線貼在一起，所以日常經驗覺得速度可以直接加。</p>
+      <div data-eq="vel">$$\beta = \tanh(\alpha_1 + \alpha_2) = \T{v}{\frac{\beta_1 + \beta_2}{1 + \beta_1\beta_2}}$$</div>
+    </div></section>
+
+    <section class="step" data-step="loop"><div class="step-in">
+      <p class="kicker">02 · 合成</p>
+      <h2>不同軸：繞一圈，差一點</h2>
+      <p>不同軸的變換不對易。Shankar §12.4 的檢驗：依序繞 $x$、$y$、$-x$、$-y$ 各轉 $\varepsilon$，四步做完差一點點。把每個指數展到 $\varepsilon^2$，一次項全部消掉，剩下的就是交換子乘 $\varepsilon^2$。</p>
+      <p>例子：$\varepsilon = 0.1$，四個 $4 \times 4$ 旋轉矩陣乘起來，剩下繞 $z$ 轉 $-0.0100$，正好是 $-\varepsilon^2$。所以 $[J_1, J_2] = iJ_3$：差的那一點是繞第三個軸的轉動。</p>
+      <div data-eq="loop">$$\T{lp}{e^{i\varepsilon J_2}\,e^{i\varepsilon J_1}\,e^{-i\varepsilon J_2}\,e^{-i\varepsilon J_1}} = I + \varepsilon^2\,\T{cm}{[J_1, J_2]} + \cdots$$</div>
+    </div></section>
+
+    <section class="step" data-step="kcomm"><div class="step-in">
+      <p class="kicker">02 · 合成</p>
+      <h2>boost 繞一圈，剩下的是轉動</h2>
+      <p>同一圈換成 boost：沿 $x$、$y$、$-x$、$-y$ 各 boost $\varepsilon$。把 $K_1 K_2 - K_2 K_1$ 乘開，結果不是任何一個 $K$，而是 $-iJ_3$。boost 自己湊不成一組：沿 $x$ 再沿 $y$ 的兩次 boost，等於一次 boost 再加一個轉動。負號表示這次剩下的轉動方向跟上一步相反。</p>
+      <p>例子：$\varepsilon = 0.1$ 時剩下繞 $z$ 轉 $+0.0100$。有限的 boost 也一樣：往下捲，兩個 boost 的速度從 0 加到 $0.95c$。火箭 $0.6c$ 往側面發射 $0.6c$ 的探測器，探測器的座標軸轉了 $12.7°$。原子裡的電子一直改變速度方向，自旋就這樣慢慢轉，叫 Thomas 進動。</p>
+      <div data-eq="kcomm">$$[\T{k1}{K_1}, \T{k2}{K_2}] = -i\,\T{j3}{J_3}$$</div>
+    </div></section>
+
+    <section class="step" data-step="jk"><div class="step-in">
+      <p class="kicker">02 · 合成</p>
+      <h2>轉動和 boost 之間</h2>
+      <p>最後一組交換子是轉動對 boost。Shankar 式 (12.4.14)：$V$ 是向量算符，若 $[V_i, L_j] = i\hbar\,\epsilon_{ijk}V_k$。這裡 $\K$ 正是這樣，所以 $\K$ 是一個向量：轉一下座標，boost 的方向跟著轉。</p>
+      <p>三組關係放在一起：$\J$ 和 $\J$ 得到 $\J$，$\J$ 和 $\K$ 得到 $\K$，$\K$ 和 $\K$ 又得到 $\J$。六個生成元互相糾纏，沒辦法只拿出 boost 來討論。</p>
+      <div data-eq="jk">$$[\T{ji}{J_i}, K_j] = i\,\epsilon_{ijk}\,\T{kk}{K_k}$$</div>
+    </div></section>
+
+    <section class="step" data-step="ab"><div class="step-in">
+      <p class="kicker">03 · 拆開</p>
+      <h2>換一組變數</h2>
+      <p>把 $\J$ 和 $\K$ 組合成兩個新的向量 $\A$、$\B$。$K_i^\dagger = -K_i$，所以 $(iK_i)^\dagger = iK_i$：$iK$ 是 Hermitian，$\A$ 和 $\B$ 也都是 Hermitian。</p>
+      <p>反過來 $\J = \A + \B$、$\K = -i(\A - \B)$，六個生成元一個也沒少，只是換了座標。</p>
+      <div data-eq="ab">$$\T{a}{\A = \tfrac12(\J + i\K)}, \qquad \T{b}{\B = \tfrac12(\J - i\K)}$$</div>
+    </div></section>
+
+    <section class="step" data-step="aa"><div class="step-in">
+      <p class="kicker">03 · 拆開</p>
+      <h2>把 A 的交換子展開</h2>
+      <p>$[A_1, A_2]$ 展開成四個交換子，每一個都是上一章算過的。兩個 $[J, K]$ 型的項各給 $i \cdot iK_3 = -K_3$；$[K_1, K_2]$ 前面帶負號，$-(-iJ_3)$ 反而變成 $+iJ_3$。</p>
+      <p>關鍵是那個負號：如果 $[K_1, K_2]$ 是 $+iJ_3$，兩個 $J_3$ 會互相抵消，就湊不成角動量了。</p>
+      <div data-eq="aa">$$[A_1, A_2] = \tfrac14\T{px}{\big(\T{t1}{[J_1, J_2]} + \T{t2}{i[J_1, K_2] + i[K_1, J_2]} \T{t4}{{} - [K_1, K_2]}\big)}$$</div>
+    </div></section>
+
+    <section class="step" data-step="aa2"><div class="step-in">
+      <p class="kicker">03 · 拆開</p>
+      <h2>又是一份角動量</h2>
+      <p>四項加起來是 $2iJ_3 - 2K_3$，提出 $i$ 就是 $\tfrac{i}{2}(J_3 + iK_3) = iA_3$。$[A_1, A_2] = iA_3$ 跟 $[J_1, J_2] = iJ_3$ 長得一模一樣，換成其他分量也一樣：$\A$ 是一份角動量。$\B$ 照同樣的步驟得到 $[B_i, B_j] = i\epsilon_{ijk}B_k$。</p>
+      <p>頁面上的程式把 $\J$、$\K$ 的 $4 \times 4$ 矩陣代進去，九組 $[A_i, A_j]$ 和九組 $[B_i, B_j]$ 都檢查過。</p>
+      <div data-eq="aa2">$$[A_1, A_2] = \tfrac14(2iJ_3 - 2K_3) = \T{r}{iA_3}$$</div>
+    </div></section>
+
+    <section class="step" data-step="ab0"><div class="step-in">
+      <p class="kicker">03 · 拆開</p>
+      <h2>兩份角動量互不相干</h2>
+      <p>交叉項 $[A_1, B_2]$ 同樣展開成四項，只是有兩個符號跟上一步相反：兩個 $J_3$ 抵消，兩個 $K_3$ 也抵消。$\A$ 和 $\B$ 完全對易。</p>
+      <p>原本六個糾纏的生成元，變成兩份各自獨立的角動量。程式檢查了全部九組 $[A_i, B_j]$，都是零矩陣。</p>
+      <div data-eq="ab0">$$[A_1, B_2] = \tfrac14\T{qx}{\big(\T{u1}{[J_1, J_2]} \T{u2}{{} - i[J_1, K_2] + i[K_1, J_2]} \T{u4}{{} + [K_1, K_2]}\big)} = \T{z}{0}$$</div>
+    </div></section>
+
+    <section class="step" data-step="label"><div class="step-in">
+      <p class="kicker">03 · 拆開</p>
+      <h2>每個粒子兩個標籤</h2>
+      <p>角動量的理論（Shankar 第 12 章）告訴我們：一份角動量的表示由 $j = 0, \tfrac12, 1, \dots$ 標記，有 $2j + 1$ 維。現在有兩份，所以相對論允許的每一種粒子都帶兩個標籤 $(j_A, j_B)$，維度相乘。</p>
+      <p>檢查一下：拿我們一直在用的四維向量 $(ct, x, y, z)$ 來算，$\A^2$ 是 $0.75$ 乘單位矩陣，$0.75 = \tfrac12 \cdot \tfrac32$，所以 $j_A = \tfrac12$，$j_B$ 也是。四維向量就是 $(\tfrac12, \tfrac12)$，$2 \times 2 = 4$，對得上。</p>
+      <div data-eq="label">$$\A^2 = j_A(j_A + 1), \quad \B^2 = j_B(j_B + 1), \quad \T{d}{\dim = (2j_A + 1)(2j_B + 1)}$$</div>
+    </div></section>
+
+    <section class="step" data-step="parity"><div class="step-in">
+      <p class="kicker">04 · 鏡子</p>
+      <h2>鏡子把 A 和 B 對調</h2>
+      <p>宇稱把位置反過來：速度反向，所以 $\K \to -\K$；角動量 $\vec r \times \vec p$ 兩個因子都反向，所以 $\J \to \J$。代進定義，$\A$ 和 $\B$ 對調，標籤 $(j_A, j_B)$ 變成 $(j_B, j_A)$。</p>
+      <p>電子是 $(\tfrac12, 0) \oplus (0, \tfrac12)$，兩半都有，鏡像還是電子；光子也一樣。參與弱作用的微中子只有 $(0, \tfrac12)$，它的鏡像 $(\tfrac12, 0)$ 在自然界找不到。弱作用裡有一個沒有鏡像的粒子，所以弱作用不可能對鏡子對稱：這就是 Wu 實驗看到的宇稱不守恆。</p>
+      <div data-eq="parity">$$\T{j}{\J \to \J}, \quad \T{k}{\K \to -\K} \quad\Longrightarrow\quad \T{sw}{\A \leftrightarrow \B}$$</div>
+    </div></section>
+
+    <section class="step" data-step="run"><div class="step-in">
+      <p class="kicker">05 · 代入三組</p>
+      <h2>三組 boost 跑過前七行</h2>
+      <p>回到黑板，把第 1 到 7 行代入三組 boost，每組兩次同樣的速度。第 1、3 行是單一個 boost，第 4、5 行是同軸合成，第 7 行是先沿 $x$ 再沿 $y$ 剩下的轉角。</p>
+      <p>$0.1c$ 那一組，合成速度幾乎就是 $0.2c$，轉角只有 $0.3°$，日常速度下看不到這些效應。$0.9c$ 那一組，兩次 boost 剩下的轉動有 $42.9°$：兩個 boost 合起來，明顯不是一個 boost。</p>
+    </div></section>
+
+    <section class="step" data-step="end"><div class="step-in">
+      <p class="kicker">06 · 回顧</p>
+      <h2>整面黑板，填上三組 boost</h2>
+      <p>整段推導只用了 Shankar 的兩招：生成元是很小的變換多出來的那一項，交換子是繞一圈差的那一點。用在 boost 上，負號讓 $[K_1, K_2]$ 落回轉動；同一個負號讓 $\J \pm i\K$ 拆成兩份角動量，鏡子再把兩份對調。橘色那一格是兩個 boost 剩下最大轉動的地方。</p>
+    </div></section>
+  </div>
+
+  <div class="mw-stage" data-stage role="img" aria-label="推導舞台：一次一個式子，開頭和結尾是整面黑板">
+    <div class="mw-board-host" data-board-host></div><div class="mw-eqs" data-eqs></div>
+    <svg class="mw-ov" data-ov aria-hidden="true"></svg><div class="mw-notes" data-notes aria-hidden="true"></div>
+    <div class="mw-figwrap" data-figwrap aria-hidden="true"><p class="mw-fig-title" data-fig-title></p><div class="mw-figs" data-figs></div></div>
+  </div>
+</div>
+
+<footer class="mw-outro wrap mw-up">
+  <p class="kicker">Sources</p>
+  <ul class="mw-sources">
+    <li>R. Shankar, <i>Principles of Quantum Mechanics</i>, 2nd ed.：§11.2 平移的生成元、式 (12.4.2)–(12.4.4) 繞一圈的檢驗、式 (12.4.12) 有限轉動、式 (12.4.14) 向量算符。</li>
+    <li>Hedgehog Notes Week 13〈Symmetries and Conservation Laws〉的 Poincaré 群一節：$K_1$、$J_3$ 的矩陣、$\A$ 與 $\B$、微中子的標籤。</li>
+    <li>頁面上的數字和交換子都由頁面上的程式用 $4 \times 4$ 矩陣算出來。</li>
+  </ul>
+</footer>

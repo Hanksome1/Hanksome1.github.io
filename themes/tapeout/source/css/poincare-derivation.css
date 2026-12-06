@@ -1,0 +1,10 @@
+.is-poincare-derivation .statusbar { display: none; }
+
+/* this page's own figure styles (the shared vocabulary is in mathwalk.css) */
+.mw .fig .cone { stroke: var(--line-2); stroke-width: 1; stroke-dasharray: 2 4; fill: none; }
+.mw .fig .poly { fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linejoin: round; }
+.mw .fig .frame { stroke: var(--ink-3); stroke-width: 1.6; stroke-linecap: round; fill: none; }
+.mw .fig .frame-b { stroke: var(--c2); stroke-width: 2.4; stroke-linecap: round; fill: none; }
+.mw .fig .wedge { fill: color-mix(in srgb, var(--c2) 16%, transparent); stroke: none; }
+.mw .fig .row-line { stroke: var(--line); stroke-width: 1; }
+.mw .fig .lab.lg { font-size: 16px; fill: var(--ink-2); }
