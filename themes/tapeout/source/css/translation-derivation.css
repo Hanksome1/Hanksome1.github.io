@@ -1,0 +1,4 @@
+.is-translation-derivation .statusbar { display: none; }
+
+/* this page's own figure styles (the shared vocabulary is in mathwalk.css) */
+.mw .fig .curve-exact { fill: none; stroke: var(--ink); stroke-width: 2; stroke-dasharray: 2 5; stroke-linecap: round; opacity: .75; }

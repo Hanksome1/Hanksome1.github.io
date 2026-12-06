@@ -1,0 +1,201 @@
+<header class="mw-hero wrap mw-up">
+  <p class="kicker">§ Walkthrough — 量子力學 / 對稱</p>
+  <h1>推一下整個空間<br>動量為什麼<em>守恆</em></h1>
+  <p class="mw-lede">Shankar 第 11 章從一件小事開始：把粒子往右推 $\varepsilon$。這個平移算符 $T(\varepsilon)$ 只用動量就寫得出來，$T(\varepsilon) = e^{-i\varepsilon P/\hbar}$，所以「空間哪裡都一樣」直接推出 $[P, H] = 0$，也就是動量守恆。這一頁把這段推一次。右邊一次只放一個式子，上面小字是它從哪一式來；講到哪一項，那一項就變色或推近，底下標出它的意思和代入的數字。</p>
+  <dl class="mw-meta">
+    <div><dt>出處</dt><dd>Shankar, <i>Principles of QM</i>, §11.1–11.2</dd></div>
+    <div><dt>代入</dt><dd>高斯波包、尖角 $e^{-|x|}$、斜坡 $V = Fx$；$\varepsilon = 1.5$</dd></div>
+    <div><dt>單位</dt><dd>$\hbar = m = 1$</dd></div>
+  </dl>
+  <p class="mw-hint">往下捲 ↓<button class="hero-play" type="button" data-play-hero hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg>自動播放</button></p>
+</header>
+
+<div class="mw" data-mw>
+  <div class="mw-text">
+    <nav class="rail" aria-label="播放與章節">
+      <div class="rail-row">
+        <div class="player" data-player data-l-idle="自動播放" data-l-run="暫停" data-l-done="重播">
+          <button class="pl-btn" type="button" data-play><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg><span data-play-label>自動播放</span></button>
+          <span class="pl-spd" role="group" aria-label="播放速度"><button type="button" data-spd="0.5">0.5×</button><button type="button" data-spd="1">1×</button><button type="button" data-spd="1.5">1.5×</button><button type="button" data-spd="2">2×</button></span>
+        </div>
+        <span class="rail-c" data-hud-c></span>
+      </div>
+      <ol class="chaps" data-chaps></ol>
+    </nav>
+
+    <!-- notes that need math: a step's note '#id' copies this span's rendered HTML -->
+    <div class="mw-src" hidden>
+      <span data-note="n-kink">$x = 0$ 沒有導數</span>
+      <span data-note="n-phi">$|\phi(p)|$ 不變</span>
+    </div>
+
+    <section class="step" data-step="overview"><div class="step-in">
+      <p class="kicker">00 · 概觀</p>
+      <h2>一整面黑板</h2>
+      <p>右邊是整段推導，13 行。先定義平移算符，看它怎麼搬動波函數 <i class="mr ch" data-ch="def">01</i>；再用泰勒展開找出它的生成元，答案是動量 <i class="mr ch" data-ch="gen">02</i>。接著看 $\langle X\rangle$ 和 $\langle P\rangle$ 被推之後怎麼變 <i class="mr ch" data-ch="ev">03</i>，然後把「$H$ 平移不變」翻成 $[P, H] = 0$，得到動量守恆 <i class="mr ch" data-ch="cons">04</i>，最後推廣到兩個粒子 <i class="mr ch" data-ch="two">05</i>。</p>
+      <p>三個例子貫穿全頁：A 是平地上的高斯波包，B 是有尖角的 $e^{-|x|}$，C 是同一個高斯波包放在斜坡 $V = Fx$ 上。最後把它們代進黑板 <i class="mr ch" data-ch="run">06</i>：B 會卡在泰勒展開那一行，C 會卡在守恆那三行。</p>
+      <div data-board>$$\begin{aligned}
+\T{r1}{T(\varepsilon)\,|x\rangle} &\T{r1}{{} = |x+\varepsilon\rangle} \\
+\T{r2}{\psi_\varepsilon(x)} &\T{r2}{{} = \psi(x-\varepsilon)} \\
+\T{r3}{T^\dagger(\varepsilon)\,T(\varepsilon)} &\T{r3}{{} = I} \\[8pt]
+\T{r4}{\psi(x-\varepsilon)} &\T{r4}{{} = \textstyle\sum_n \frac{(-\varepsilon)^n}{n!}\,\psi^{(n)}(x)} \\
+\T{r5}{T(\varepsilon)} &\T{r5}{{} = e^{-i\varepsilon P/\hbar}} \\
+\T{r6}{\langle p|T(\varepsilon)|\psi\rangle} &\T{r6}{{} = e^{-ip\varepsilon/\hbar}\,\phi(p)} \\[8pt]
+\T{r7}{T^\dagger X\,T} &\T{r7}{{} = X + \varepsilon I} \\
+\T{r8}{T^\dagger P\,T} &\T{r8}{{} = P} \\[8pt]
+\T{r9}{T^\dagger H\,T} &\T{r9}{{} = H} \\
+\T{r10}{[P, H]} &\T{r10}{{} = 0} \\
+\T{r11}{d\langle P\rangle/dt} &\T{r11}{{} = 0} \\[8pt]
+\T{r12}{T(\varepsilon)\,|x_1, x_2\rangle} &\T{r12}{{} = |x_1+\varepsilon,\ x_2+\varepsilon\rangle} \\
+\T{r13}{d\langle P_1 + P_2\rangle/dt} &\T{r13}{{} = 0}
+\end{aligned}$$</div>
+    </div></section>
+
+    <section class="step" data-step="def"><div class="step-in">
+      <p class="kicker">01 · 定義平移</p>
+      <h2>平移算符：把 x 搬到 x + ε</h2>
+      <p>經典力學裡，平移就是把每個位置加 $\varepsilon$。量子力學裡用一個算符 $T(\varepsilon)$ 來做：作用在位置本徵態 $|x\rangle$ 上，得到 $|x+\varepsilon\rangle$。其他態都是 $|x\rangle$ 的疊加，所以這一行就把 $T(\varepsilon)$ 定義完了。</p>
+      <p>例子 A 的波包峰在 $x = -1$，$\varepsilon = 1.5$，推完峰在 $0.5$。</p>
+      <div data-eq="def">$$\T{T}{T(\varepsilon)}\,\T{x}{|x\rangle} = \T{xe}{|x+\varepsilon\rangle}$$</div>
+    </div></section>
+
+    <section class="step" data-step="wave"><div class="step-in">
+      <p class="kicker">01 · 定義平移</p>
+      <h2>波函數怎麼動：ψ(x − ε)</h2>
+      <p>推完的態 $|\psi_\varepsilon\rangle = T(\varepsilon)|\psi\rangle$，它的波函數是 $\langle x|\psi_\varepsilon\rangle$。把 $|\psi\rangle$ 用 $|x'\rangle$ 展開，$T$ 把每個 $|x'\rangle$ 搬到 $|x'+\varepsilon\rangle$，內積 $\langle x|x'+\varepsilon\rangle = \delta(x - x' - \varepsilon)$ 只留下 $x' = x - \varepsilon$。所以是減號：現在在 $x$ 的值，是原本在 $x - \varepsilon$ 的值。整條曲線往右移，不是往左。</p>
+      <p>往下捲，$\varepsilon$ 從 0 走到 1.5。例子 A 的 $|\psi|^2$ 原樣往右滑，峰從 $-1$ 到 $0.5$；實部的波紋也一起滑，所以 $\langle p\rangle = 1.2$ 不變。</p>
+      <div data-eq="wave">$$\psi_\varepsilon(x) = \langle x|T(\varepsilon)|\psi\rangle = \int dx'\,\langle x|x'+\varepsilon\rangle\,\psi(x') = \psi(\T{m}{x-\varepsilon})$$</div>
+    </div></section>
+
+    <section class="step" data-step="unit"><div class="step-in">
+      <p class="kicker">01 · 定義平移</p>
+      <h2>T 是么正的</h2>
+      <p>平移不會改變總機率。$\langle x|T^\dagger T|x'\rangle = \langle x+\varepsilon|x'+\varepsilon\rangle = \delta(x - x')$，對所有 $x, x'$ 都成立，所以 $T^\dagger T = I$。往回推 $\varepsilon$ 就是推 $-\varepsilon$，所以 $T^\dagger(\varepsilon) = T(-\varepsilon)$。</p>
+      <p>$T$ 么正但不是厄米的，所以它不是可觀測量，它的本徵值是大小為 1 的相位。三個例子推完，總機率都還是 $1.000$。</p>
+      <div data-eq="unit">$$\T{Td}{T^\dagger(\varepsilon)}\,T(\varepsilon) = \T{I}{I}$$</div>
+    </div></section>
+
+    <section class="step" data-step="taylor"><div class="step-in">
+      <p class="kicker">02 · 找生成元</p>
+      <h2>把 ψ(x − ε) 泰勒展開</h2>
+      <p>要把 $T$ 寫成算符，先在 $x$ 附近展開 $\psi(x - \varepsilon)$：第 $n$ 項是 $(-\varepsilon)^n/n!$ 乘上 $n$ 階導數。這正是指數函數的級數，只是把數字換成 $d/dx$，所以可以整個寫成 $e^{-\varepsilon\,d/dx}$。</p>
+      <p>往下捲，級數一項一項加上去。例子 A：只留第 0 項時跟目標差 $2.256$（把差的平方積分），加到 $n = 7$ 還差 $0.680$，到 $n = 13$ 已經是 $0.000$。高斯在每一點都可以無限微分，級數收斂到正確的 $\psi(x - 1.5)$。</p>
+      <div data-eq="tay">$$\psi(x-\varepsilon) = \sum_{n=0}^{\infty} \T{c}{\frac{(-\varepsilon)^n}{n!}}\,\T{d}{\frac{d^n\psi}{dx^n}} = \T{exp}{e^{-\varepsilon\,d/dx}}\,\psi(x)$$</div>
+    </div></section>
+
+    <section class="step" data-step="kink"><div class="step-in">
+      <p class="kicker">02 · 找生成元</p>
+      <h2>尖角：級數收斂到錯的曲線</h2>
+      <p>換成例子 B，$e^{-|x|}$ 在 $x = 0$ 有尖角。在 $x > 0$ 的任一點，函數局部長得像 $e^{-x}$，泰勒級數只看得到這一側，於是一路收斂到 $e^{-(x-\varepsilon)}$。但在 $0 < x < \varepsilon$，往左推 $\varepsilon$ 會跨過尖角，真正的值是 $e^{-(\varepsilon - x)}$。</p>
+      <p>在 $x = 0^+$，級數給 $e^{1.5} = 4.48$，正確答案是 $e^{-1.5} = 0.22$。項數再多也沒用：差距停在 $7.02$，剛好是 $\sinh 3 - 3$。這一格在黑板上標成橘色。</p>
+    </div></section>
+
+    <section class="step" data-step="gen"><div class="step-in">
+      <p class="kicker">02 · 找生成元</p>
+      <h2>d/dx 就是動量</h2>
+      <p>在位置表象裡，動量算符是 $P = -i\hbar\,d/dx$，這是從 $[X, P] = i\hbar$ 推出來的。把指數裡的 $-\varepsilon\,d/dx$ 拆成 $-i\varepsilon/\hbar$ 乘上 $-i\hbar\,d/dx$：兩個 $-i$ 相乘是 $-1$，$\hbar$ 消掉，左右相等。</p>
+      <p>$\hbar = 1$、$\varepsilon = 1.5$ 時，指數是 $-1.5i\,P$。到這裡指數裡已經沒有 $d/dx$，只剩動量算符。</p>
+      <div data-eq="gen">$$\T{a}{-\varepsilon\,\frac{d}{dx}} = -\frac{i\varepsilon}{\hbar}\,\T{P}{\Big(-i\hbar\,\frac{d}{dx}\Big)}$$</div>
+    </div></section>
+
+    <section class="step" data-step="Tp"><div class="step-in">
+      <p class="kicker">02 · 找生成元</p>
+      <h2>平移的生成元是動量</h2>
+      <p>代回 $e^{-\varepsilon\,d/dx}$，得到 $T(\varepsilon) = e^{-i\varepsilon P/\hbar}$。$P$ 叫做平移的生成元：任何平移都是 $P$ 的指數。這也可以反過來當動量的定義，完全不用提 $mv$。</p>
+      <p>Shankar 的寫法是先看無窮小平移 $T(\varepsilon) \approx I - i\varepsilon G/\hbar$，比對 $\psi(x) - \varepsilon\,\psi'(x)$ 得到 $G = P$，再把 $N$ 個 $\varepsilon/N$ 的小平移串起來，$N \to \infty$ 時就是同一個指數。</p>
+      <div data-eq="Tp">$$T(\varepsilon) = e^{\T{ex}{-i\,\T{e}{\varepsilon}\,\T{P}{P}/\T{h}{\hbar}}}$$</div>
+    </div></section>
+
+    <section class="step" data-step="mom"><div class="step-in">
+      <p class="kicker">02 · 找生成元</p>
+      <h2>在動量空間只是一個相位</h2>
+      <p>$T$ 只由 $P$ 組成，所以作用在動量本徵態 $|p\rangle$ 上時，$P$ 換成數字 $p$，$T$ 只乘一個相位 $e^{-ip\varepsilon/\hbar}$。動量空間的波函數 $\phi(p)$ 大小不變，每個 $p$ 轉的角度跟 $p$ 成正比。這裡完全不用到導數，所以尖角也沒問題。</p>
+      <p>往下捲，$\varepsilon$ 從 0 走到 1.5。左邊是例子 B 的 $\phi(p) = \sqrt{2/\pi}\,/(1 + p^2)$：黑線是大小，不動；橘線是乘上相位後的實部，越來越扭。右邊用 FFT 把它轉回位置空間：尖角原樣移到 $x = 1.5$，跟目標的差距一路是 $0.000$。</p>
+      <div data-eq="mom">$$\langle p|T(\varepsilon)|\psi\rangle = \T{ph}{e^{-ip\varepsilon/\hbar}}\,\T{phi}{\phi(p)}$$</div>
+    </div></section>
+
+    <section class="step" data-step="xs"><div class="step-in">
+      <p class="kicker">03 · 期望值</p>
+      <h2>推完，⟨X⟩ 多 ε</h2>
+      <p>推完的態算 $\langle X\rangle$：$\langle\psi_\varepsilon|X|\psi_\varepsilon\rangle = \langle\psi|T^\dagger X T|\psi\rangle$。寫成積分，$\int \psi^*(x-\varepsilon)\,x\,\psi(x-\varepsilon)\,dx$，換變數 $x' = x - \varepsilon$ 就是 $\langle X\rangle + \varepsilon$。對所有 $\psi$ 都成立，所以算符本身滿足 $T^\dagger X T = X + \varepsilon I$。</p>
+      <p>例子 A：$\langle X\rangle$ 從 $-1.00$ 變成 $0.50$；例子 B 從 $0$ 變成 $1.50$。</p>
+      <div data-eq="xs">$$\T{l}{T^\dagger X\,T} = X + \T{e}{\varepsilon I}$$</div>
+    </div></section>
+
+    <section class="step" data-step="ps"><div class="step-in">
+      <p class="kicker">03 · 期望值</p>
+      <h2>推完，⟨P⟩ 不變</h2>
+      <p>$T = e^{-i\varepsilon P/\hbar}$ 是 $P$ 的函數，跟 $P$ 對易，所以 $T^\dagger P T = T^\dagger T P = P$。兩種寫法說的是同一件事：把整個系統搬走，動量不會變。</p>
+      <p>例子 A 推完 $\langle P\rangle$ 還是 $1.20$，例子 B 還是 $0$。前一頁圖上實部的波紋一起滑，間距沒變，就是這件事。</p>
+      <div data-eq="ps">$$\T{r}{T^\dagger P\,T = P} \quad\Longleftrightarrow\quad \T{c}{[P, T(\varepsilon)] = 0}$$</div>
+    </div></section>
+
+    <section class="step" data-step="inv"><div class="step-in">
+      <p class="kicker">04 · 對稱與守恆</p>
+      <h2>H 推完變不變</h2>
+      <p>$H = P^2/2m + V(X)$。用上一章的兩個結果：$P$ 推完不變，$X$ 推完變 $X + \varepsilon$，所以 $T^\dagger H T$ 只有位能那一項會變。「空間哪裡都一樣」的意思就是 $V(X + \varepsilon) = V(X)$，也就是 $T^\dagger H T = H$。</p>
+      <p>例子 A、B 在平地上，$V = 0$，推完還是 0。例子 C 在斜坡 $V = Fx$ 上，$F = 0.5$，推完多出 $F\varepsilon = 0.75$：斜坡上每個位置都不一樣，這個對稱沒有了。</p>
+      <div data-eq="inv">$$T^\dagger H\,T = \T{kin}{\frac{P^2}{2m}} + \T{V}{V(X+\varepsilon)}$$</div>
+    </div></section>
+
+    <section class="step" data-step="comm"><div class="step-in">
+      <p class="kicker">04 · 對稱與守恆</p>
+      <h2>展開到一次：[P, H] = 0</h2>
+      <p>取很小的 $\varepsilon$，$T \approx I - i\varepsilon P/\hbar$，$T^\dagger \approx I + i\varepsilon P/\hbar$。乘開，$T^\dagger H T = H + (i\varepsilon/\hbar)(PH - HP)$，多出來的就是對易子。所以 $H$ 平移不變，等於 $[P, H] = 0$。</p>
+      <p>例子 C：$[P, FX] = -i\hbar F$，代進去是 $(i\varepsilon/\hbar)(-i\hbar F) = F\varepsilon = 0.75$，跟上一步直接推的結果一樣。平地上這一項是 0。</p>
+      <div data-eq="comm">$$T^\dagger H\,T = H + \T{c}{\frac{i\varepsilon}{\hbar}\,[P, H]} + \mathcal{O}(\varepsilon^2)$$</div>
+    </div></section>
+
+    <section class="step" data-step="ehr"><div class="step-in">
+      <p class="kicker">04 · 對稱與守恆</p>
+      <h2>Ehrenfest：⟨P⟩ 不隨時間變</h2>
+      <p>Ehrenfest 定理說，任何不顯含時間的算符 $\Omega$，期望值的變化率是 $\langle[\Omega, H]\rangle/i\hbar$。$\Omega$ 取 $P$，右邊的對易子是 0，所以 $\langle P\rangle$ 守恆。這就是第 11 章的主旨：一個對稱對應一個守恆量，空間平移對應動量。</p>
+      <p>往下捲，$t$ 從 0 走到 3。平地上的波包一邊走一邊變寬，$\langle P\rangle$ 一直是 $1.20$。斜坡上 $\langle[P, H]\rangle/i\hbar = -F$，$\langle P\rangle$ 每單位時間少 $0.5$，到 $t = 3$ 變成 $-0.30$，波包掉頭往回走。</p>
+      <div data-eq="ehr">$$\T{l}{\frac{d\langle P\rangle}{dt}} = \T{c}{\frac{\langle [P, H]\rangle}{i\hbar}}$$</div>
+    </div></section>
+
+    <section class="step" data-step="two"><div class="step-in">
+      <p class="kicker">05 · 兩個粒子</p>
+      <h2>兩個粒子一起推</h2>
+      <p>兩個粒子時，平移是把兩個都推 $\varepsilon$：$|x_1, x_2\rangle \to |x_1+\varepsilon, x_2+\varepsilon\rangle$。照第 02 章的做法，對 $x_1$ 和 $x_2$ 各展開一次，指數裡出現 $d/dx_1 + d/dx_2$，生成元是總動量 $P_1 + P_2$。</p>
+      <p>這只要求兩個一起推。只推其中一個是另一個算符，生成元是 $P_1$ 或 $P_2$ 自己。</p>
+      <div data-eq="two">$$T(\varepsilon) = e^{-i\varepsilon\,\T{P}{(P_1 + P_2)}/\hbar}$$</div>
+    </div></section>
+
+    <section class="step" data-step="pair"><div class="step-in">
+      <p class="kicker">05 · 兩個粒子</p>
+      <h2>只看距離的作用力：總動量守恆</h2>
+      <p>兩個粒子之間的作用力只看距離，$V = V(x_1 - x_2)$。兩個一起推，距離不變，所以 $[P_1 + P_2, H] = 0$，總動量守恆。各自的 $P_1$、$P_2$ 跟 $V$ 不對易，會變；只有加起來不變。</p>
+      <p>往下捲，$t$ 從 0 走到 4。質量相同，粒子 1 從 $x = -6$ 帶著動量 3 撞向靜止在 0 的粒子 2，排斥位能是高 6、寬 0.5 的高斯。$t = 2$ 時兩邊各約 $1.5$；最後粒子 1 剩 $0.28$，粒子 2 拿到 $2.72$，總和一直是 $3.00$。數值的做法是拆成質心和相對座標：質心是自由粒子，相對運動用 split-operator 一步一步算。</p>
+      <div data-eq="pair">$$\frac{d}{dt}\langle \T{p1}{P_1} + \T{p2}{P_2}\rangle = \T{z}{0}, \qquad V = V(x_1 - x_2)$$</div>
+    </div></section>
+
+    <section class="step" data-step="run"><div class="step-in">
+      <p class="kicker">06 · 代入三個例子</p>
+      <h2>把 A、B、C 代進黑板</h2>
+      <p>回到黑板，一欄一個例子，填第 2 到 11 行：峰或尖角搬到哪、總機率、泰勒級數和 $e^{-i\varepsilon P}$ 各自跟目標差多少、$\langle X\rangle$ 和 $\langle P\rangle$，以及 $H$ 推完多出多少、$[P, H]$、$d\langle P\rangle/dt$。</p>
+      <p>A 每一行都成立。B 卡在第 4 行：泰勒級數差 $7.02$，但第 5 行用 $e^{-i\varepsilon P}$ 差 $0.000$，所以第 4 行只是推導用的工具，答案本身沒有錯。C 前 8 行跟 A 一樣，到第 9 到 11 行斜坡破壞了平移對稱，$\langle P\rangle$ 以 $-0.5$ 的速率減少。</p>
+    </div></section>
+
+    <section class="step" data-step="end"><div class="step-in">
+      <p class="kicker">07 · 回顧</p>
+      <h2>整面黑板，填上三個例子</h2>
+      <p>整段推導只用了兩件事：平移算符可以寫成 $e^{-i\varepsilon P/\hbar}$，以及 Ehrenfest 定理。前者把「推一下」變成「動量的函數」，後者把「跟 $H$ 對易」變成「不隨時間變」。橘色是兩個例外：尖角讓泰勒級數失效，斜坡讓平移對稱失效。</p>
+    </div></section>
+  </div>
+
+  <div class="mw-stage" data-stage role="img" aria-label="推導舞台：一次一個式子，開頭和結尾是整面黑板">
+    <div class="mw-board-host" data-board-host></div><div class="mw-eqs" data-eqs></div>
+    <svg class="mw-ov" data-ov aria-hidden="true"></svg><div class="mw-notes" data-notes aria-hidden="true"></div>
+    <div class="mw-figwrap" data-figwrap aria-hidden="true"><p class="mw-fig-title" data-fig-title></p><div class="mw-figs" data-figs></div></div>
+  </div>
+</div>
+
+<footer class="mw-outro wrap mw-up">
+  <p class="kicker">Sources</p>
+  <ul class="mw-sources">
+    <li>R. Shankar, <i>Principles of Quantum Mechanics</i>, 2nd ed., Ch. 11 “Symmetries and Their Consequences”，§11.1–11.2：平移算符、生成元 $P$、平移不變與動量守恆、兩粒子的總動量。</li>
+    <li>相關推導：<a href="/lab/uncertainty-derivation/">測不準關係逐行推導（Shankar Ch. 9）</a>。</li>
+    <li>圖上和黑板上的數字都由頁面上的程式算出來：$\hbar = m = 1$、$\varepsilon = 1.5$；高斯波包 $x_0 = -1$、$\sigma = 0.7$、$p_0 = 1.2$；斜坡 $F = 0.5$。$e^{-i\varepsilon P}$ 用 2048 點 FFT 作用；兩粒子的相對運動用 split-operator 法，時間步長 0.0125。</li>
+  </ul>
+</footer>
