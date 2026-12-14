@@ -1,0 +1,209 @@
+<header class="mw-hero wrap mw-up">
+  <p class="kicker">§ Walkthrough — 量子力學 / 角動量</p>
+  <h1>爬一座梯子<br>角動量為什麼有<em>半整數</em></h1>
+  <p class="mw-lede">$\ell = 1$ 的態量 $L_z$ 只會得到 $+\hbar$、$0$、$-\hbar$，可是 $\mathbf{L}$ 的長度是 $\sqrt{2}\,\hbar = 1.41\,\hbar$：箭頭比它最大的分量還長，永遠不能指向 $z$。Shankar §12.5 只用對易關係就把這件事算出來：$L^2$ 和 $L_z$ 一起標記態，$L_\pm$ 一階一階往上往下走，階梯兩端都要停，停得住的條件就是量子化。答案除了整數，還多了半整數。這一頁把這段推一次。右邊一次只放一個式子，上面小字是它從哪一式來；講到哪一項，那一項就變色或推近，底下標出它的意思和代入的數字。</p>
+  <dl class="mw-meta">
+    <div><dt>出處</dt><dd>Shankar, <i>Principles of QM</i>, §12.5</dd></div>
+    <div><dt>代入</dt><dd>$j = \tfrac12$、$j = 1$，頂在 $0.7\,\hbar$ 的試探梯子</dd></div>
+    <div><dt>單位</dt><dd>$\hbar = 1$</dd></div>
+  </dl>
+  <p class="mw-hint">往下捲 ↓<button class="hero-play" type="button" data-play-hero hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg>自動播放</button></p>
+</header>
+
+<div class="mw" data-mw>
+  <div class="mw-text">
+    <nav class="rail" aria-label="播放與章節">
+      <div class="rail-row">
+        <div class="player" data-player data-l-idle="自動播放" data-l-run="暫停" data-l-done="重播">
+          <button class="pl-btn" type="button" data-play><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg><span data-play-label>自動播放</span></button>
+          <span class="pl-spd" role="group" aria-label="播放速度"><button type="button" data-spd="0.5">0.5×</button><button type="button" data-spd="1">1×</button><button type="button" data-spd="1.5">1.5×</button><button type="button" data-spd="2">2×</button></span>
+        </div>
+        <span class="rail-c" data-hud-c></span>
+      </div>
+      <ol class="chaps" data-chaps></ol>
+    </nav>
+
+    <!-- notes that need math: a step's note '#id' copies this span's rendered HTML -->
+    <div class="mw-src" hidden>
+      <span data-note="n-len">長度的平方：不管方向</span>
+      <span data-note="n-a">$-i\hbar L_yL_z + i\hbar L_yL_z = 0$</span>
+      <span data-note="n-b">$-i\hbar L_zL_y + i\hbar L_zL_y = 0$</span>
+      <span data-note="n-pm">像諧振子的 $a^\dagger$、$a$</span>
+      <span data-note="n-shift">$\beta$ 移了 $\pm\hbar$，$\alpha$ 不變</span>
+      <span data-note="n-pos">$\langle L_x^2 + L_y^2\rangle \ge 0$</span>
+      <span data-note="n-stop">像 $a|0\rangle = 0$</span>
+      <span data-note="n-c">$i \cdot i\hbar L_z = -\hbar L_z$</span>
+      <span data-note="n-sym">兩式相等：$\bmin = -\bmax$</span>
+      <span data-note="n-k">從頂走到底，整數步</span>
+      <span data-note="n-len2">長度 $\sqrt{j(j+1)}\,\hbar \gt j\hbar$</span>
+      <span data-note="n-root">$m = \pm j$ 時根號是 0</span>
+      <span data-note="n-xx">$\langle J_x^2\rangle = \langle J_y^2\rangle$：對稱</span>
+      <span data-note="s-comm">長度不管方向，應該跟每個轉動都對易</span>
+      <span data-note="s-lab">$L^2$、$L_z$ 對易：用兩個本徵值標記</span>
+      <span data-note="s-zpm">$[L_z, L_x] = i\hbar L_y$，$[L_z, L_y] = -i\hbar L_x$</span>
+      <span data-note="s-act">寫成 $L_zL_\pm = L_\pm(L_z \pm \hbar)$，作用在態上</span>
+      <span data-note="s-bound">分量不能比箭頭長</span>
+      <span data-note="s-stop">$\beta$ 有上下界：梯子兩端要停</span>
+      <span data-note="s-prod">把兩個算符的乘積寫成 $L^2$、$L_z$</span>
+      <span data-note="s-top">$L_-L_+$ 作用在頂，$L_+L_-$ 作用在底</span>
+      <span data-note="s-half">梯子每階 $\hbar$，從頂要剛好走到底</span>
+      <span data-note="s-jm">只用了對易關係：對任何角動量 $\mathbf{J}$ 都成立</span>
+      <span data-note="s-coef">$\|J_\pm|jm\rangle\|^2 = \langle jm|J_\mp J_\pm|jm\rangle$</span>
+      <span data-note="s-jx">$\langle J_x^2 + J_y^2\rangle = \langle J^2 - J_z^2\rangle$</span>
+    </div>
+
+    <section class="step" data-step="overview"><div class="step-in">
+      <p class="kicker">00 · 概觀</p>
+      <h2>一整面黑板</h2>
+      <p>右邊是整段推導，11 行。先造出長度的平方 $L^2$，它跟每個分量都對易 <i class="mr ch" data-ch="L2">01</i>；用 $L_\pm$ 在 $L_z$ 的本徵值上一階一階走 <i class="mr ch" data-ch="lad">02</i>。分量不能比箭頭長，梯子兩端都得停，停得住只剩一種可能 <i class="mr ch" data-ch="stop">03</i>。最後換成一般的 $\mathbf{J}$，寫出本徵值、升降係數，和量 $J_x$ 會得到什麼 <i class="mr ch" data-ch="jm">04</i>。</p>
+      <p>三個例子：A 是 $j = \tfrac12$、$m = \tfrac12$，Stern–Gerlach 的銀原子；B 是 $j = 1$、$m = 1$，序言裡那支斜 $45^\circ$ 的箭頭；C 是一座頂在 $0.7\,\hbar$ 的試探梯子。最後代進黑板 <i class="mr ch" data-ch="run">05</i>：C 往下走到 $-1.3$ 出界，停不下來。</p>
+      <div data-board>$$\begin{aligned}
+\T{r1}{L^2} &\T{r1}{{} = L_x^2 + L_y^2 + L_z^2} \\
+\T{r2}{[L^2, L_i]} &\T{r2}{{} = 0} \\[8pt]
+\T{r3}{[L_z, L_\pm]} &\T{r3}{{} = \pm\hbar L_\pm} \\
+\T{r4}{L_z\,L_\pm|\alpha\beta\rangle} &\T{r4}{{} = (\beta \pm \hbar)\,L_\pm|\alpha\beta\rangle} \\[8pt]
+\T{r5}{\beta^2} &\T{r5}{{} \le \alpha} \\
+\T{r6}{L_+|\alpha\bmax\rangle} &\T{r6}{{} = 0} \\
+\T{r7}{\alpha} &\T{r7}{{} = \bmax(\bmax + \hbar)} \\
+\T{r8}{\bmax - \bmin} &\T{r8}{{} = k\hbar} \\[8pt]
+\T{r9}{J^2|jm\rangle} &\T{r9}{{} = j(j+1)\hbar^2|jm\rangle} \\
+\T{r10}{J_\pm|jm\rangle} &\T{r10}{{} = \hbar\sqrt{(j \mp m)(j \pm m + 1)}\,|j, m \pm 1\rangle} \\
+\T{r11}{\langle J_x^2\rangle} &\T{r11}{{} = [\,j(j+1) - m^2\,]\,\hbar^2/2}
+\end{aligned}$$</div>
+    </div></section>
+
+    <section class="step" data-step="L2"><div class="step-in">
+      <p class="kicker">01 · 長度的平方</p>
+      <h2>除了 $L_z$，還能量什麼</h2>
+      <p>三維裡轉動不變時，$H$ 跟三個分量都對易，但分量彼此不對易，只能挑一個，照舊挑 $L_z$。還有別的嗎？造出長度的平方。長度不管箭頭指哪裡，應該跟每個轉動都對易。</p>
+      <p>例子 A 是 $j = \tfrac12$，$L^2 = \tfrac12 \cdot \tfrac32 = 0.75$；B 是 $j = 1$，$L^2 = 2$，長度 $\sqrt 2 = 1.414$。</p>
+      <div data-eq="L2">$$\T{L}{L^2} \equiv \mathbf{L}\cdot\mathbf{L} = L_x^2 + L_y^2 + L_z^2$$</div>
+    </div></section>
+
+    <section class="step" data-step="comm"><div class="step-in">
+      <p class="kicker">01 · 長度的平方</p>
+      <h2>四項兩兩抵消</h2>
+      <p>拿 $L_x$ 檢查。$L_x^2$ 跟 $L_x$ 對易，剩下兩項各用一次 $[AB, C] = A[B, C] + [A, C]B$，再代入上一頁的 $[L_y, L_x] = -i\hbar L_z$、$[L_z, L_x] = i\hbar L_y$。四項裡 $L_yL_z$ 順序的兩項（橘）互相抵消，$L_zL_y$ 順序的兩項（藍）也互相抵消。</p>
+      <p>$[L^2, L_y]$、$[L^2, L_z]$ 同樣是 0。所以 $L^2$ 和 $L_z$ 可以同時確定：兩個量子數，下面先叫它們的本徵值 $\alpha$ 和 $\beta$。從這裡開始不寫帽子。</p>
+      <div data-eq="comm">$$\begin{aligned}[L^2, L_x] &= L_y[L_y, L_x] + [L_y, L_x]L_y + L_z[L_z, L_x] + [L_z, L_x]L_z \\ &= \T{a}{-i\hbar L_yL_z} \T{b}{{} - i\hbar L_zL_y} \T{b2}{{} + i\hbar L_zL_y} \T{a2}{{} + i\hbar L_yL_z} = 0\end{aligned}$$</div>
+    </div></section>
+
+    <section class="step" data-step="lab"><div class="step-in">
+      <p class="kicker">02 · 升降算符</p>
+      <h2>兩個本徵值，兩個新算符</h2>
+      <p>用兩個本徵值標記態：$L^2$ 給 $\alpha$，$L_z$ 給 $\beta$。再定義 $L_\pm = L_x \pm iL_y$。它們不是厄米的（$L_+^\dagger = L_-$），不是量得到的東西，是工具，就像諧振子的 $a^\dagger$ 和 $a$。</p>
+      <p>$L_\pm$ 也跟 $L^2$ 對易，因為 $L_x$、$L_y$ 都是。</p>
+      <div data-eq="lab">$$L^2|\alpha\beta\rangle = \alpha|\alpha\beta\rangle, \qquad L_z|\alpha\beta\rangle = \beta|\alpha\beta\rangle, \qquad \T{pm}{L_\pm \equiv L_x \pm iL_y}$$</div>
+    </div></section>
+
+    <section class="step" data-step="zpm"><div class="step-in">
+      <p class="kicker">02 · 升降算符</p>
+      <h2>一個對易子做完所有的事</h2>
+      <p>算 $L_z$ 跟 $L_\pm$ 的對易子：兩個對易子都是上一頁的，$i$ 乘 $-i$ 是 $+1$，整理起來正好是 $\pm\hbar$ 乘回 $L_\pm$ 自己。</p>
+      <p>這一行跟諧振子的 $[H, a^\dagger] = \hbar\omega\,a^\dagger$ 是同一種句型：誰跟 $L_z$ 的對易子是自己的倍數，誰就是 $L_z$ 本徵值的梯子。</p>
+      <div data-eq="zpm">$$[L_z, L_\pm] = [L_z, L_x] \pm i[L_z, L_y] = i\hbar L_y \pm i(-i\hbar L_x) = \T{r}{\pm\hbar\,L_\pm}$$</div>
+    </div></section>
+
+    <section class="step" data-step="act"><div class="step-in">
+      <p class="kicker">02 · 升降算符</p>
+      <h2>$L_\pm$ 一次走一階 $\hbar$</h2>
+      <p>把對易子寫成 $L_zL_\pm = L_\pm(L_z \pm \hbar)$，作用在 $|\alpha\beta\rangle$ 上。結果說：$L_\pm|\alpha\beta\rangle$ 還是 $L_z$ 的本徵態，本徵值移了 $\pm\hbar$；$L^2$ 跟 $L_\pm$ 對易，$\alpha$ 不變。所以 $L_\pm|\alpha\beta\rangle = (\text{常數})\,|\alpha, \beta\pm\hbar\rangle$。</p>
+      <p>往下捲，例子 B（$j = 1$）從 $m = -1$ 開始一直按 $L_+$：$-1 \to 0 \to 1$，每一步係數 $\sqrt 2 = 1.414$。在最頂再按一次，常數變成 0：態不見了。</p>
+      <div data-eq="act">$$L_z\,L_\pm|\alpha\beta\rangle = L_\pm(L_z \pm \hbar)|\alpha\beta\rangle = \T{s}{(\beta \pm \hbar)}\,L_\pm|\alpha\beta\rangle$$</div>
+    </div></section>
+
+    <section class="step" data-step="bound"><div class="step-in">
+      <p class="kicker">03 · 階梯要停</p>
+      <h2>分量不能比箭頭長</h2>
+      <p>直覺：一個分量不能比整支箭頭長，所以往上爬一定會停，往下也一樣。式子也這麼說：$L^2 - L_z^2 = L_x^2 + L_y^2$，兩個厄米算符的平方，平均值不會是負的。</p>
+      <p>A：$0.25 \le 0.75$。B：$1 \le 2$。C 頂在 $\beta = 0.7$，$\alpha = 0.7 \times 1.7 = 1.19$；往下走兩階到 $-1.3$，$1.69 \gt 1.19$，出界了。</p>
+      <div data-eq="bound">$$\langle\alpha\beta|L^2 - L_z^2|\alpha\beta\rangle = \alpha - \beta^2 \;\T{g}{\ge 0} \quad\Rightarrow\quad \beta^2 \le \alpha$$</div>
+    </div></section>
+
+    <section class="step" data-step="stop"><div class="step-in">
+      <p class="kicker">03 · 階梯要停</p>
+      <h2>頂和底：按下去得到 0</h2>
+      <p>$\beta$ 有上界 $\bmax$ 和下界 $\bmin$。在頂上再按 $L_+$，不能得到一個更高的態，唯一的出路是得到 0；在底下按 $L_-$ 也一樣。這跟諧振子的 $a|0\rangle = 0$ 是同一招。</p>
+      <p>A 的頂是 $\tfrac12$，B 的頂是 $1$，C 試著把頂放在 $0.7$。</p>
+      <div data-eq="stop">$$\T{t}{L_+|\alpha\bmax\rangle = 0}, \qquad \T{b}{L_-|\alpha\bmin\rangle = 0}$$</div>
+    </div></section>
+
+    <section class="step" data-step="prod"><div class="step-in">
+      <p class="kicker">03 · 階梯要停</p>
+      <h2>把 $L_-L_+$ 寫成 $L^2$ 和 $L_z$</h2>
+      <p>要用上一式，得把兩個升降算符的乘積寫成我們知道本徵值的東西。直接乘開：$L_x^2 + L_y^2$ 是 $L^2 - L_z^2$，交叉項留下 $i[L_x, L_y]$，也就是 $i \cdot i\hbar L_z = -\hbar L_z$。反過來的順序只差這一項的正負號。</p>
+      <p>B 的頂 $|1, 1\rangle$：$L_-L_+$ 給 $2 - 1 - 1 = 0$，正好是 0。</p>
+      <div data-eq="prod">$$\begin{aligned}L_-L_+ &= L_x^2 + L_y^2 + \T{c}{i[L_x, L_y]} = L^2 - L_z^2 \T{h}{{} - \hbar L_z} \\ L_+L_- &= L^2 - L_z^2 + \hbar L_z\end{aligned}$$</div>
+    </div></section>
+
+    <section class="step" data-step="top"><div class="step-in">
+      <p class="kicker">03 · 階梯要停</p>
+      <h2>兩端的條件：$\bmin = -\bmax$</h2>
+      <p>$L_-L_+$ 作用在頂上是 0，$L_+L_-$ 作用在底上是 0，各給一個 $\alpha$ 的式子。兩個 $\alpha$ 是同一個，所以 $\bmin(\bmin - \hbar) = \bmax(\bmax + \hbar)$，解是 $\bmin = -\bmax$：梯子上下對稱，跟預期的一樣。</p>
+      <p>A：$\alpha = \tfrac12 \cdot \tfrac32 = 0.75$。B：$\alpha = 1 \cdot 2 = 2$。C：$\alpha = 0.7 \times 1.7 = 1.19$，底要在 $-0.7$。</p>
+      <div data-eq="top">$$\T{a}{\alpha = \bmax(\bmax + \hbar)}, \qquad \T{b}{\alpha = \bmin(\bmin - \hbar)}$$</div>
+    </div></section>
+
+    <section class="step" data-step="half"><div class="step-in">
+      <p class="kicker">03 · 階梯要停</p>
+      <h2>整數步：頂只能是 $\hbar/2$ 的倍數</h2>
+      <p>梯子每階 $\hbar$，從頂往下走要剛好落在底上：$\bmax - \bmin = 2\bmax$ 是 $\hbar$ 的整數倍。所以頂只能是 $0, \tfrac12\hbar, \hbar, \tfrac32\hbar, \ldots$。條件裡只有對易關係，沒有任何「波要接起來」的要求。</p>
+      <p>往下捲，頂從 $0.3$ 走到 $1.5$。只有頂是 $\tfrac12$ 的倍數時，梯子剛好停在 $-\bmax$；C 的 $0.7$ 走 $0.7 \to -0.3 \to -1.3$，錯過 $-0.7$，走進 $\beta^2 \gt \alpha$ 的禁區。</p>
+      <div data-eq="half">$$\bmax - \bmin = k\hbar \quad\Rightarrow\quad \T{k}{\bmax = \frac{k}{2}\,\hbar} = 0,\; \frac{\hbar}{2},\; \hbar,\; \frac{3\hbar}{2},\; \ldots$$</div>
+    </div></section>
+
+    <section class="step" data-step="jm"><div class="step-in">
+      <p class="kicker">04 · 本徵值</p>
+      <h2>換成 $j$ 和 $m$</h2>
+      <p>整個推導只用了對易關係，所以它對任何生成轉動的東西都成立，改寫成一般的 $\mathbf{J}$。頂叫 $j\hbar$，$\alpha = j(j+1)\hbar^2$，每一階叫 $m\hbar$。謎題解開了：長度 $\sqrt{j(j+1)}\,\hbar$ 永遠比最高的一階 $j\hbar$ 長。第一頁的環只允許整數，因為空間裡的波繞一圈要接回自己；這裡多出來的半整數，需要一個不是空間運動的東西。</p>
+      <p>1922 年 Stern 和 Gerlach 讓銀原子穿過一個上下不均勻的磁場，每個原子被推的量正比於它的 $J_z$。古典的箭頭可以指任何方向，應該抹成一片；量子力學說是 $2j + 1$ 條線。他們看到兩條：$j = \tfrac12$，例子 A。往下捲，換成 $j = 1$ 是三條，$j = \tfrac32$ 是四條。</p>
+      <div data-eq="jm">$$J^2|jm\rangle = \T{a}{j(j+1)\hbar^2}\,|jm\rangle, \qquad J_z|jm\rangle = m\hbar\,|jm\rangle, \qquad \T{m}{m = j, j-1, \ldots, -j}$$</div>
+    </div></section>
+
+    <section class="step" data-step="coef"><div class="step-in">
+      <p class="kicker">04 · 本徵值</p>
+      <h2>升降的係數</h2>
+      <p>常數的大小，算 $J_\pm|jm\rangle$ 的長度平方：$\langle jm|J_\mp J_\pm|jm\rangle = j(j+1)\hbar^2 - m^2\hbar^2 \mp m\hbar^2 = (j \mp m)(j \pm m + 1)\hbar^2$，再取根號（相位照慣例取正）。根號在 $m = \pm j$ 時是 0，所以 $J_+|jj\rangle = 0$、$J_-|j, -j\rangle = 0$，兩端自動停住。</p>
+      <p>A：$J_-|\tfrac12, \tfrac12\rangle = 1.000\,\hbar\,|\tfrac12, -\tfrac12\rangle$。B：$J_-|1, 1\rangle = \sqrt 2\,\hbar\,|1, 0\rangle = 1.414\,\hbar\,|1, 0\rangle$。$L_\pm$ 跟 $L^2$ 對易，所以永遠換不了 $\ell$；要換 $\ell$，得用跟 $L^2$ 不對易的算符，例如位置 $\mathbf{r}$：下週發光的選擇定則 $\Delta\ell = \pm 1$ 就從這裡來。</p>
+      <div data-eq="coef">$$J_\pm|jm\rangle = \T{c}{\hbar\sqrt{(j \mp m)(j \pm m + 1)}}\;|j, m \pm 1\rangle$$</div>
+    </div></section>
+
+    <section class="step" data-step="jx"><div class="step-in">
+      <p class="kicker">04 · 本徵值</p>
+      <h2>準備 $|jm\rangle$，去量 $J_x$</h2>
+      <p>$J_z$ 確定的態，量 $J_x$ 會得到什麼？$\langle J_x^2 + J_y^2\rangle = j(j+1)\hbar^2 - m^2\hbar^2$，$x$ 和 $y$ 對 $z$ 軸對稱，各分一半。這就是箭頭比最大分量長的那一塊：留給 $J_x$ 和 $J_y$ 的東西永遠不是 0。</p>
+      <p>A：量到 $\pm\tfrac12$ 各一半，$\langle J_x^2\rangle = 0.25$。B：量到 $1, 0, -1$ 的機率是 $0.25, 0.50, 0.25$，$\langle J_x^2\rangle = 0.50$。一支 $j = 1$ 的陀螺斜 $45^\circ$；斜角大約是 $1/\sqrt{j}$，日常的陀螺 $j \sim 10^{30}$，看起來完全對齊。</p>
+      <div data-eq="jx">$$\langle J_x^2\rangle = \langle J_y^2\rangle = \T{x}{\frac{[\,j(j+1) - m^2\,]\,\hbar^2}{2}}$$</div>
+    </div></section>
+
+    <section class="step" data-step="run"><div class="step-in">
+      <p class="kicker">05 · 代入三個例子</p>
+      <h2>把 A、B、C 代進黑板</h2>
+      <p>回到黑板，一欄一個例子，填第 1 到 11 行：長度的平方、梯子往下走的路、上界的檢查、頂、$\alpha$、頂到底的步數，最後是 $j$、往下的係數和 $\langle J_x^2\rangle$。</p>
+      <p>A 和 B 每一行都對。C 頂在 $0.7$，$\alpha = 1.19$，往下第二階是 $-1.3$，$1.69 \gt 1.19$ 出界；它要停在 $-0.7$，但 $0.7 - (-0.7) = 1.4$ 不是整數步，所以根本沒有這種 $j$。這三格標成橘色。</p>
+    </div></section>
+
+    <section class="step" data-step="end"><div class="step-in">
+      <p class="kicker">06 · 回顧</p>
+      <h2>整面黑板，填上三個例子</h2>
+      <p>整段推導只用了 $[J_\alpha, J_\beta] = i\hbar\,\epsilon_{\alpha\beta\gamma}J_\gamma$：它給出升降算符，梯子不能比箭頭長，兩端要停，停得住只剩 $j = 0, \tfrac12, 1, \ldots$。兩條量子化的規則在這裡碰頭：第一頁環上的波要接起來，只允許整數，那是軌道角動量；階梯多給了半整數，Cartan 在 1913 年就找到這些表示，自然界用在電子的自旋上。</p>
+    </div></section>
+  </div>
+
+  <div class="mw-stage" data-stage role="img" aria-label="推導舞台：一次一個式子，開頭和結尾是整面黑板">
+    <div class="mw-board-host" data-board-host></div><div class="mw-eqs" data-eqs></div>
+    <svg class="mw-ov" data-ov aria-hidden="true"></svg><div class="mw-notes" data-notes aria-hidden="true"></div>
+    <div class="mw-figwrap" data-figwrap aria-hidden="true"><p class="mw-fig-title" data-fig-title></p><div class="mw-figs" data-figs></div></div>
+  </div>
+</div>
+
+<footer class="mw-outro wrap mw-up">
+  <p class="kicker">Sources</p>
+  <ul class="mw-sources">
+    <li>R. Shankar, <i>Principles of Quantum Mechanics</i>, 2nd ed., §12.5 “The Eigenvalue Problem of $L^2$ and $L_z$”：$[L^2, L_i] = 0$、$L_\pm$、$\beta^2 \le \alpha$、$L_\mp L_\pm = L^2 - L_z^2 \mp \hbar L_z$、$\bmax = k\hbar/2$ 與 $J_\pm$ 的係數。</li>
+    <li>課堂講義 <i>Angular Momentum</i>（Quantum Mechanics I, Week 14）第 4 個主題 “The ladder”：按鈕爬梯子、試探的頂、Stern–Gerlach 的螢幕、量另一個分量的實驗課。</li>
+    <li>W. Gerlach and O. Stern, <i>Zeitschrift für Physik</i> <b>9</b>, 349 (1922)。</li>
+    <li>相關推導：<a href="/lab/rotation-3d-derivation/">三維轉動與角動量的對易關係</a>、<a href="/lab/spherical-harmonics-derivation/">球諧函數與中心力場</a>。</li>
+    <li>圖上和黑板上的數字都由頁面上的程式算出來：$\hbar = 1$；量 $J_x$ 的機率是 Wigner 小 $d$ 矩陣 $|d^j_{m'm}(\pi/2)|^2$；Stern–Gerlach 的點用固定種子的亂數撒，只是示意。</li>
+  </ul>
+</footer>

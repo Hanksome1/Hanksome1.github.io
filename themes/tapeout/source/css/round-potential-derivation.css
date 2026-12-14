@@ -1,0 +1,4 @@
+.is-round-potential-derivation .statusbar { display: none; }
+/* shaded densities: the fill-opacity attribute of each ring / sector carries |ψ| */
+.mw .fig .shade-a { fill: var(--accent); }
+.mw .fig .shade-b { fill: var(--c2); }

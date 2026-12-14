@@ -1,0 +1,191 @@
+<header class="mw-hero wrap mw-up">
+  <p class="kicker">§ Walkthrough — 量子力學 / 角動量</p>
+  <h1>把波轉一圈<br>角動量為什麼是<em>整數</em></h1>
+  <p class="mw-lede">上一章把波包沿著直線平移，得到動量；這一章把它繞原點轉。Shankar §12.2–12.3 從「轉一個點」出發，比較小角度時的兩種寫法，得到 $L_z = xp_y - yp_x$ 是轉動的生成元；換成極座標，$L_z$ 只剩 $-i\hbar\,\partial/\partial\phi$，而圓繞一圈會回到原處，所以 $\ell_z$ 只能是 $\hbar$ 的整數倍。這一頁把這段推一次。右邊一次只放一個式子，上面小字是它從哪一式來；講到哪一項，那一項就變色或推近，底下標出它的意思和代入的數字。</p>
+  <dl class="mw-meta">
+    <div><dt>出處</dt><dd>Shankar, <i>Principles of QM</i>, §12.2–12.3</dd></div>
+    <div><dt>代入</dt><dd>$m = 2$ 的環態、$m = 1$ 和 $4$ 的疊加、$e^{i\phi/2}$</dd></div>
+    <div><dt>單位</dt><dd>$\hbar = \mu = 1$</dd></div>
+  </dl>
+  <p class="mw-hint">往下捲 ↓<button class="hero-play" type="button" data-play-hero hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg>自動播放</button></p>
+</header>
+
+<div class="mw" data-mw>
+  <div class="mw-text">
+    <nav class="rail" aria-label="播放與章節">
+      <div class="rail-row">
+        <div class="player" data-player data-l-idle="自動播放" data-l-run="暫停" data-l-done="重播">
+          <button class="pl-btn" type="button" data-play><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg><span data-play-label>自動播放</span></button>
+          <span class="pl-spd" role="group" aria-label="播放速度"><button type="button" data-spd="0.5">0.5×</button><button type="button" data-spd="1">1×</button><button type="button" data-spd="1.5">1.5×</button><button type="button" data-spd="2">2×</button></span>
+        </div>
+        <span class="rail-c" data-hud-c></span>
+      </div>
+      <ol class="chaps" data-chaps></ol>
+    </nav>
+
+    <!-- notes that need math: a step's note '#id' copies this span's rendered HTML -->
+    <div class="mw-src" hidden>
+      <span data-note="n-R">$\phi_0 = 60^\circ$：$\cos = 0.500$，$\sin = 0.866$</span>
+      <span data-note="n-back">往回轉 $\phi_0$ 的那一點：$R^{-1}(x, y)$</span>
+      <span data-note="n-py">$-i\hbar\,\partial_y = p_y$</span>
+      <span data-note="n-px">$-i\hbar\,\partial_x = p_x$</span>
+      <span data-note="n-U">$N$ 個小轉動：$(1 - i\phi_0 L_z/N\hbar)^N$</span>
+      <span data-note="n-same">正好是 $L_z$ 括號裡那一塊</span>
+      <span data-note="n-cl">古典的 $xp_y - yp_x$ 加上帽子</span>
+      <span data-note="s-small">$\phi_0 \to \varepsilon$：$\cos\varepsilon \approx 1$，$\sin\varepsilon \approx \varepsilon$</span>
+      <span data-note="n-bd">$\psi(2\pi) = \psi(0)$ 時是 0</span>
+      <span data-note="n-m">$m = 0, \pm 1, \pm 2, \ldots$</span>
+      <span data-note="s-gen">生成元那邊：$U[R] = 1 - i\varepsilon L_z/\hbar$</span>
+      <span data-note="s-tay">同一個 $\psi_R$，改用泰勒展開</span>
+      <span data-note="s-ord">兩邊 $\varepsilon$ 的一次項相等</span>
+      <span data-note="s-polar">$x = \rho\cos\phi$，$y = \rho\sin\phi$，連鎖律</span>
+      <span data-note="s-eig">解 $L_z\psi = \ell_z\psi$，先不管 $\rho$</span>
+      <span data-note="s-herm">$L_z$ 要是厄米的：分部積分</span>
+      <span data-note="s-q">本徵函數代進 $\psi(2\pi) = \psi(0)$</span>
+    </div>
+
+    <section class="step" data-step="overview"><div class="step-in">
+      <p class="kicker">00 · 概觀</p>
+      <h2>一整面黑板</h2>
+      <p>右邊是整段推導，9 行。先把一個點轉 $\phi_0$，看波函數怎麼跟著轉 <i class="mr ch" data-ch="turn">01</i>；角度很小時，同一個轉完的波函數有兩種寫法，比一次項就得到 $L_z$ <i class="mr ch" data-ch="small">02</i>。換成極座標，$L_z$ 變成對 $\phi$ 微分，本徵函數是 $e^{i\ell_z\phi/\hbar}$ <i class="mr ch" data-ch="polar">03</i>；最後，圓繞一圈要接回自己，$\ell_z$ 只能是 $\hbar$ 的整數倍 <i class="mr ch" data-ch="close">04</i>。</p>
+      <p>三個例子都是圓環上的波，轉的角度都是 $\phi_0 = 60^\circ$：A 是 $e^{2i\phi}$，$m = 2$；B 是 $e^{i\phi} + e^{4i\phi}$，講義實驗課用的疊加；C 是 $e^{i\phi/2}$，一個繞一圈接不回來的波。最後代進黑板 <i class="mr ch" data-ch="run">05</i>：A 和 B 一路都對，C 從第 5 行開始出事。</p>
+      <div data-board>$$\begin{aligned}
+\T{r1}{U[R]\,|\mathrm{r}\rangle} &\T{r1}{{} = |R\,\mathrm{r}\rangle} \\
+\T{r2}{\psi_R(\mathrm{r})} &\T{r2}{{} = \psi(R^{-1}\mathrm{r})} \\[8pt]
+\T{r3}{\psi_R(x, y)} &\T{r3}{{} = \psi(x + \varepsilon y,\; y - \varepsilon x)} \\
+\T{r4}{L_z} &\T{r4}{{} = x p_y - y p_x} \\
+\T{r5}{U[R]} &\T{r5}{{} = e^{-i\phi_0 L_z/\hbar}} \\[8pt]
+\T{r6}{L_z} &\T{r6}{{} = -i\hbar\,\partial_\phi} \\
+\T{r7}{\psi(\phi)} &\T{r7}{{} = e^{i\ell_z\phi/\hbar}} \\[8pt]
+\T{r8}{\psi(2\pi)} &\T{r8}{{} = \psi(0)} \\
+\T{r9}{\ell_z} &\T{r9}{{} = m\hbar}
+\end{aligned}$$</div>
+    </div></section>
+
+    <section class="step" data-step="mat"><div class="step-in">
+      <p class="kicker">01 · 轉一個點</p>
+      <h2>先轉一個點</h2>
+      <p>最確定的態是粒子正好在 $(x, y)$。把整個實驗繞 $z$ 軸轉 $\phi_0$，粒子一定在轉過去的那一點，座標由轉動矩陣給出。這是古典幾何，還沒有用到量子力學。</p>
+      <p>$\phi_0 = 60^\circ$ 時，$\cos\phi_0 = 0.500$、$\sin\phi_0 = 0.866$：點 $(1, 0)$ 轉到 $(0.500, 0.866)$。</p>
+      <div data-eq="mat">$$\begin{pmatrix} x' \\ y' \end{pmatrix} = \T{R}{\begin{pmatrix} \co & -\si \\ \si & \co \end{pmatrix}}\begin{pmatrix} x \\ y \end{pmatrix}$$</div>
+    </div></section>
+
+    <section class="step" data-step="ket"><div class="step-in">
+      <p class="kicker">01 · 轉一個點</p>
+      <h2>轉動算符作用在 |x, y⟩ 上</h2>
+      <p>量子力學照這個樣子定義轉動算符 $U[R]$：位置本徵態 $|x, y\rangle$ 轉完是轉過去那一點的本徵態。$|x, y\rangle$ 是完備基底，所以這一行就定義了 $U[R]$。轉動不會讓機率變多或變少，$U[R]$ 是么正的。</p>
+      <p>例子：$|1, 0\rangle$ 轉 $60^\circ$ 變成 $|0.500, 0.866\rangle$。</p>
+      <div data-eq="ket">$$U[R]\,|x, y\rangle = \T{k}{|x\co - y\si,\; x\si + y\co\rangle}$$</div>
+    </div></section>
+
+    <section class="step" data-step="psiR"><div class="step-in">
+      <p class="kicker">01 · 轉一個點</p>
+      <h2>波函數：往回轉那一點的值</h2>
+      <p>一般的態，直覺是整個波函數跟著轉。轉完之後在 $(x, y)$ 看到的值，是原本在「往回轉 $\phi_0$」那一點的值，所以括號裡是 $R^{-1}$：$\sin$ 前面的正負號跟上一式相反。這跟上一章平移的 $\psi(x - \varepsilon)$ 是同一個負號。</p>
+      <p>往下捲，一團中心在 $(1.2, 0)$ 的波從 $0^\circ$ 轉到 $90^\circ$。$\langle x\rangle$ 和 $\langle y\rangle$ 照古典的點那樣轉：$60^\circ$ 時是 $(0.60, 1.04)$。</p>
+      <div data-eq="psiR">$$\psi_R(x, y) = \langle x, y|U[R]|\psi\rangle = \psi\T{arg}{(x\co + y\si,\; -x\si + y\co)}$$</div>
+    </div></section>
+
+    <section class="step" data-step="small"><div class="step-in">
+      <p class="kicker">02 · 小角度</p>
+      <h2>角度很小：每一點走 ε(−y, x)</h2>
+      <p>為了讓代數簡單，取 $\phi_0 \to \varepsilon$。$\cos\varepsilon \approx 1$、$\sin\varepsilon \approx \varepsilon$，每一點沿切線走一小步 $\varepsilon(-y, x)$。直線的一步只在 $\varepsilon^2$ 的地方離開圓，一次項就是轉動。</p>
+      <p>往下捲，$\varepsilon$ 從 0 走到 0.5。點 $(1, 0)$ 走到 $(1, \varepsilon)$，離圓 $\sqrt{1 + \varepsilon^2} - 1$；$\varepsilon = 0.3$ 時是 0.044，$\varepsilon^2/2 = 0.045$。</p>
+      <div data-eq="small">$$U[R]\,|x, y\rangle = |x - \varepsilon y,\; y + \varepsilon x\rangle \;\Rightarrow\; \T{s}{\psi_R(x, y) = \psi(x + \varepsilon y,\; y - \varepsilon x)}$$</div>
+    </div></section>
+
+    <section class="step" data-step="gen"><div class="step-in">
+      <p class="kicker">02 · 小角度</p>
+      <h2>第一種寫法：用生成元</h2>
+      <p>跟平移一樣，假設很小的轉動可以寫成 $1 - i\varepsilon L_z/\hbar$，$L_z$ 是我們要找的生成元。夾上 $\langle x, y|$，轉完的波函數是原來的 $\psi$ 減掉一個 $\varepsilon$ 的一次項，那一項裡有 $L_z$。</p>
+      <p>例子 A：$e^{2i\phi}$ 是 $L_z$ 的本徵態，一次項就是 $-2i\varepsilon\,\psi$；$\varepsilon = 0.1$ 時是 $-0.2i\,\psi$。</p>
+      <div data-eq="gen">$$\Big\langle x, y\Big|1 - \frac{i\varepsilon L_z}{\hbar}\Big|\psi\Big\rangle = \psi(x, y) \T{g}{{}- \frac{i\varepsilon}{\hbar}\langle x, y|L_z|\psi\rangle}$$</div>
+    </div></section>
+
+    <section class="step" data-step="tay"><div class="step-in">
+      <p class="kicker">02 · 小角度</p>
+      <h2>第二種寫法：泰勒展開</h2>
+      <p>同一個 $\psi_R$，直接把 $\psi(x + \varepsilon y,\, y - \varepsilon x)$ 對 $\varepsilon$ 展開。$x$ 方向移了 $\varepsilon y$，$y$ 方向移了 $-\varepsilon x$，各乘上那個方向的偏微分。</p>
+      <p>兩邊都是 $\psi$ 加上一個 $\varepsilon$ 的一次項。上一式的一次項（橘）和這一式的一次項（藍）一定相等。</p>
+      <div data-eq="tay">$$\psi(x + \varepsilon y,\; y - \varepsilon x) = \psi(x, y) \T{t}{{}+ \varepsilon y\,\frac{\partial\psi}{\partial x} - \varepsilon x\,\frac{\partial\psi}{\partial y}}$$</div>
+    </div></section>
+
+    <section class="step" data-step="Lpos"><div class="step-in">
+      <p class="kicker">02 · 小角度</p>
+      <h2>比一次項：$L_z$ 長什麼樣</h2>
+      <p>兩個一次項相等，把 $-i\varepsilon/\hbar$ 除過去，$L_z$ 在位置表象裡就出來了。整理一下，括號裡兩塊正好是 $p_y$ 和 $p_x$ 的位置表象 $-i\hbar\,\partial$。</p>
+      <p>例子 A 的 $\psi \propto (x + iy)^2$：代進去，$x\,p_y - y\,p_x$ 作用完是 $2\psi$，跟 $m = 2$ 一致。</p>
+      <div data-eq="Lpos">$$\langle x, y|L_z|\psi\rangle = \Big[x\T{py}{\Big(-i\hbar\frac{\partial}{\partial y}\Big)} - y\T{px}{\Big(-i\hbar\frac{\partial}{\partial x}\Big)}\Big]\psi(x, y)$$</div>
+    </div></section>
+
+    <section class="step" data-step="Lop"><div class="step-in">
+      <p class="kicker">02 · 小角度</p>
+      <h2>$L_z = xp_y - yp_x$：轉動的生成元</h2>
+      <p>就是古典的 $xp_y - yp_x$ 加上帽子。這裡的順序不重要，$x$ 跟 $p_y$ 對易。有限角度的轉動是很多個小轉動接起來，乘起來就是指數。角動量是轉動的生成元：這比 $\mathrm{r}\times\mathrm{p}$ 更根本，沒有東西在繞圈也能有角動量。圓偏振光每個光子帶 $\pm\hbar$，因為它繞行進方向轉 $\phi_0$ 只多一個相位 $e^{\mp i\phi_0}$；1936 年 Beth 量到它扭轉石英片的力矩。</p>
+      <p>例子：A 轉 $60^\circ$ 只多一個相位 $e^{-2i\phi_0} = e^{-2\pi i/3}$，重疊 $|\langle\psi|\psi_R\rangle| = 1.00$。B 的兩塊各轉各的相位，$e^{-i\pi/3}$ 和 $e^{-4i\pi/3}$ 正好反號，重疊是 $0.00$。</p>
+      <div data-eq="Lop">$$\T{L}{L_z = x p_y - y p_x} \qquad\quad \T{U}{U[R] = e^{-i\phi_0 L_z/\hbar}}$$</div>
+    </div></section>
+
+    <section class="step" data-step="chain"><div class="step-in">
+      <p class="kicker">03 · 極座標</p>
+      <h2>極座標裡只剩 $\partial/\partial\phi$</h2>
+      <p>繞 $z$ 軸轉只改變角度 $\phi$，所以在極座標裡 $L_z$ 應該跟平移的 $p$ 一樣簡單。用連鎖律把 $\partial/\partial\phi$ 換成 $x$、$y$ 的偏微分，正好是上一式括號裡那一塊。</p>
+      <p>例子 A：$e^{2i\phi}$ 對 $\phi$ 微分是 $2i\,e^{2i\phi}$，乘上 $-i\hbar$ 是 $2\hbar\,\psi$。</p>
+      <div data-eq="chain">$$\frac{\partial}{\partial\phi} = \T{ch}{-y\frac{\partial}{\partial x} + x\frac{\partial}{\partial y}} \quad\Rightarrow\quad \T{lz}{L_z = -i\hbar\frac{\partial}{\partial\phi}}$$</div>
+    </div></section>
+
+    <section class="step" data-step="eig"><div class="step-in">
+      <p class="kicker">03 · 極座標</p>
+      <h2>本徵函數：$e^{i\ell_z\phi/\hbar}$</h2>
+      <p>解 $L_z$ 的本徵值問題，先不管 $\rho$。一階微分方程，解是指數。到這裡任何 $\ell_z$ 都可以。</p>
+      <p>可是 $\phi = 0$ 和 $\phi = 2\pi$ 是同一點。往下捲，本徵值從 $0$ 走到 $2\hbar$：只有整數時，波繞一圈才接得回自己。$\ell_z = \hbar/2$（例子 C）時，兩端差 $|\psi(2\pi) - \psi(0)| = 2$，正負號完全相反。</p>
+      <div data-eq="eig">$$-i\hbar\,\frac{\partial\psi}{\partial\phi} = \ell_z\,\psi(\phi) \quad\Rightarrow\quad \T{e}{\psi(\phi) = e^{i\ell_z\phi/\hbar}}$$</div>
+    </div></section>
+
+    <section class="step" data-step="herm"><div class="step-in">
+      <p class="kicker">04 · 圓要接起來</p>
+      <h2>厄米：分部積分多出一項</h2>
+      <p>同一個條件也讓 $L_z$ 是厄米的。$\langle\psi_1|L_z\psi_2\rangle$ 分部積分，微分換到 $\psi_1$ 上，多出一個在兩端取值的邊界項。只有空間裡所有的函數都滿足 $\psi(2\pi) = \psi(0)$，這一項才一定是 0。</p>
+      <p>把 C 和 A 放進來：$\psi_1 = e^{i\phi/2}$、$\psi_2 = e^{2i\phi}$（都除以 $\sqrt{2\pi}$），$\psi_1^*\psi_2 = e^{3i\phi/2}/2\pi$ 在 $2\pi$ 是 $-1/2\pi$、在 $0$ 是 $1/2\pi$，邊界項是 $i/\pi = 0.318\,i$；左邊算出 $0.424\,i$，右邊 $0.106\,i$，對不起來。</p>
+      <div data-eq="herm">$$\int_0^{2\pi}\psi_1^*\Big({-i\hbar}\frac{\partial}{\partial\phi}\Big)\psi_2\,d\phi = \Big[\int_0^{2\pi}\psi_2^*\Big({-i\hbar}\frac{\partial}{\partial\phi}\Big)\psi_1\,d\phi\Big]^* \T{bd}{{} - i\hbar\,\psi_1^*\psi_2\Big|_0^{2\pi}}$$</div>
+    </div></section>
+
+    <section class="step" data-step="quant"><div class="step-in">
+      <p class="kicker">04 · 圓要接起來</p>
+      <h2>$\ell_z$ 只能是 $\hbar$ 的整數倍</h2>
+      <p>本徵函數代進 $\psi(2\pi) = \psi(0)$，得到 $e^{2\pi i\ell_z/\hbar} = 1$。角動量量子化，是因為圓會繞回自己：這個論證裡沒有位能，也沒有力，只有幾何。直線上的動量是連續的，因為直線不會繞回來。</p>
+      <p>A 是 $m = 2$，B 是 $m = 1$ 和 $4$ 兩個整數的疊加，都合格。C 的 $\ell_z/\hbar = 0.5$ 不是整數，這一格在黑板上標成橘色。如果在環中間穿過磁通量，$m$ 還是整數，但量到的動能角動量變成 $(m - \Phi/\Phi_0)\hbar$：幾何決定標籤 $m$，量到的運動可以跟著磁通移動。</p>
+      <div data-eq="quant">$$e^{2\pi i\ell_z/\hbar} = 1 \quad\Rightarrow\quad \T{m}{\ell_z = m\hbar}$$</div>
+    </div></section>
+
+    <section class="step" data-step="run"><div class="step-in">
+      <p class="kicker">05 · 代入三個例子</p>
+      <h2>把 A、B、C 代進黑板</h2>
+      <p>回到黑板，一欄一個例子，填第 2 到 9 行：轉 $60^\circ$ 和轉 $\varepsilon = 0.1$ 的重疊、$\langle L_z\rangle$、用 $e^{-i\phi_0 L_z/\hbar}$ 預測的重疊、$L_z$ 作用的結果、本徵值、兩端的差，最後是 $m$。</p>
+      <p>A 和 B 每一行都對。C 從第 5 行開始出事：$e^{i\phi/2}$ 照公式只該多一個相位，重疊是 1，可是實際轉 $60^\circ$ 只剩 0.667，因為它在 $\phi = 0$ 那裡有一道接縫，轉動把接縫也轉走了。最後兩行是原因：它接不回自己。</p>
+    </div></section>
+
+    <section class="step" data-step="end"><div class="step-in">
+      <p class="kicker">06 · 回顧</p>
+      <h2>整面黑板，填上三個例子</h2>
+      <p>整段推導只用了兩件事：轉一個點的幾何，和「小轉動 $= 1 - i\varepsilon L_z/\hbar$」這個假設。前者給出 $L_z = xp_y - yp_x$，後者把它接成 $e^{-i\phi_0 L_z/\hbar}$；換到極座標以後，圓會繞回自己，所以只剩整數。橘色是 C：一個看起來很合理的 $e^{i\phi/2}$，密度處處一樣，卻在接縫那裡壞掉，轉動不只給它一個相位。</p>
+    </div></section>
+  </div>
+
+  <div class="mw-stage" data-stage role="img" aria-label="推導舞台：一次一個式子，開頭和結尾是整面黑板">
+    <div class="mw-board-host" data-board-host></div><div class="mw-eqs" data-eqs></div>
+    <svg class="mw-ov" data-ov aria-hidden="true"></svg><div class="mw-notes" data-notes aria-hidden="true"></div>
+    <div class="mw-figwrap" data-figwrap aria-hidden="true"><p class="mw-fig-title" data-fig-title></p><div class="mw-figs" data-figs></div></div>
+  </div>
+</div>
+
+<footer class="mw-outro wrap mw-up">
+  <p class="kicker">Sources</p>
+  <ul class="mw-sources">
+    <li>R. Shankar, <i>Principles of Quantum Mechanics</i>, 2nd ed., §12.2 “Rotational Invariance in Two Dimensions” 與 §12.3 “The Eigenvalue Problem of $L_z$”：$U[R]|x, y\rangle$、小角度的兩種展開、$L_z = xp_y - yp_x$、極座標的 $-i\hbar\,\partial/\partial\phi$、厄米性與 $\ell_z = m\hbar$。</li>
+    <li>課堂講義 <i>Angular Momentum</i>（Quantum Mechanics I, Week 14）第 1 個主題 “Turn a wave”：轉一團波、小角度的箭頭、接不起來的波、環上 $m = 2$ 與 $m = 1$、$4$ 的實驗課。</li>
+    <li>R. A. Beth, <i>Phys. Rev.</i> <b>50</b>, 115 (1936)：圓偏振光的角動量。</li>
+    <li>相關推導：<a href="/lab/translation-derivation/">空間平移與動量守恆</a>、<a href="/lab/round-potential-derivation/">圓對稱位能與離心牆</a>。</li>
+    <li>圖上和黑板上的數字都由頁面上的程式算出來：$\hbar = \mu = 1$；環上的波都不歸一化成 $e^{i\ell\phi}$ 的和，定義在 $0 \le \phi < 2\pi$，轉完的波 $\psi(\phi - \phi_0)$ 照這個定義取值，重疊用 4096 點的網格積分；平面上那團波是中心 $(1.2, 0)$ 的拉長高斯。</li>
+  </ul>
+</footer>

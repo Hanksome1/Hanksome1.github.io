@@ -1,0 +1,167 @@
+<header class="mw-hero wrap mw-up">
+  <p class="kicker">§ Walkthrough — 量子力學 / 角動量</p>
+  <h1>圓的盒子<br>轉動對稱換來一道<em>離心牆</em></h1>
+  <p class="mw-lede">把電子放在一圈圓形的牆裡，位能 $V(\rho)$ 不管角度。整個實驗繞中心轉，什麼都沒變，所以 $H$ 和 $L_z$ 對易，能量本徵態可以同時是 $e^{im\phi}$。Shankar §12.3 由此把兩個變數的問題變成一個變數，代價是位能多了一項 $m^2\hbar^2/2\mu\rho^2$。這一頁把這段推一次，最後拿 1993 年 IBM 用 48 個鐵原子排成的量子圍欄來對答案。右邊一次只放一個式子，上面小字是它從哪一式來；講到哪一項，那一項就變色或推近，底下標出它的意思和代入的數字。</p>
+  <dl class="mw-meta">
+    <div><dt>出處</dt><dd>Shankar, <i>Principles of QM</i>, §12.3</dd></div>
+    <div><dt>代入</dt><dd>圓盒子 $m = 0$、$m = 3$，量子圍欄的費米能量</dd></div>
+    <div><dt>單位</dt><dd>$\hbar = \mu = 1$，盒子半徑 $a = 1$</dd></div>
+  </dl>
+  <p class="mw-hint">往下捲 ↓<button class="hero-play" type="button" data-play-hero hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg>自動播放</button></p>
+</header>
+
+<div class="mw" data-mw>
+  <div class="mw-text">
+    <nav class="rail" aria-label="播放與章節">
+      <div class="rail-row">
+        <div class="player" data-player data-l-idle="自動播放" data-l-run="暫停" data-l-done="重播">
+          <button class="pl-btn" type="button" data-play><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg><span data-play-label>自動播放</span></button>
+          <span class="pl-spd" role="group" aria-label="播放速度"><button type="button" data-spd="0.5">0.5×</button><button type="button" data-spd="1">1×</button><button type="button" data-spd="1.5">1.5×</button><button type="button" data-spd="2">2×</button></span>
+        </div>
+        <span class="rail-c" data-hud-c></span>
+      </div>
+      <ol class="chaps" data-chaps></ol>
+    </nav>
+
+    <!-- notes that need math: a step's note '#id' copies this span's rendered HTML -->
+    <div class="mw-src" hidden>
+      <span data-note="n-ang">角度只出現在 $\partial^2/\partial\phi^2$</span>
+      <span data-note="n-V">只跟 $\rho$ 有關</span>
+      <span data-note="n-c">$m$ 是好量子數</span>
+      <span data-note="n-m2">$\partial^2_\phi\,e^{im\phi} = -m^2 e^{im\phi}$</span>
+      <span data-note="n-wall">$L_z = m\hbar$ 固定：圈越小轉越快</span>
+      <span data-note="n-pow">代 $R = \rho^s$：$s^2 = m^2$</span>
+      <span data-note="n-J">$J_m(k\rho)$：Bessel 函數</span>
+      <span data-note="n-mstar">$m^* = 0.38\,m_e$，$a = 71.3$ Å</span>
+      <span data-note="n-he">$\hbar^2/2m_e = 3.81$ eV·Å²</span>
+      <span data-note="s-comm">$L_z = -i\hbar\,\partial_\phi$ 跟 $\rho$、$\partial_\rho$、$\partial^2_\phi$ 都對易</span>
+      <span data-note="s-sep">同時取 $H$ 和 $L_z$ 的本徵態</span>
+      <span data-note="s-rad">代進去，$\partial^2_\phi \to -m^2$</span>
+      <span data-note="s-veff">把 $m^2$ 那項搬到位能那邊</span>
+      <span data-note="s-near">$\rho \to 0$：$m^2/\rho^2$ 最大</span>
+      <span data-note="s-box">$\rho \lt a$ 時 $V = 0$，$\rho = a$ 是牆</span>
+      <span data-note="s-unit">換回真實的單位：銅表面的電子</span>
+      <span data-note="s-EF">費米能量在表面能帶底部上方 440 meV</span>
+    </div>
+
+    <section class="step" data-step="overview"><div class="step-in">
+      <p class="kicker">00 · 概觀</p>
+      <h2>一整面黑板</h2>
+      <p>右邊是整段推導，9 行。位能只跟 $\rho$ 有關，$H$ 和 $L_z$ 對易，本徵態是 $R(\rho)\,e^{im\phi}$ <i class="mr ch" data-ch="sym">01</i>；代回薛丁格方程，角度那一項變成數字，留下徑向方程和有效位能 <i class="mr ch" data-ch="rad">02</i>。有效位能裡多的那一項是一道牆，把 $m \ne 0$ 的粒子推離中心 <i class="mr ch" data-ch="wall">03</i>。最後解圓盒子，跟量子圍欄的照片對答案 <i class="mr ch" data-ch="box">04</i>。</p>
+      <p>三個例子：A 是圓盒子 $m = 0$ 最低的態；B 是圓盒子 $m = 3$ 最低的態；C 是 IBM 的量子圍欄，半徑 71.3 Å，看費米能量那個態。最後代進黑板 <i class="mr ch" data-ch="run">05</i>：C 的最後一行要跟量到的 440 meV 對上，這一格標成橘色。</p>
+      <div data-board>$$\begin{aligned}
+\T{r1}{V} &\T{r1}{{} = V(\rho)} \\
+\T{r2}{[H, L_z]} &\T{r2}{{} = 0} \\
+\T{r3}{\Psi} &\T{r3}{{} = R(\rho)\,e^{im\phi}\,e^{-iEt/\hbar}} \\[8pt]
+\T{r4}{\partial^2_\phi} &\T{r4}{{} \to -m^2} \\
+\T{r5}{V_{\mathrm{eff}}} &\T{r5}{{} = V + m^2\hbar^2/2\mu\rho^2} \\[8pt]
+\T{r6}{R(\rho)} &\T{r6}{{} \sim \rho^{|m|}} \\[8pt]
+\T{r7}{J_m(ka)} &\T{r7}{{} = 0} \\
+\T{r8}{E} &\T{r8}{{} = (ka)^2\,\hbar^2/2\mu a^2} \\
+\T{r9}{E_{\mathrm{corral}}} &\T{r9}{{} = 1.97\ \mathrm{meV} \times (ka)^2}
+\end{aligned}$$</div>
+    </div></section>
+
+    <section class="step" data-step="T"><div class="step-in">
+      <p class="kicker">01 · 轉動對稱</p>
+      <h2>極座標裡的 $H$</h2>
+      <p>位能只跟 $\rho$ 有關，所以換到極座標 $(\rho, \phi)$。動能的 Laplacian 拆成三塊：兩塊只碰 $\rho$，角度只出現在最後一塊 $\partial^2/\partial\phi^2$，前面乘 $1/\rho^2$。</p>
+      <p>三個例子的位能都是圓盒子：盒子裡 $V = 0$，$\rho = a$ 是一道硬牆。量子圍欄的牆是 48 個鐵原子，下面再說為什麼電子看起來它是圓的。</p>
+      <div data-eq="T">$$H = -\frac{\hbar^2}{2\mu}\Big(\frac{\partial^2}{\partial\rho^2} + \frac{1}{\rho}\frac{\partial}{\partial\rho} + \T{ang}{\frac{1}{\rho^2}\frac{\partial^2}{\partial\phi^2}}\Big) + \T{V}{V(\rho)}$$</div>
+    </div></section>
+
+    <section class="step" data-step="comm"><div class="step-in">
+      <p class="kicker">01 · 轉動對稱</p>
+      <h2>$H$ 和 $L_z$ 對易</h2>
+      <p>上一頁得到 $L_z = -i\hbar\,\partial/\partial\phi$。它跟 $\rho$、$\partial/\partial\rho$ 都對易，跟 $\partial^2/\partial\phi^2$ 也對易，所以跟整個 $H$ 對易。轉過去的能量本徵態還是同一個能量的本徵態，$\ell_z$ 是守恆量，就像上一章的宇稱。</p>
+      <p>如果把圓牆壓成橢圓，轉一下盒子就不一樣了，$L_z$ 不再守恆，$m$ 就不是好量子數。原本能量一樣的 $m$ 和 $-m$ 會拆成 $\cos m\phi$（沿長軸）和 $\sin m\phi$（沿短軸），能量分開：對稱越少，簡併越少。</p>
+      <div data-eq="comm">$$\T{c}{[H, L_z] = 0}$$</div>
+    </div></section>
+
+    <section class="step" data-step="sep"><div class="step-in">
+      <p class="kicker">01 · 轉動對稱</p>
+      <h2>能量本徵態也是 $L_z$ 的本徵態</h2>
+      <p>對易的兩個算符有共同的本徵態，$L_z$ 的本徵態上一頁已經找到了，$e^{im\phi}$。所以能量本徵態寫成徑向的 $R(\rho)$ 乘 $e^{im\phi}$，再乘上時間的相位。</p>
+      <p>往下捲，看例子 B（$m = 3$）。右邊是實部 $R\cos(m\phi - Et/\hbar)$，三對正負瓣繞中心轉，$m \gt 0$ 逆時針；左邊是量得到的密度 $|\Psi|^2$，因為 $|e^{im\phi}|^2 = 1$，它跟角度無關，也完全不動。態跟盒子一樣圓，裡面的電子卻在轉。相位走一圈 $2\pi$，瓣只轉了 $360^\circ/3 = 120^\circ$。</p>
+      <div data-eq="sep">$$\Psi_E(\rho, \phi, t) = R(\rho)\,\T{m}{e^{im\phi}}\,\T{t}{e^{-iEt/\hbar}}$$</div>
+    </div></section>
+
+    <section class="step" data-step="rad"><div class="step-in">
+      <p class="kicker">02 · 徑向方程</p>
+      <h2>角度那一項變成 $-m^2$</h2>
+      <p>把 $R(\rho)e^{im\phi}$ 代進薛丁格方程。$\partial^2/\partial\phi^2$ 作用在 $e^{im\phi}$ 上只能給出 $-m^2$，兩邊的 $e^{im\phi}$ 消掉，剩下一個只有 $\rho$ 的方程。兩個變數的問題變成一個變數。</p>
+      <p>例子 A：$m = 0$，這一項不見了。例子 B：$m = 3$，變成 $-9/\rho^2$。</p>
+      <div data-eq="rad">$$\Big[-\frac{\hbar^2}{2\mu}\Big(\frac{d^2}{d\rho^2} + \frac{1}{\rho}\frac{d}{d\rho} \T{m2}{{}- \frac{m^2}{\rho^2}}\Big) + V(\rho)\Big]R = E\,R$$</div>
+    </div></section>
+
+    <section class="step" data-step="veff"><div class="step-in">
+      <p class="kicker">02 · 徑向方程</p>
+      <h2>有效位能：多一道牆</h2>
+      <p>把 $m^2$ 那一項搬到位能那邊，重新讀這個方程：粒子在一維的 $\rho$ 上走，位能是 $V$ 加上 $L_z^2/2\mu\rho^2$。古典力學裡也有這一項，就是繞圈的動能：$L_z$ 固定時，繞小圈要轉得快，比較費能量。從徑向的運動看，它是中心的一道排斥牆。每多一個守恆量就少一個變數，那個變數剩下的是一個數字（這裡的 $m$），和有效位能裡的一項。</p>
+      <p>往下捲，$|m|$ 從 0 走到 4。牆越來越高，徑向機率 $\rho R^2$ 往外移，最低的能量從 $5.78$ 升到 $57.6$（單位 $\hbar^2/2\mu a^2$）。</p>
+      <div data-eq="veff">$$V_{\mathrm{eff}}(\rho) = V(\rho) + \T{w}{\frac{L_z^2}{2\mu\rho^2}}, \qquad L_z = m\hbar$$</div>
+    </div></section>
+
+    <section class="step" data-step="near"><div class="step-in">
+      <p class="kicker">03 · 離心牆</p>
+      <h2>靠近中心：$R \sim \rho^{|m|}$</h2>
+      <p>$\rho \to 0$ 時，$m^2/\rho^2$ 比 $E$ 和 $V$ 都大得多，方程只剩微分和這一項。代 $R = \rho^s$ 進去，$s^2 = m^2$；要在中心有限，取 $s = |m|$。只有 $m = 0$ 能碰到中心。</p>
+      <p>例子 A 在中心有最大的密度；例子 B 是 $\rho^3$，靠近中心壓得很扁。$m = 0$ 沒有牆，但也不是什麼都沒有：寫成 $\psi = u(\rho)/\sqrt{\rho}\;e^{im\phi}$，讓徑向方程長得像一維，多出來的項是 $(m^2 - \tfrac14)\hbar^2/2\mu\rho^2$，$m = 0$ 時是吸引的。所以二維裡再淺的吸引井都有束縛態，三維就不一定。</p>
+      <div data-eq="near">$$\rho^2 R'' + \rho R' - m^2 R \approx 0 \quad\Rightarrow\quad \T{p}{R(\rho) \sim \rho^{|m|}}$$</div>
+    </div></section>
+
+    <section class="step" data-step="box"><div class="step-in">
+      <p class="kicker">04 · 圓盒子</p>
+      <h2>圓盒子：Bessel 函數的零點</h2>
+      <p>盒子裡 $V = 0$，徑向方程就是 Bessel 方程，在中心有限的解是 $J_m(k\rho)$，$E = \hbar^2k^2/2\mu$。牆在 $\rho = a$，波函數要在那裡是 0，所以 $ka$ 必須是 $J_m$ 的零點。第 $n$ 個零點就是徑向量子數 $n$，那個態有 $n$ 圈。</p>
+      <p>例子 A：$J_0$ 的第一個零點 $ka = 2.405$，$E = 5.78$。例子 B：$J_3$ 的第一個零點 $6.380$，$E = 40.7$。</p>
+      <div data-eq="box">$$R = \T{J}{J_m(k\rho)}, \qquad E = \frac{\hbar^2k^2}{2\mu}, \qquad \T{z}{J_m(ka) = 0}$$</div>
+    </div></section>
+
+    <section class="step" data-step="unit"><div class="step-in">
+      <p class="kicker">04 · 圓盒子</p>
+      <h2>量子圍欄：手排的圓盒子</h2>
+      <p>1993 年 IBM 用掃描穿隧顯微鏡的針尖，把 48 個鐵原子一個一個拖到銅表面上排成一圈，半徑 71.3 Å。銅表面有一層只能沿表面走的電子，像在二維裡；鐵原子把它們散射回來，這一圈就是圓牆。同一支顯微鏡再量裡面的電子，訊號跟著費米能量那個態的機率密度：照片上的同心圓就是 $|R(\rho)|^2$。</p>
+      <p>表面電子的有效質量是 $0.38$ 個電子質量。代進能量單位，$\hbar^2/2m^*a^2 = 3.81/0.38/71.3^2$ eV $= 1.97$ meV。</p>
+      <div data-eq="unit">$$\T{u}{\frac{\hbar^2}{2m^*a^2}} = 1.97\ \mathrm{meV}, \qquad E = 1.97\ \mathrm{meV} \times (ka)^2$$</div>
+    </div></section>
+
+    <section class="step" data-step="EF"><div class="step-in">
+      <p class="kicker">04 · 圓盒子</p>
+      <h2>費米能量那個態有 5 圈</h2>
+      <p>費米能量在表面能帶底部上方 440 meV，所以 $(ka)^2 = 440/1.97 = 223$，$ka = 14.94$。$J_0$ 的第 5 個零點是 $14.93$，$E = 439.7$ meV：$m = 0$、$n = 5$，中心最亮，外面 5 圈，跟照片一樣。（$J_2$ 的 $14.80$、$J_7$ 的 $14.82$ 也很接近，但它們在中心是暗的。）</p>
+      <p>牆是 48 個分開的原子，為什麼電子看到的是圓？原子間距 $2\pi \times 71.3/48 = 9.3$ Å，電子的波長 $2\pi a/ka = 30.0$ Å。波看不清比波長小很多的細節，所以這圈看起來是光滑的；48 重的花紋只會混 $m$ 相差 48 的態。</p>
+      <div data-eq="EF">$$(ka)^2 = \frac{440}{1.97} = 223 \quad\Rightarrow\quad \T{k}{ka = 14.93}\;\;(m = 0,\ n = 5)$$</div>
+    </div></section>
+
+    <section class="step" data-step="run"><div class="step-in">
+      <p class="kicker">05 · 代入三個例子</p>
+      <h2>把 A、B、C 代進黑板</h2>
+      <p>回到黑板，一欄一個例子，填第 3 到 9 行：$m$、角度那一項、牆的大小、中心附近的行為、零點 $ka$、能量，最後換成量子圍欄的 meV。</p>
+      <p>A 和 C 都是 $m = 0$，沒有牆，中心最亮；B 的牆是 $9/\rho^2$，中心是暗的。C 的最後一格：$1.97 \times 14.93^2 = 439.7$ meV，跟量到的費米能量 440 meV 對上了，標成橘色。</p>
+    </div></section>
+
+    <section class="step" data-step="end"><div class="step-in">
+      <p class="kicker">06 · 回顧</p>
+      <h2>整面黑板，填上三個例子</h2>
+      <p>整段推導的關鍵是第 2 行：盒子轉了不變，$[H, L_z] = 0$。它讓角度變成一個數字 $m$，二維問題剩下一維，代價是一道 $m^2/\rho^2$ 的牆。剩下的只是解一維的方程，找零點，然後跟一張 1993 年的照片對答案：照片上的 5 圈，是一個波函數的平方。</p>
+    </div></section>
+  </div>
+
+  <div class="mw-stage" data-stage role="img" aria-label="推導舞台：一次一個式子，開頭和結尾是整面黑板">
+    <div class="mw-board-host" data-board-host></div><div class="mw-eqs" data-eqs></div>
+    <svg class="mw-ov" data-ov aria-hidden="true"></svg><div class="mw-notes" data-notes aria-hidden="true"></div>
+    <div class="mw-figwrap" data-figwrap aria-hidden="true"><p class="mw-fig-title" data-fig-title></p><div class="mw-figs" data-figs></div></div>
+  </div>
+</div>
+
+<footer class="mw-outro wrap mw-up">
+  <p class="kicker">Sources</p>
+  <ul class="mw-sources">
+    <li>R. Shankar, <i>Principles of Quantum Mechanics</i>, 2nd ed., §12.3 “The Eigenvalue Problem of $L_z$”：極座標的 $H$、$[H, L_z] = 0$、$R(\rho)e^{im\phi}$、徑向方程與有效位能。</li>
+    <li>課堂講義 <i>Angular Momentum</i>（Quantum Mechanics I, Week 14）第 2 個主題 “Round potentials”：會轉的波、離心牆、量子圍欄與實驗課。</li>
+    <li>M. F. Crommie, C. P. Lutz and D. M. Eigler, <i>Science</i> <b>262</b>, 218 (1993)：48 個鐵原子的量子圍欄，半徑 71.3 Å，表面電子有效質量 $0.38\,m_e$。</li>
+    <li>相關推導：<a href="/lab/rotation-2d-derivation/">二維轉動與角動量的量子化</a>、<a href="/lab/spherical-harmonics-derivation/">球諧函數與中心力場</a>。</li>
+    <li>圖上和黑板上的數字都由頁面上的程式算出來：$\hbar = \mu = a = 1$，能量單位 $\hbar^2/2\mu a^2$；$J_m(x)$ 用積分式 $\frac{1}{\pi}\int_0^\pi\cos(m\tau - x\sin\tau)\,d\tau$ 的 Simpson 法，零點用二分法；$\hbar^2/2m_e = 3.81$ eV·Å²。</li>
+  </ul>
+</footer>

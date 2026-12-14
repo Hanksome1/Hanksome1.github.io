@@ -1,0 +1,4 @@
+.is-spherical-harmonics-derivation .statusbar { display: none; }
+/* the sphere: each cell's fill-opacity attribute carries |Re Y| */
+.mw .fig .shade-a { fill: var(--accent); }
+.mw .fig .shade-b { fill: var(--c2); }
