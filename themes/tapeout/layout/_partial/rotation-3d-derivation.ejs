@@ -1,0 +1,175 @@
+<header class="mw-hero wrap mw-up">
+  <p class="kicker">§ Walkthrough — 量子力學 / 角動量</p>
+  <h1>翻一本書<br>先轉哪一軸<em>有差</em></h1>
+  <p class="mw-lede">把課本繞 $x$ 軸轉 $90^\circ$、再繞 $y$ 軸轉 $90^\circ$；放回去，換個順序再做一次，書的擺法不一樣。兩次平移從來不會這樣。Shankar §12.4 從這件事出發：三維有三個生成元，轉動的順序有差，生成元就不能對易；四個小轉動繞一圈剩下的那一點點，就是 $[L_x, L_y] = i\hbar L_z$。這一頁把這段推一次，最後看「$\vL$ 是向量」到底是什麼意思。右邊一次只放一個式子，上面小字是它從哪一式來；講到哪一項，那一項就變色或推近，底下標出它的意思和代入的數字。</p>
+  <dl class="mw-meta">
+    <div><dt>出處</dt><dd>Shankar, <i>Principles of QM</i>, §12.4</dd></div>
+    <div><dt>代入</dt><dd>每次轉 $1^\circ$、$30^\circ$、$90^\circ$ 的書</dd></div>
+    <div><dt>單位</dt><dd>$\hbar = 1$</dd></div>
+  </dl>
+  <p class="mw-hint">往下捲 ↓<button class="hero-play" type="button" data-play-hero hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg>自動播放</button></p>
+</header>
+
+<div class="mw" data-mw>
+  <div class="mw-text">
+    <nav class="rail" aria-label="播放與章節">
+      <div class="rail-row">
+        <div class="player" data-player data-l-idle="自動播放" data-l-run="暫停" data-l-done="重播">
+          <button class="pl-btn" type="button" data-play><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg><span data-play-label>自動播放</span></button>
+          <span class="pl-spd" role="group" aria-label="播放速度"><button type="button" data-spd="0.5">0.5×</button><button type="button" data-spd="1">1×</button><button type="button" data-spd="1.5">1.5×</button><button type="button" data-spd="2">2×</button></span>
+        </div>
+        <span class="rail-c" data-hud-c></span>
+      </div>
+      <ol class="chaps" data-chaps></ol>
+    </nav>
+
+    <!-- notes that need math: a step's note '#id' copies this span's rendered HTML -->
+    <div class="mw-src" hidden>
+      <span data-note="n-Lz">上一頁的 $L_z$</span>
+      <span data-note="n-ne">順序有差：不能拆開</span>
+      <span data-note="n-trip">到二次項：$e^{-B}e^{-A}e^{B}e^{A} \approx 1 + [B, A]$</span>
+      <span data-note="n-z">繞 $z$ 轉 $-\varepsilon^2$</span>
+      <span data-note="n-pz">$[p_z, z] = -i\hbar$</span>
+      <span data-note="n-zp">$[z, p_z] = i\hbar$</span>
+      <span data-note="n-eps">$\epsilon_{xyz} = 1$，換兩個指標變號</span>
+      <span data-note="n-unc">$|1, 1\rangle$：$0.500 = 0.500$，剛好等號</span>
+      <span data-note="n-R">跟轉箭頭同一個矩陣 $R$</span>
+      <span data-note="s-U">三個軸各一個生成元，合成一般的轉動</span>
+      <span data-note="s-trip">$U_x(\varepsilon) = e^{-i\varepsilon L_x/\hbar}$：繞 $x$、$y$、$-x$、$-y$</span>
+      <span data-note="s-z">剩下的是繞 $z$ 的小轉動</span>
+      <span data-note="s-cmp">兩邊的 $\varepsilon^2$ 項相等</span>
+      <span data-note="s-dir">直接用 $L_x = yp_z - zp_y$、$L_y = zp_x - xp_z$</span>
+      <span data-note="s-eps">$x \to y \to z \to x$ 輪換</span>
+      <span data-note="s-unc">第 11 週的測不準關係</span>
+      <span data-note="s-vec">那它在什麼意義上是向量？</span>
+      <span data-note="s-vx">$V_i = x_i$，繞 $z$ 轉 $\phi_0$</span>
+    </div>
+
+    <section class="step" data-step="overview"><div class="step-in">
+      <p class="kicker">00 · 概觀</p>
+      <h2>一整面黑板</h2>
+      <p>右邊是整段推導，9 行。三維的角動量有三個分量，一般的轉動是三個生成元一起作用 <i class="mr ch" data-ch="three">01</i>。四個小轉動繞一圈，剩下一個繞 $z$ 的轉動 <i class="mr ch" data-ch="trip">02</i>，兩邊比一比就是對易關係 <i class="mr ch" data-ch="comm">03</i>。最後兩件事：三個分量不能同時確定，而 $\vL$ 之所以是向量，是因為它照轉動矩陣轉 <i class="mr ch" data-ch="vec">04</i>。</p>
+      <p>三個例子是同一本書，每次轉的角度 $\varepsilon$ 不同：A 是 $1^\circ$，B 是 $30^\circ$，C 是 $90^\circ$。第 8、9 行再拿 $|\ell = 1, m = 1\rangle$ 這個態繞 $x$ 轉同樣的角度。最後代進黑板 <i class="mr ch" data-ch="run">05</i>：C 在第 4 到 6 行出事，二次項的近似對 $90^\circ$ 不夠用。</p>
+      <div data-board>$$\begin{aligned}
+\T{r1}{\vL} &\T{r1}{{} = \vr\times\vp} \\
+\T{r2}{U[R]} &\T{r2}{{} = e^{-i\vth\cdot\vL/\hbar}} \\[8pt]
+\T{r3}{U_\circlearrowleft} &\T{r3}{{} = U_y(-\varepsilon)\,U_x(-\varepsilon)\,U_y(\varepsilon)\,U_x(\varepsilon)} \\
+&\T{r4}{{} = 1 + \varepsilon^2[L_x, L_y]/\hbar^2} \\
+\T{r5}{U_z(-\varepsilon^2)} &\T{r5}{{} = 1 + i\varepsilon^2 L_z/\hbar} \\[8pt]
+\T{r6}{[L_x, L_y]} &\T{r6}{{} = i\hbar L_z} \\
+\T{r7}{[L_\alpha, L_\beta]} &\T{r7}{{} = i\hbar\,\epsilon_{\alpha\beta\gamma}L_\gamma} \\[8pt]
+\T{r8}{\Delta L_x\,\Delta L_y} &\T{r8}{{} \ge \hbar\,|\langle L_z\rangle|/2} \\
+\T{r9}{U^\dagger V_i\,U} &\T{r9}{{} = \textstyle\sum_j R_{ij}V_j}
+\end{aligned}$$</div>
+    </div></section>
+
+    <section class="step" data-step="L"><div class="step-in">
+      <p class="kicker">01 · 三個分量</p>
+      <h2>三個生成元</h2>
+      <p>平面上只有一個轉軸、一個生成元；空間裡有三個。古典的角動量是 $\vr\times\vp$，要得到量子力學就把每一項加上帽子。第三個分量就是上一頁的 $L_z$；每個分量生成繞自己那個軸的轉動。</p>
+      <p>這一頁的單位取 $\hbar = 1$。三個例子都用同一本書：封面朝上（藍），書背朝 $-x$（橘）。</p>
+      <div data-eq="L">$$\vL = \vr\times\vp = (y p_z - z p_y,\;\; z p_x - x p_z,\;\; \T{Lz}{x p_y - y p_x})$$</div>
+    </div></section>
+
+    <section class="step" data-step="U"><div class="step-in">
+      <p class="kicker">01 · 三個分量</p>
+      <h2>一般的轉動不能拆成三次</h2>
+      <p>繞 $\vth$ 的方向轉 $|\vth|$，生成元是 $\vth\cdot\vL$。它不等於繞三個軸各轉一次的乘積：如果兩次轉動的順序有差，做這兩次轉動的算符就不能對易，指數也就不能拆開。古典力學的 Euler 角要那麼麻煩，是同一個原因。</p>
+      <p>往下捲，兩本書各轉兩次，同樣的角度，順序相反。角度從 $0$ 走到 $90^\circ$：$1^\circ$ 時兩個結果只差 $0.0175^\circ$，$30^\circ$ 時差 $15.36^\circ$，$90^\circ$ 時差 $120^\circ$。角度變小，差別小得比角度本身快得多。</p>
+      <div data-eq="U">$$U[R] = e^{-i\vth\cdot\vL/\hbar} \;\T{ne}{\ne}\; e^{-i\theta_x L_x/\hbar}\,e^{-i\theta_y L_y/\hbar}\,e^{-i\theta_z L_z/\hbar}$$</div>
+    </div></section>
+
+    <section class="step" data-step="trip"><div class="step-in">
+      <p class="kicker">02 · 繞一圈回不來</p>
+      <h2>四個小轉動，繞一圈</h2>
+      <p>寫 $U_x(\varepsilon) = e^{-i\varepsilon L_x/\hbar}$，整趟記成 $U_\circlearrowleft$。依序繞 $x$ 轉 $\varepsilon$、繞 $y$ 轉 $\varepsilon$、再繞 $x$ 轉回 $-\varepsilon$、繞 $y$ 轉回 $-\varepsilon$；最後做的寫在最左邊。每個指數展開到二次，一次項兩兩抵消，$L_x^2$、$L_y^2$ 也抵消，剩下的二次項是一個對易子。</p>
+      <p>往下捲，$\varepsilon$ 從 $0$ 走到 $30^\circ$。書沒有回到原處：剩下一個小轉動，$30^\circ$ 時是 $15.36^\circ$，$\varepsilon^2 = 15.71^\circ$。</p>
+      <div data-eq="trip">$$U_y(-\varepsilon)\,U_x(-\varepsilon)\,U_y(\varepsilon)\,U_x(\varepsilon) = 1 + \T{c}{\frac{\varepsilon^2}{\hbar^2}[L_x, L_y]} + \cdots$$</div>
+    </div></section>
+
+    <section class="step" data-step="z"><div class="step-in">
+      <p class="kicker">02 · 繞一圈回不來</p>
+      <h2>剩下的是繞 $z$ 轉 $-\varepsilon^2$</h2>
+      <p>圖上剩下的那個小轉動，軸幾乎正好是 $-z$，角度幾乎正好是 $\varepsilon^2$：也就是繞 $z$ 轉 $-\varepsilon^2$。它是很小的轉動，用生成元寫成 $1 - i(-\varepsilon^2)L_z/\hbar$。</p>
+      <p>例子 A（$1^\circ$）：剩下 $0.0175^\circ$，軸 $(0.01, -0.01, -1.00)$。例子 B（$30^\circ$）：$15.36^\circ$，軸 $(0.25, -0.25, -0.94)$，已經開始歪了。</p>
+      <div data-eq="z">$$U_z(-\varepsilon^2) = 1 \T{iz}{{}+ \frac{i\varepsilon^2}{\hbar}L_z}$$</div>
+    </div></section>
+
+    <section class="step" data-step="Lxy"><div class="step-in">
+      <p class="kicker">03 · 對易子</p>
+      <h2>$[L_x, L_y] = i\hbar L_z$</h2>
+      <p>上兩式是同一個轉動，$\varepsilon^2$ 的係數要相等：$[L_x, L_y]/\hbar^2 = iL_z/\hbar$。兩個轉動的對易子是第三個轉動。生成元的對易子就是轉動的乘法表，寫在小角度的地方：這是幾何，一本書就知道；量子力學只多給了 $\hbar$，和「生成元是量得到的東西」這件事。</p>
+      <p>平移沿著平的平面走，先 $x$ 後 $y$ 跟反過來會到同一點，所以動量的分量對易。轉動是把一個方向在球面上推，球面是彎的；$[L_x, L_y] = i\hbar L_z$ 就是那個曲率寫在小角度的樣子。</p>
+      <div data-eq="Lxy">$$\T{lhs}{[L_x, L_y]} = \T{rhs}{i\hbar L_z}$$</div>
+    </div></section>
+
+    <section class="step" data-step="dir"><div class="step-in">
+      <p class="kicker">03 · 對易子</p>
+      <h2>直接算一次</h2>
+      <p>也可以從 $L_x = yp_z - zp_y$、$L_y = zp_x - xp_z$ 直接算。展開成四個對易子，不同座標的 $x_i$ 和 $p_j$ 都對易，只有同時含 $z$ 和 $p_z$ 的兩項活下來。</p>
+      <p>$[p_z, z] = -i\hbar$ 和 $[z, p_z] = i\hbar$ 代進去，$-i\hbar\,yp_x + i\hbar\,xp_y$，正好是 $i\hbar L_z$。</p>
+      <div data-eq="dir">$$[L_x, L_y] = yp_x\T{a}{[p_z, z]} + xp_y\T{b}{[z, p_z]} = i\hbar(xp_y - yp_x)$$</div>
+    </div></section>
+
+    <section class="step" data-step="eps"><div class="step-in">
+      <p class="kicker">03 · 對易子</p>
+      <h2>三個一起寫</h2>
+      <p>把 $x \to y \to z \to x$ 輪換，另外兩個也出來了：$[L_y, L_z] = i\hbar L_x$、$[L_z, L_x] = i\hbar L_y$。用 Levi-Civita 符號一起寫，重複的指標 $\gamma$ 要加總。</p>
+      <p>換兩個指標變號：$[L_y, L_x] = -i\hbar L_z$。下一頁的階梯只用到這一行。</p>
+      <div data-eq="eps">$$[L_\alpha, L_\beta] = i\hbar\,\T{e}{\epsilon_{\alpha\beta\gamma}}\,L_\gamma$$</div>
+    </div></section>
+
+    <section class="step" data-step="unc"><div class="step-in">
+      <p class="kicker">04 · 向量算符</p>
+      <h2>三個分量不能同時確定</h2>
+      <p>對易子不是 0，第 11 週的測不準關係就說 $L_x$ 和 $L_y$ 不能同時確定；$(L_y, L_z)$、$(L_z, L_x)$ 也一樣。一個箭頭，三個分量不能一起知道，沒有人畫得出來。最多只能畫一個錐：知道 $L_z$ 和長度，$L_x$、$L_y$ 留著不知道。改成知道 $L_x$，錐就跳到 $x$ 軸，原本知道的 $L_z$ 不見了。錐不是箭頭沿著走的路徑，它畫的是我們知道什麼。</p>
+      <p>例子：$|1, 1\rangle$ 的 $\langle L_x^2\rangle = \langle L_y^2\rangle = 1/2$，$\Delta L_x\Delta L_y = 0.500$，右邊 $|\langle L_z\rangle|/2 = 0.500$，剛好等號。三個分量都確定的態只有一種，$L_x = L_y = L_z = 0$：右邊是 0，不違反什麼。</p>
+      <div data-eq="unc">$$\Delta L_x\,\Delta L_y \;\T{ge}{\ge}\; \frac{\hbar}{2}\,\T{z}{|\langle L_z\rangle|}$$</div>
+    </div></section>
+
+    <section class="step" data-step="vec"><div class="step-in">
+      <p class="kicker">04 · 向量算符</p>
+      <h2>向量的定義：怎麼轉</h2>
+      <p>那它在什麼意義上是向量？向量的定義是它怎麼轉。對一個向量算符 $V_i$：左邊是么正變換，右邊是算符的線性組合，用的是轉普通箭頭的同一個矩陣 $R$。</p>
+      <p>例子：$|1, 1\rangle$ 繞 $x$ 轉 $\varepsilon$，$\langle\vL\rangle$ 從 $(0, 0, 1)$ 轉到 $(0, -\sin\varepsilon, \cos\varepsilon)$。$30^\circ$ 時 $z$ 分量是 $0.866$；$\Delta L_x\Delta L_y = 0.433$，右邊也是 $0.433$。</p>
+      <div data-eq="vec">$$U^\dagger[R]\,V_i\,U[R] = \sum_j \T{R}{R_{ij}}\,V_j$$</div>
+    </div></section>
+
+    <section class="step" data-step="vx"><div class="step-in">
+      <p class="kicker">04 · 向量算符</p>
+      <h2>拿位置來驗證</h2>
+      <p>取 $V_i = x_i$，繞 $z$ 轉 $\phi_0$。從第一頁知道，轉過去的態裡 $x$ 的平均值是 $\langle x\rangle\cos\phi_0 - \langle y\rangle\sin\phi_0$，也就是某個算符在原來的態裡的平均。對所有 $|\psi\rangle$ 都成立，所以 $U^\dagger x U = x\cos\phi_0 - y\sin\phi_0$；$y$、$z$ 同理。拿 $p_i$、$L_i$ 來算也一樣：它們都是向量算符。</p>
+      <p>第一頁那團中心在 $(1.2, 0)$ 的波，轉 $60^\circ$：$\langle x\rangle = 1.2 \times 0.500 = 0.600$。</p>
+      <div data-eq="vx">$$\langle\psi|U^\dagger x\,U|\psi\rangle = \langle x\rangle\cos\phi_0 - \langle y\rangle\sin\phi_0 = \T{r}{\langle\psi|\,x\cos\phi_0 - y\sin\phi_0\,|\psi\rangle}$$</div>
+    </div></section>
+
+    <section class="step" data-step="run"><div class="step-in">
+      <p class="kicker">05 · 代入三個例子</p>
+      <h2>把 A、B、C 代進黑板</h2>
+      <p>回到黑板，一欄一個角度，填第 2 到 9 行：角度換成弧度、繞一圈實際剩下的轉動 $U_\circlearrowleft$、二次項預測的 $\varepsilon^2$、剩下那個轉動的軸、兩者的比值，最後是 $|1, 1\rangle$ 轉過去以後的測不準關係和 $z$ 分量。</p>
+      <p>A 的 $1^\circ$ 跟預測一模一樣，軸就是 $-z$。B 的比值是 $0.978$，軸歪了一點。C 出事：$90^\circ$ 實際剩 $120^\circ$，預測 $141.4^\circ$，軸是 $(0.58, -0.58, -0.58)$，跟 $z$ 差很遠。$[L_x, L_y] = i\hbar L_z$ 沒有錯，它只管小角度；第 8、9 行對任何角度都成立。</p>
+    </div></section>
+
+    <section class="step" data-step="end"><div class="step-in">
+      <p class="kicker">06 · 回顧</p>
+      <h2>整面黑板，填上三個例子</h2>
+      <p>整段推導從一本書開始：轉動的順序有差，所以生成元不對易；比二次項，得到 $[L_x, L_y] = i\hbar L_z$。代價是 $\vL$ 的三個分量不能同時知道，好處是我們重新知道了什麼叫向量：照 $R$ 轉的東西。橘色的 C 提醒：對易子只是轉動乘法表在小角度的那一角，有限的轉動要用整個指數。</p>
+    </div></section>
+  </div>
+
+  <div class="mw-stage" data-stage role="img" aria-label="推導舞台：一次一個式子，開頭和結尾是整面黑板">
+    <div class="mw-board-host" data-board-host></div><div class="mw-eqs" data-eqs></div>
+    <svg class="mw-ov" data-ov aria-hidden="true"></svg><div class="mw-notes" data-notes aria-hidden="true"></div>
+    <div class="mw-figwrap" data-figwrap aria-hidden="true"><p class="mw-fig-title" data-fig-title></p><div class="mw-figs" data-figs></div></div>
+  </div>
+</div>
+
+<footer class="mw-outro wrap mw-up">
+  <p class="kicker">Sources</p>
+  <ul class="mw-sources">
+    <li>R. Shankar, <i>Principles of Quantum Mechanics</i>, 2nd ed., §12.4 “Angular Momentum in Higher Dimensions”：$\vL = \vr\times\vp$、$U[R] = e^{-i\vth\cdot\vL/\hbar}$、$[L_x, L_y] = i\hbar L_z$ 與向量算符的定義。</li>
+    <li>課堂講義 <i>Angular Momentum</i>（Quantum Mechanics I, Week 14）第 3 個主題 “A strange vector”：轉兩次的書、四個小轉動繞一圈、知道哪一個分量的錐。</li>
+    <li>相關推導：<a href="/lab/uncertainty-derivation/">測不準關係</a>、<a href="/lab/rotation-2d-derivation/">二維轉動與角動量的量子化</a>、<a href="/lab/angular-ladder-derivation/">角動量的階梯</a>。</li>
+    <li>圖上和黑板上的數字都由頁面上的程式算出來：$\hbar = 1$；轉動用 $3\times 3$ 矩陣相乘，剩下的轉動由矩陣的跡求角度、由反對稱部分求軸；$|1, 1\rangle$ 轉過去的 $\langle L_iL_j\rangle$ 照向量算符的規則 $R\,\langle LL\rangle\,R^{\mathrm{T}}$ 算。</li>
+  </ul>
+</footer>

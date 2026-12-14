@@ -1,0 +1,200 @@
+<header class="mw-hero wrap mw-up">
+  <p class="kicker">§ Walkthrough — 量子力學 / 角動量</p>
+  <h1>在球面上<br>從 x、y、z 到<em>一把梳子</em></h1>
+  <p class="mw-lede">上一頁只用對易關係就找到了 $|\ell m\rangle$；它們當成方向的函數長什麼樣？最簡單的答案就是 $x$、$y$、$z$ 自己。Shankar §12.5–12.6 由此寫出球諧函數，再把球座標的動能拆成徑向和 $L^2/2\mu r^2$：任何中心力場都變成一維問題，多一道離心牆，而且能量跟 $m$ 無關。最簡單的應用是一氧化碳：鍵長固定，只剩轉動，吸收譜是一把等間距的梳子，電波天文學家用它畫出銀河系的冷氣體。最後看一個小陷阱：為什麼徑向動量不是 $-i\hbar\,\partial/\partial r$。右邊一次只放一個式子，上面小字是它從哪一式來；講到哪一項，那一項就變色或推近，底下標出它的意思和代入的數字。</p>
+  <dl class="mw-meta">
+    <div><dt>出處</dt><dd>Shankar, <i>Principles of QM</i>, §12.5–12.6</dd></div>
+    <div><dt>代入</dt><dd>${}^{12}\mathrm{C}^{16}\mathrm{O}$、${}^{13}\mathrm{C}^{16}\mathrm{O}$、氫的基態 $e^{-r}$</dd></div>
+    <div><dt>單位</dt><dd>$\hbar = \mu = 1$；一氧化碳用 GHz 與 Å</dd></div>
+  </dl>
+  <p class="mw-hint">往下捲 ↓<button class="hero-play" type="button" data-play-hero hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg>自動播放</button></p>
+</header>
+
+<div class="mw" data-mw>
+  <div class="mw-text">
+    <nav class="rail" aria-label="播放與章節">
+      <div class="rail-row">
+        <div class="player" data-player data-l-idle="自動播放" data-l-run="暫停" data-l-done="重播">
+          <button class="pl-btn" type="button" data-play><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg><span data-play-label>自動播放</span></button>
+          <span class="pl-spd" role="group" aria-label="播放速度"><button type="button" data-spd="0.5">0.5×</button><button type="button" data-spd="1">1×</button><button type="button" data-spd="1.5">1.5×</button><button type="button" data-spd="2">2×</button></span>
+        </div>
+        <span class="rail-c" data-hud-c></span>
+      </div>
+      <ol class="chaps" data-chaps></ol>
+    </nav>
+
+    <!-- notes that need math: a step's note '#id' copies this span's rendered HTML -->
+    <div class="mw-src" hidden>
+      <span data-note="n-xy">$x + iy$ 是 $m = +1$</span>
+      <span data-note="n-z">$z$ 是 $m = 0$</span>
+      <span data-note="n-phi">第一頁的 $e^{im\phi}$</span>
+      <span data-note="n-P">$\ell - |m|$ 條緯線節點</span>
+      <span data-note="n-L2">$-L^2/\hbar^2$</span>
+      <span data-note="n-wall">$\ell(\ell+1)\hbar^2/2\mu r^2$：離心牆</span>
+      <span data-note="n-deg">$2\ell + 1$ 個態，一樣的能量</span>
+      <span data-note="n-I">$I = \mu r_0^2$</span>
+      <span data-note="n-B">${}^{12}\mathrm{CO}$：$B = 57.64$ GHz</span>
+      <span data-note="n-bad">算出來是虛數：不厄米</span>
+      <span data-note="n-g">$\sqrt{g} = r^2\sin\theta$</span>
+      <span data-note="n-pr">在 $e^{-r}$ 上多了 $-i\hbar\langle 1/r\rangle = -i\hbar$</span>
+      <span data-note="s-Lz">第一頁：$L_z = -i\hbar(x\,\partial_y - y\,\partial_x)$</span>
+      <span data-note="s-Y1">除以 $r$，只留方向，再歸一化</span>
+      <span data-note="s-Ylm">$\ell$ 個 $x$、$y$、$z$ 的乘積</span>
+      <span data-note="s-T">換到球座標 $(r, \theta, \phi)$</span>
+      <span data-note="s-sep">$[H, L^2] = [H, L_z] = 0$</span>
+      <span data-note="s-rad">$L^2$ 作用在 $Y_{\ell m}$ 上只給 $\ell(\ell+1)\hbar^2$</span>
+      <span data-note="s-deg">$m$ 沒有出現在徑向方程裡</span>
+      <span data-note="s-rot">鍵長固定：沒有徑向運動</span>
+      <span data-note="s-line">吸收一個光子：$\ell \to \ell + 1$</span>
+      <span data-note="s-pr0">試試看 $p_r = -i\hbar\,\partial_r$，用 $\psi = e^{-r}$</span>
+      <span data-note="s-g">曲線座標：體積元帶著 $\sqrt{g}$</span>
+      <span data-note="s-pr">代入球座標的 $\sqrt{g} = r^2\sin\theta$</span>
+    </div>
+
+    <section class="step" data-step="overview"><div class="step-in">
+      <p class="kicker">00 · 概觀</p>
+      <h2>一整面黑板</h2>
+      <p>右邊是整段推導，11 行。$x \pm iy$ 和 $z$ 就是 $\ell = 1$ 的三個態 <i class="mr ch" data-ch="xyz">01</i>，推廣成球諧函數 <i class="mr ch" data-ch="ylm">02</i>。球座標的動能拆成徑向和 $L^2/2\mu r^2$，中心力場變成一維問題 <i class="mr ch" data-ch="rad">03</i>；拿掉徑向運動就是剛性轉子，一氧化碳的吸收譜 <i class="mr ch" data-ch="rot">04</i>。最後看曲線座標裡的動量為什麼要多一項 <i class="mr ch" data-ch="curv">05</i>。</p>
+      <p>三個例子：A 是一般的一氧化碳 ${}^{12}\mathrm{C}^{16}\mathrm{O}$，B 是換成碳 13 的 ${}^{13}\mathrm{C}^{16}\mathrm{O}$，C 是氫原子的基態 $e^{-r}$。最後代進黑板 <i class="mr ch" data-ch="run">06</i>：C 在第 10 行出事，照字面猜的 $p_r$ 給出虛數的平均值。</p>
+      <div data-board>$$\begin{aligned}
+\T{r1}{L_z(x + iy)} &\T{r1}{{} = \hbar\,(x + iy)} \\
+\T{r2}{Y_{10}} &\T{r2}{{} = \sqrt{3/4\pi}\,\cos\theta} \\[8pt]
+\T{r3}{Y_{\ell m}} &\T{r3}{{} \propto e^{im\phi}\,P_\ell^m(\cos\theta)} \\[8pt]
+\T{r4}{T} &\T{r4}{{} = T_r + L^2/2\mu r^2} \\
+\T{r5}{\Psi} &\T{r5}{{} = R_{E\ell}(r)\,Y_{\ell m}\,e^{-iEt/\hbar}} \\
+\T{r6}{V_{\mathrm{eff}}} &\T{r6}{{} = V + \ell(\ell+1)\hbar^2/2\mu r^2} \\[8pt]
+\T{r7}{E_\ell} &\T{r7}{{} = \ell(\ell+1)\hbar^2/2I} \\
+\T{r8}{\nu} &\T{r8}{{} = 2B(\ell + 1)} \\
+\T{r9}{B} &\T{r9}{{} = h/8\pi^2 I} \\[8pt]
+\T{r10}{p_r} &\T{r10}{{} = -i\hbar\,(\partial_r + 1/r)} \\
+\T{r11}{\langle p_r\rangle} &\T{r11}{{} = 0 \quad (\psi \in \mathbb{R})}
+\end{aligned}$$</div>
+    </div></section>
+
+    <section class="step" data-step="xy"><div class="step-in">
+      <p class="kicker">01 · 最簡單的函數</p>
+      <h2>$L_z$ 作用在 $x + iy$ 上</h2>
+      <p>常數之後，球面上最簡單的函數就是 $x$、$y$、$z$ 自己。用第一頁的 $L_z = -i\hbar(x\,\partial_y - y\,\partial_x)$：它作用在 $z$ 上是 0；作用在 $x + iy$ 上，$\partial_y$ 給 $i$、$\partial_x$ 給 $1$，整理起來是 $\hbar$ 乘回 $x + iy$。</p>
+      <p>所以 $x + iy$ 是 $m = +1$，$z$ 是 $m = 0$，同樣 $x - iy$ 是 $m = -1$。三個態，一座梯子：這就是 $\ell = 1$。</p>
+      <div data-eq="xy">$$L_z\,\T{p}{(x + iy)} = -i\hbar\,(x\cdot i - y\cdot 1) = \T{r}{\hbar\,(x + iy)}$$</div>
+    </div></section>
+
+    <section class="step" data-step="Y1"><div class="step-in">
+      <p class="kicker">01 · 最簡單的函數</p>
+      <h2>$\ell = 1$ 的三個球諧函數</h2>
+      <p>除以 $r$，只留下方向 $(\theta, \phi)$，再歸一化。$x \pm iy = r\sin\theta\,e^{\pm i\phi}$、$z = r\cos\theta$。常數函數是 $\ell = 0$：$Y_{00} = 1/\sqrt{4\pi}$。</p>
+      <p>化學書把三個 $p$ 軌域畫成沿 $x$、$y$、$z$ 的啞鈴，這裡 $m = \pm 1$ 卻是繞 $z$ 軸的環。哪個才是「那個」$p$ 軌域？都是。三個態能量一樣，任何組合都是定態；$p_x$、$p_y$ 是 $|1, \mp 1\rangle$ 的實數組合。化學鍵有方向，所以化學家用啞鈴；放進 $z$ 方向的磁場，能量確定的是環。</p>
+      <div data-eq="Y1">$$\T{a}{Y_{1,\pm 1} = \mp\sqrt{\frac{3}{8\pi}}\,\sin\theta\,e^{\pm i\phi}}, \qquad \T{b}{Y_{1,0} = \sqrt{\frac{3}{4\pi}}\,\cos\theta}$$</div>
+    </div></section>
+
+    <section class="step" data-step="Ylm"><div class="step-in">
+      <p class="kicker">02 · 球諧函數</p>
+      <h2>一般的 $Y_{\ell m}$</h2>
+      <p>$\ell$ 越大，就用 $\ell$ 個 $x$、$y$、$z$ 的乘積。寫成角度，就是球諧函數：$e^{im\phi}$ 是第一頁的老朋友，$\theta$ 的部分是連帶 Legendre 函數。</p>
+      <p>往下捲，球面依序換成 $(\ell, m) = (0, 0)$ 到 $(3, 2)$。實部在 $|m|$ 條經線上換號，在 $\ell - |m|$ 條緯線上換號，加起來是 $\ell$ 條節線。</p>
+      <div data-eq="Ylm">$$Y_{\ell m}(\theta, \phi) = (-1)^m\sqrt{\frac{2\ell+1}{4\pi}\,\frac{(\ell-m)!}{(\ell+m)!}}\;\T{e}{e^{im\phi}}\,\T{P}{P_\ell^m(\cos\theta)}$$</div>
+    </div></section>
+
+    <section class="step" data-step="T"><div class="step-in">
+      <p class="kicker">03 · 徑向方程</p>
+      <h2>動能拆成徑向和角度</h2>
+      <p>換到球座標，動能拆成兩塊：一塊只碰 $r$，另一塊只碰角度，前面乘 $1/r^2$。角度那一塊方括號裡連同 $-\hbar^2$，正好就是 $L^2$。所以第二項是 $L^2/2\mu r^2$：繞圈的能量，跟圓盒子那一頁一樣。</p>
+      <p>例子 C，氫的基態 $e^{-r}$，是 $\ell = 0$：角度那一塊作用上去是 0。</p>
+      <div data-eq="T">$$T = -\frac{\hbar^2}{2\mu}\,\frac{1}{r^2}\frac{\partial}{\partial r}r^2\frac{\partial}{\partial r} - \frac{\hbar^2}{2\mu r^2}\T{ang}{\Big[\frac{1}{\sin\theta}\frac{\partial}{\partial\theta}\sin\theta\frac{\partial}{\partial\theta} + \frac{1}{\sin^2\theta}\frac{\partial^2}{\partial\phi^2}\Big]}$$</div>
+    </div></section>
+
+    <section class="step" data-step="sep"><div class="step-in">
+      <p class="kicker">03 · 徑向方程</p>
+      <h2>態分成徑向乘球諧函數</h2>
+      <p>中心力場 $V(r)$ 不管方向，$H$ 跟 $L^2$、$L_z$ 都對易，可以同時取三者的本徵態。角度的部分上一頁已經找到了，就是 $Y_{\ell m}$；剩下一個只跟 $r$ 有關的 $R$。</p>
+      <p>例子 C：$\ell = 0$，$R = 2e^{-r}$（以 Bohr 半徑為單位）。</p>
+      <div data-eq="sep">$$\Psi_{E\ell m}(r, \theta, \phi, t) = \T{R}{R_{E\ell}(r)}\,\T{Y}{Y_{\ell m}(\theta, \phi)}\,e^{-iEt/\hbar}$$</div>
+    </div></section>
+
+    <section class="step" data-step="rad"><div class="step-in">
+      <p class="kicker">03 · 徑向方程</p>
+      <h2>一維的問題，多一道牆</h2>
+      <p>$L^2$ 作用在 $Y_{\ell m}$ 上只給出數字 $\ell(\ell+1)\hbar^2$，消掉 $Y$，剩下一維的徑向方程，多一道 $\ell(\ell+1)\hbar^2/2\mu r^2$ 的牆：又是圓盒子那一頁的離心牆。靠近中心 $R \sim r^\ell$：$\ell \gt 0$ 的牆在 $r = 0$ 無限高，波函數要像 $r^\ell$ 那樣消失；$s$ 電子可以待在原子核上，其他都被推開。古典的粒子對一個點有角動量，就永遠穿不過那一點。</p>
+      <p>往下捲，$V = -1/r$（下週的氫原子），$\ell$ 從 0 走到 3。$\ell = 1$ 時井底在 $r = 2$、深 $-0.25$；$\ell = 2$ 在 $r = 6$、深 $-0.083$；$\ell = 0$ 沒有牆，也沒有井底。</p>
+      <div data-eq="rad">$$\Big[-\frac{\hbar^2}{2\mu}\,\frac{1}{r^2}\frac{d}{dr}r^2\frac{d}{dr} + V(r) + \T{w}{\frac{\ell(\ell+1)\hbar^2}{2\mu r^2}}\Big]R_{E\ell} = E\,R_{E\ell}$$</div>
+    </div></section>
+
+    <section class="step" data-step="deg"><div class="step-in">
+      <p class="kicker">03 · 徑向方程</p>
+      <h2>$m$ 不見了：$2\ell + 1$ 重簡併</h2>
+      <p>徑向方程裡沒有 $m$。一座梯子上的 $2\ell + 1$ 個態，能量都一樣。原因是 $[H, L_\pm] = 0$：爬梯子不花能量。沒有哪個方向特別，能量就不能跟箭頭往哪邊斜有關。</p>
+      <p>$\ell = 1$：3 個態；$\ell = 3$：7 個態。</p>
+      <div data-eq="deg">$$[H, L_\pm] = 0 \quad\Rightarrow\quad \T{d}{E_{n\ell m} = E_{n\ell}}$$</div>
+    </div></section>
+
+    <section class="step" data-step="rot"><div class="step-in">
+      <p class="kicker">04 · 剛性轉子</p>
+      <h2>一氧化碳：只剩轉動</h2>
+      <p>一氧化碳分子是一根小啞鈴。低能量時鍵長 $r_0$ 固定，完全沒有徑向運動，$H$ 只剩轉動的能量 $L^2/2I$。不用解任何方程，$L^2$ 的本徵值直接給出能階。能階間距不相等，每一階有 $2\ell + 1$ 個態。</p>
+      <p>例子 A：約化質量 $6.856$ u，$r_0 = 1.131$ Å，$\ell = 1$ 的能階是 $E_1/h = 115.27$ GHz。例子 B 換成碳 13，約化質量 $7.172$ u，同樣的鍵長，$110.19$ GHz。</p>
+      <div data-eq="rot">$$H = \frac{L^2}{2I}, \quad \T{I}{I = \mu r_0^2} \quad\Rightarrow\quad \T{E}{E_\ell = \frac{\ell(\ell+1)\hbar^2}{2I}}$$</div>
+    </div></section>
+
+    <section class="step" data-step="line"><div class="step-in">
+      <p class="kicker">04 · 剛性轉子</p>
+      <h2>吸收譜：一把等間距的梳子</h2>
+      <p>分子吸收一個光子，從 $\ell$ 跳到 $\ell + 1$。能量差是 $(\ell+1)\hbar^2/I$，換成頻率就是 $2B(\ell+1)$：能階不等距，譜線卻等距，一把梳子，一個數字 $B$ 就決定全部。</p>
+      <p>例子 A：模型給 $115.27$、$230.54$、$345.81$ GHz，量到的是 $115.27$、$230.54$、$345.80$，差不到 $0.01\%$。往下捲，溫度從 5 K 升到 60 K：線的高度跟著起始能階上的分子數，$20$ K 時最多的是 $\ell = 1$。氫分子在 10 到 30 K 不輻射（對稱、沒有電偶極，最低的轉動躍遷要 500 K 左右的能量），混在裡面、一萬個才一個的 CO 會，電波望遠鏡就用 115 GHz 這條線畫出恆星誕生的雲。</p>
+      <div data-eq="line">$$h\nu = E_{\ell+1} - E_\ell = (\ell+1)\frac{\hbar^2}{I} \quad\Rightarrow\quad \T{n}{\nu = 2B(\ell + 1)}, \quad \T{B}{B = \frac{h}{8\pi^2 I}}$$</div>
+    </div></section>
+
+    <section class="step" data-step="pr0"><div class="step-in">
+      <p class="kicker">05 · 曲線座標</p>
+      <h2>猜 $p_r = -i\hbar\,\partial/\partial r$，會出事</h2>
+      <p>最直覺的徑向動量是 $-i\hbar\,\partial/\partial r$。拿實數、可歸一化的 $\psi = e^{-r}$ 試試：$\partial_r\psi = -\psi$，可是球座標的體積元是 $r^2\,dr$，平均值是兩個積分的比，算出 $+i\hbar$。一個虛數的動量：這個猜測不是厄米的。</p>
+      <p>例子 C 就是這個 $e^{-r}$：分子 $\int r^2\psi\,\partial_r\psi\,dr = -0.25$，分母 $\int r^2\psi^2\,dr = 0.25$，比值 $-1$，乘上 $-i\hbar$ 是 $+i\hbar$。黑板上這一格標成橘色。</p>
+      <div data-eq="pr0">$$\langle -i\hbar\,\partial_r\rangle = -i\hbar\,\frac{\int r^2\,\psi\,\partial_r\psi\,dr}{\int r^2\,\psi^2\,dr} = \T{bad}{+i\hbar}$$</div>
+    </div></section>
+
+    <section class="step" data-step="g"><div class="step-in">
+      <p class="kicker">05 · 曲線座標</p>
+      <h2>體積元裡的 $\sqrt{g}$</h2>
+      <p>問題出在體積元。曲線座標裡長度用度規量，$(ds)^2 = \sum g_{ij}\,dx^i dx^j$，內積帶著 $\sqrt{g}$，$g = \det g_{ij}$。分部積分時微分也會打到 $\sqrt{g}$ 上。$[x^i, p_j] = i\hbar\,\delta^i_j$ 仍然成立，它允許 $p_j = -i\hbar\,\partial_j + A_j(x)$，而 $A_j$ 由厄米性決定。</p>
+      <p>球座標的度規是對角的，$g_{rr} = 1$、$g_{\theta\theta} = r^2$、$g_{\phi\phi} = r^2\sin^2\theta$，所以 $\sqrt{g} = r^2\sin\theta$，就是熟悉的體積元。</p>
+      <div data-eq="g">$$\langle\psi|\phi\rangle = \int d^nx\,\T{g}{\sqrt{g(x)}}\;\psi^*\phi \quad\Rightarrow\quad p_i = -i\hbar\Big(\frac{\partial}{\partial x^i} + \T{A}{\frac12\frac{\partial\ln\sqrt{g}}{\partial x^i}}\Big)$$</div>
+    </div></section>
+
+    <section class="step" data-step="pr"><div class="step-in">
+      <p class="kicker">05 · 曲線座標</p>
+      <h2>$p_r$ 多了 $1/r$</h2>
+      <p>代入 $\sqrt{g} = r^2\sin\theta$：$\tfrac12\partial_r\ln(r^2\sin\theta) = 1/r$，$\tfrac12\partial_\theta\ln(r^2\sin\theta) = \tfrac12\cot\theta$，$\phi$ 那一項是 0。$p_r^2/2\mu$ 正好是前面動能的徑向那一塊；角度那邊對到 $L^2$ 時差一個 $\hbar^2$ 階的項，所以 $L^2$ 要從 $L_x^2 + L_y^2 + L_z^2$ 造。即使修好了，$p_r$ 仍不是真正的可觀測量，因為 $r$ 只住在半條線上。</p>
+      <p>回到例子 C：新的一項在 $e^{-r}$ 上加了 $-i\hbar\langle 1/r\rangle = -i\hbar$，跟原來的 $+i\hbar$ 抵消，$\langle p_r\rangle = 0$，實數波函數本來就該是 0。圖上：橘的面積 $-0.25$，藍的 $+0.25$。</p>
+      <div data-eq="pr">$$\T{r}{p_r = -i\hbar\Big(\partial_r + \frac{1}{r}\Big)}, \qquad p_\theta = -i\hbar\Big(\partial_\theta + \frac12\cot\theta\Big), \qquad p_\phi = -i\hbar\,\partial_\phi$$</div>
+    </div></section>
+
+    <section class="step" data-step="run"><div class="step-in">
+      <p class="kicker">06 · 代入三個例子</p>
+      <h2>把 A、B、C 代進黑板</h2>
+      <p>回到黑板，一欄一個例子，填第 5 到 11 行：徑向的部分、有效位能、第一個轉動能階、前三條譜線、$B$，最後是徑向動量。</p>
+      <p>A 和 B 的鍵長一樣，只差碳的質量：$B$ 從 $57.64$ 降到 $55.09$ GHz，整把梳子往低頻縮 $4.4\%$；B 的第一條線模型給 $110.19$ GHz，量到的是 $110.20$。C 在第 10 行出事：少了 $1/r$ 那一項，$\langle p_r\rangle$ 是虛數；補上之後第 11 行是 0。</p>
+    </div></section>
+
+    <section class="step" data-step="end"><div class="step-in">
+      <p class="kicker">07 · 回顧</p>
+      <h2>整面黑板，填上三個例子</h2>
+      <p>整段推導把上一頁的抽象梯子變成球面上的函數：$x \pm iy$ 和 $z$ 就是 $\ell = 1$。動能拆成徑向和 $L^2/2\mu r^2$，任何中心力場都剩一維，多一道牆，$m$ 簡併；把徑向也凍住，就是一氧化碳那把一個數字決定的梳子。橘色的 C 是提醒：在曲線座標裡，連「動量是微分」都要帶著體積元一起想。下週，$V = -1/r$ 就是氫原子。</p>
+    </div></section>
+  </div>
+
+  <div class="mw-stage" data-stage role="img" aria-label="推導舞台：一次一個式子，開頭和結尾是整面黑板">
+    <div class="mw-board-host" data-board-host></div><div class="mw-eqs" data-eqs></div>
+    <svg class="mw-ov" data-ov aria-hidden="true"></svg><div class="mw-notes" data-notes aria-hidden="true"></div>
+    <div class="mw-figwrap" data-figwrap aria-hidden="true"><p class="mw-fig-title" data-fig-title></p><div class="mw-figs" data-figs></div></div>
+  </div>
+</div>
+
+<footer class="mw-outro wrap mw-up">
+  <p class="kicker">Sources</p>
+  <ul class="mw-sources">
+    <li>R. Shankar, <i>Principles of Quantum Mechanics</i>, 2nd ed., §12.5 “The Eigenvalue Problem of $L^2$ and $L_z$”（球諧函數）與 §12.6 “Solution of Rotationally Invariant Problems”：球座標的動能、徑向方程、$m$ 簡併；曲線座標的動量見 §12.6 的習題。</li>
+    <li>課堂講義 <i>Angular Momentum</i>（Quantum Mechanics I, Week 14）第 5 個主題 “On the sphere”：球面上的 $Y_{\ell m}$、$V = -1/r$ 的有效位能、一氧化碳的轉動譜與 $p_r$ 的謎題。</li>
+    <li>R. W. Wilson, K. B. Jefferts and A. A. Penzias, <i>Astrophysical Journal</i> <b>161</b>, L43 (1970)：星際一氧化碳的 115 GHz 線。</li>
+    <li>相關推導：<a href="/lab/angular-ladder-derivation/">角動量的階梯</a>、<a href="/lab/round-potential-derivation/">圓對稱的位能與離心牆</a>。</li>
+    <li>圖上和黑板上的數字都由頁面上的程式算出來：$\hbar = \mu = 1$，$V = -1/r$ 的長度以 Bohr 半徑為單位；一氧化碳用量到的 $115.2712$ GHz 定出 $B$，約化質量 $6.8562$ u 和 $7.1724$ u，$h$ 和 $k$ 用 SI 定義值；量到的譜線 $230.5380$、$345.7960$、$110.2014$ GHz；連帶 Legendre 函數用遞迴式。</li>
+  </ul>
+</footer>
