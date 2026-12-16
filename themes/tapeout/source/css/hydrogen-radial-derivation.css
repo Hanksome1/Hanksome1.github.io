@@ -1,0 +1,3 @@
+.is-hydrogen-radial-derivation .statusbar { display: none; }
+/* neutral shading: the classically allowed region, kept off the two accent colours */
+.mw .fig .shade-z { fill: color-mix(in srgb, var(--ink) 7%, transparent); }

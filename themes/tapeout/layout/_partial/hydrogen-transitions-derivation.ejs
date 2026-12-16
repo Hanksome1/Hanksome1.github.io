@@ -1,0 +1,204 @@
+<header class="mw-hero wrap mw-up">
+  <p class="kicker">§ Walkthrough — 量子力學 / 氫原子 5</p>
+  <h1>定態不會動，<br>原子卻<em>會發光</em></h1>
+  <p class="mw-lede">上一頁用「電子從一階掉到另一階」解釋了光譜。可是照我們自己的方程，本徵態之間根本不該有躍遷：本徵態只多一個相位，電荷雲永遠不動。這一頁找少了的那塊：熱把原子推上去，電磁場把它拉下來；矩陣元素決定誰能掉、誰不能掉，宇稱給出選擇定則。最後把氫的量子數交給多電子原子，填出週期表。這一頁對應第 15 週講義的第五個主題 “What is missing?”，以及 Shankar §13.3 後半與 §13.4。右邊一次只放一個式子，上面小字是它從哪一式來；講到哪一項，那一項就變色或推近，底下標出它的意思和代入的數字。</p>
+  <dl class="mw-meta">
+    <div><dt>出處</dt><dd>Shankar, <i>Principles of QM</i>, §13.3（習題 13.3.3）、§13.4</dd></div>
+    <div><dt>代入</dt><dd>$2p \to 1s$、$2s \to 1s$、$3d \to 2p$</dd></div>
+    <div><dt>單位</dt><dd>長度 $a_0$，能量 eV，時間 s</dd></div>
+  </dl>
+  <p class="mw-hint">往下捲 ↓<button class="hero-play" type="button" data-play-hero hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg>自動播放</button></p>
+</header>
+
+<div class="mw" data-mw>
+  <div class="mw-text">
+    <nav class="rail" aria-label="播放與章節">
+      <div class="rail-row">
+        <div class="player" data-player data-l-idle="自動播放" data-l-run="暫停" data-l-done="重播">
+          <button class="pl-btn" type="button" data-play><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg><span data-play-label>自動播放</span></button>
+          <span class="pl-spd" role="group" aria-label="播放速度"><button type="button" data-spd="0.5">0.5×</button><button type="button" data-spd="1">1×</button><button type="button" data-spd="1.5">1.5×</button><button type="button" data-spd="2">2×</button></span>
+        </div>
+        <span class="rail-c" data-hud-c></span>
+      </div>
+      <ol class="chaps" data-chaps></ol>
+    </nav>
+
+    <div class="mw-src" hidden>
+      <span data-note="n-ph">只是一個相位：$|\psi|^2$ 不變</span>
+      <span data-note="n-corr">$\mu$、相對論、自旋：只改能量</span>
+      <span data-note="n-g">$n = 2$ 有 4 個態</span>
+      <span data-note="n-EM">光也是一個量子系統</span>
+      <span data-note="n-H1">耦合：$\mathbf{A}\cdot\hat{\mathbf{p}}$</span>
+      <span data-note="n-old">舊的態，多一個相位</span>
+      <span data-note="n-new">新的：$\Hh_1$ 把它變成別的態</span>
+      <span data-note="n-pA">$\hat{\mathbf{p}}$ 對宇稱是奇的</span>
+      <span data-note="n-par">$|n\ell m\rangle$ 的宇稱是 $(-1)^\ell$</span>
+      <span data-note="n-comm">$[\Hh_0, \mathbf{r}] = -i\hbar\,\hat{\mathbf{p}}/m$</span>
+      <span data-note="n-rate">天線：功率 $\propto \omega^4 d^2$，每個光子 $\hbar\omega$</span>
+      <span data-note="n-HF">平均場仍是中心力場</span>
+      <span data-note="s-better">換一個更好的 $\Hh$ 呢？</span>
+      <span data-note="s-th">實驗的線索：要加熱才會亮</span>
+      <span data-note="s-EM">少的是電磁場</span>
+      <span data-note="s-H01">讓它演化一小段時間 $\varepsilon$</span>
+      <span data-note="s-amp">投影到另一個態 $|n'\ell'm'\rangle$</span>
+      <span data-note="s-pA">$\Hh_1 \propto \mathbf{A}\cdot\hat{\mathbf{p}}$</span>
+      <span data-note="s-par">$s \to s$：被積函數是奇函數</span>
+      <span data-note="s-pr">從 $[\Hh_0, \mathbf{r}]$</span>
+      <span data-note="s-rules">宇稱加上光子帶走的一個角動量</span>
+      <span data-note="s-life">矩陣元素決定多快</span>
+      <span data-note="s-HF">多電子：每個電子看其他電子的平均場</span>
+      <span data-note="s-fill">$1/r$ 的禮物沒了</span>
+    </div>
+
+    <section class="step" data-step="overview"><div class="step-in">
+      <p class="kicker">00 · 概觀</p>
+      <h2>一整面黑板</h2>
+      <p>右邊是整段推導，9 行。本徵態永遠是本徵態，換一個更好的 $\Hh$ 也一樣 <i class="mr ch" data-ch="stat">01</i>。熱把原子推上高能階 <i class="mr ch" data-ch="therm">02</i>。少的是電磁場：加上耦合 $\Hh_1$，短時間的演化給出躍遷振幅 <i class="mr ch" data-ch="coup">03</i>。矩陣元素換成 $\langle f|\mathbf{r}|i\rangle$，宇稱給出選擇定則 <i class="mr ch" data-ch="sel">04</i>。最後把氫的量子數填成週期表 <i class="mr ch" data-ch="table">05</i>。</p>
+      <p>三個例子：A 是 $2p \to 1s$，B 是 $2s \to 1s$，C 是 $3d \to 2p$，都取 $m = 0 \to 0$。最後代進黑板 <i class="mr ch" data-ch="run">06</i>：B 在第 8 行出事，$\Delta\ell = 0$，單光子禁止，矩陣元素是 0。</p>
+      <div data-board>$$\begin{aligned}
+\T{r1}{|n\ell m\rangle} &\T{r1}{{} \to e^{-iE_nt/\hbar}\,|n\ell m\rangle} \\
+\T{r2}{\Hh} &\T{r2}{{} = p^2/2\mu - e^2/r + \cdots} \\[8pt]
+\T{r3}{N_n/N_1} &\T{r3}{{} = g_n\,e^{-(E_n - E_1)/kT}} \\[8pt]
+\T{r4}{\Hh} &\T{r4}{{} = \Hh_0 + \Hh_1} \\
+\T{r5}{\langle f|\psi(\varepsilon)\rangle} &\T{r5}{{} = -(i\varepsilon/\hbar)\,\langle f|\Hh_1|i\rangle} \\[8pt]
+\T{r6}{\langle f|\Hh_1|i\rangle} &\T{r6}{{} \propto \langle f|\hat{\mathbf{p}}|i\rangle\cdot\mathbf{A}} \\
+\T{r7}{\langle f|\hat{\mathbf{p}}|i\rangle} &\T{r7}{{} = i m\,\omega_{fi}\,\langle f|\mathbf{r}|i\rangle} \\
+\T{r8}{\Delta\ell} &\T{r8}{{} = \pm 1, \quad \Delta m = 0, \pm 1} \\[8pt]
+\T{r9}{V(r)} &\T{r9}{{} = -Ze^2/r + (\text{平均場})}
+\end{aligned}$$</div>
+    </div></section>
+
+    <section class="step" data-step="stat"><div class="step-in">
+      <p class="kicker">01 · 定態不會動</p>
+      <h2>本徵態只多一個相位</h2>
+      <p>上一頁我們讓電子從一階掉到另一階來解釋光譜。可是本徵態之間根本不該有躍遷：本徵態隨時間只多一個相位，$|\psi|^2$ 不變，電荷雲永遠不動。放進 $2p$ 的電子會永遠待在 $2p$。</p>
+      <p>$2p$ 的相位轉一圈要 $2\pi\hbar/|E_2| = 1.22\times10^{-15}$ s，可是轉幾圈都一樣，密度一點都不變。</p>
+      <div data-eq="stat">$$|n\ell m\rangle \;\to\; \T{ph}{e^{-iE_nt/\hbar}}\,|n\ell m\rangle$$</div>
+    </div></section>
+
+    <section class="step" data-step="better"><div class="step-in">
+      <p class="kicker">01 · 定態不會動</p>
+      <h2>更好的 $\Hh$ 也沒用</h2>
+      <p>換一個更好的 Hamiltonian 呢？約化質量 $\mu$、相對論、自旋，這些修正只會「重新標定」能量。新的 $\Hh$ 有新的本徵態，它們一樣是定態。少了某個很大的東西。</p>
+      <p>Shankar §13.3 也這樣說：要量能階，就得用外加的場擾動原子一段時間，否則 $|n\ell m\rangle$ 會永遠留在原地。上一頁的氘只是把能量乘上 $0.999728/0.999456$，一樣是定態。</p>
+      <div data-eq="better">$$\Hh = \frac{\hat{\mathbf{p}}^2}{2\mu} - \frac{e^2}{r} + \T{c}{(\text{任何修正})}$$</div>
+    </div></section>
+
+    <section class="step" data-step="therm"><div class="step-in">
+      <p class="kicker">02 · 熱</p>
+      <h2>要加熱才會亮</h2>
+      <p>實驗給了線索：室溫的氫氣不發光，加熱才會亮，溫度 $T$ 很關鍵。平衡時 $n = 2$ 的原子數跟 $n = 1$ 的比是 Boltzmann 因子乘上 $n = 2$ 的 4 個態（Shankar 習題 13.3.3）。熱把原子推上高能階，但還是沒說明一個定態的原子怎麼掉下來發光。</p>
+      <p>往下捲，溫度從室溫升到熱恆星。室溫 300 K 時比值是 $10^{-171}$：全宇宙找不到一個激發的原子。火焰 1800 K 是 $10^{-28}$。太陽表面 5800 K 是十億分之 5.5，夠看見了：太陽光譜裡的 Balmer 暗線就來自這些 $n = 2$ 的原子。要到 $10^4$–$10^5$ K，比值才接近百分之一。</p>
+      <div data-eq="therm">$$\frac{N_2}{N_1} = \T{g}{4}\,\T{b}{e^{-10.2\ \text{eV}/kT}}$$</div>
+    </div></section>
+
+    <section class="step" data-step="EM"><div class="step-in">
+      <p class="kicker">03 · 少了電磁場</p>
+      <h2>光也是一個量子系統</h2>
+      <p>天線裡的電荷上下跑就會輻射。原子也一樣：電荷能擺動，才能發光。我們漏掉的是電磁場，它也是一個量子系統，有自己的 Hamiltonian，並透過 $\mathbf{A}\cdot\hat{\mathbf{p}}$ 項跟電子耦合。</p>
+      <p>這也回答了「完全黑暗的空盒子裡，激發的原子為什麼會衰變」：對電磁場來說盒子並不空，沒有光子時場的基態仍有起伏，原子跟它耦合，這就是自發輻射。把原子放進一個在它的頻率上沒有模態的共振腔，衰變就被壓下來，1980 年代觀察到了。</p>
+      <div data-eq="EM">$$\Hh_{EM} = \int d^3r\,\Big(\frac12\,\hat{E}^2 + \frac12\,\hat{B}^2\Big), \qquad \T{c}{\text{經由 } \mathbf{A}\cdot\hat{\mathbf{p}} \text{ 耦合}}$$</div>
+    </div></section>
+
+    <section class="step" data-step="H01"><div class="step-in">
+      <p class="kicker">03 · 少了電磁場</p>
+      <h2>$\Hh = \Hh_0 + \Hh_1$</h2>
+      <p>完整的 Hamiltonian 是 $\Hh = \Hh_0 + \Hh_1$：$\Hh_0$ 是我們解完的原子，$\Hh_1$ 是耦合。$|n\ell m\rangle$ 是 $\Hh_0$ 的本徵態，卻不是 $\Hh$ 的。讓它演化一小段時間 $\varepsilon$，展開到一階。</p>
+      <p>第一項是舊的態帶著相位，$E_{n\ell}$ 對 $2p$ 是 $-3.40$ eV；第二項是新的：$\Hh_1$ 可以把 $|n\ell m\rangle$ 變成別的東西。</p>
+      <div data-eq="H01">$$|\psi(\varepsilon)\rangle = \T{o}{\Big(1 - \frac{i\varepsilon E_{n\ell}}{\hbar}\Big)|n\ell m\rangle} - \T{n}{\frac{i\varepsilon}{\hbar}\,\Hh_1|n\ell m\rangle}$$</div>
+    </div></section>
+
+    <section class="step" data-step="amp"><div class="step-in">
+      <p class="kicker">03 · 少了電磁場</p>
+      <h2>躍遷振幅</h2>
+      <p>在另一個態 $|n'\ell'm'\rangle$ 找到原子的機率振幅，就是 $\Hh_1$ 的矩陣元素。原子失去的能量進入電磁場，變成一個光子。少的那個大東西是光本身：原子只是系統的一半。Shankar §13.3 也說，躍遷的速率由這個矩陣元素控制，算出來的速率跟實驗吻合，反過來就檢驗了波函數。</p>
+      <p>往下捲是一個週期 $2\pi/\omega_{21} = 4\times10^{-16}$ s。$1s$ 混 $2p$：電荷雲上下擺動，平均高度 $\langle z\rangle$ 在 $\pm 0.745\,a_0$ 之間來回，像一根天線。$1s$ 混 $2s$：只會一胖一瘦地呼吸，$\langle z\rangle$ 一直是 0。</p>
+      <div data-eq="amp">$$\langle n'\ell'm'|\psi(\varepsilon)\rangle = -\frac{i\varepsilon}{\hbar}\,\T{m}{\langle n'\ell'm'|\Hh_1|n\ell m\rangle}$$</div>
+    </div></section>
+
+    <section class="step" data-step="pA"><div class="step-in">
+      <p class="kicker">04 · 選擇定則</p>
+      <h2>矩陣元素是 0，就不會跳</h2>
+      <p>上一步的 $1s$ 混 $2s$ 不擺動。所以 $2s$ 的原子應該很難掉到 $1s$，即使能量允許。耦合是 $\mathbf{A}\cdot\hat{\mathbf{p}}$，跳躍的振幅由 $\hat{\mathbf{p}}$ 的矩陣元素決定；它是 0 的地方就不會跳，這些就是選擇定則。</p>
+      <p>A：$\langle 100|\hat{\mathbf{p}}|210\rangle$ 不是 0，允許。B：$\langle 100|\hat{\mathbf{p}}|200\rangle\cdot\mathbf{A} = 0$，$2s \to 1s$ 不允許。</p>
+      <div data-eq="pA">$$\langle n'\ell'm'|\Hh_1|n\ell m\rangle \;\propto\; \T{p}{\langle n'\ell'm'|\hat{\mathbf{p}}|n\ell m\rangle}\cdot\mathbf{A}$$</div>
+    </div></section>
+
+    <section class="step" data-step="par"><div class="step-in">
+      <p class="kicker">04 · 選擇定則</p>
+      <h2>宇稱：$s \to s$ 是 0</h2>
+      <p>原因是上週的鏡子。$\hat{\mathbf{p}}$ 在宇稱下是奇的，$|n\ell m\rangle$ 的宇稱是 $(-1)^\ell$。兩個 $s$ 態之間，被積函數是奇函數，積分是 0。同樣的論證殺掉每一個 $\ell$ 變偶數的跳躍。</p>
+      <p>A：$(-1)^{1+0} = -1$，乘上 $\hat{\mathbf{p}}$ 的 $-1$ 是偶的，可以不是 0。B：$(-1)^{0+0} = +1$，乘上 $-1$ 是奇的，一定是 0。C：$(-1)^{2+1} = -1$，可以。</p>
+      <div data-eq="par">$$\T{z}{\langle 100|\hat{\mathbf{p}}|200\rangle\cdot\mathbf{A} = 0} \quad\Rightarrow\quad 2s \to 1s\ \text{不允許}$$</div>
+    </div></section>
+
+    <section class="step" data-step="pr"><div class="step-in">
+      <p class="kicker">04 · 選擇定則</p>
+      <h2>從 $\hat{\mathbf{p}}$ 換成 $\mathbf{r}$</h2>
+      <p>從 $[\Hh_0, \mathbf{r}] = -i\hbar\,\hat{\mathbf{p}}/m$，夾在 $\langle f|$ 和 $|i\rangle$ 之間，$\Hh_0$ 分別作用在兩邊變成能量，所以 $\langle f|\hat{\mathbf{p}}|i\rangle$ 跟 $\langle f|\mathbf{r}|i\rangle$ 成正比。這就是前面那團擺動的電荷，也是實驗課要算的。</p>
+      <p>A：$|\langle 100|z|210\rangle| = 0.745\,a_0$。B：$0$。C：$|\langle 210|z|320\rangle| = 2.45\,a_0$，比 A 大，因為 $n = 3$ 的雲大得多。</p>
+      <div data-eq="pr">$$\langle f|\hat{\mathbf{p}}|i\rangle = i m\,\T{w}{\omega_{fi}}\,\T{r}{\langle f|\mathbf{r}|i\rangle}$$</div>
+    </div></section>
+
+    <section class="step" data-step="rules"><div class="step-in">
+      <p class="kicker">04 · 選擇定則</p>
+      <h2>$\Delta\ell = \pm 1$，$\Delta m = 0, \pm 1$</h2>
+      <p>宇稱殺掉 $\Delta\ell$ 是偶數的跳躍；光子還帶走一個單位的角動量，所以 $\ell$ 不能變 3 以上。剩下 $\Delta\ell = \pm 1$；$z$、$x \pm iy$ 分別給 $\Delta m = 0, \pm 1$。</p>
+      <p>往下捲，依序選 $2s$、$2p$、$3s$、$3p$、$3d$，看它能掉到哪裡。$2p$ 只能到 $1s$；$3d$ 只能到 $2p$；$2s$ 沒有單光子的出路。</p>
+      <div data-eq="rules">$$\T{l}{\Delta\ell = \pm 1}, \qquad \T{m}{\Delta m = 0, \pm 1}$$</div>
+    </div></section>
+
+    <section class="step" data-step="life"><div class="step-in">
+      <p class="kicker">04 · 選擇定則</p>
+      <h2>規則看得到：壽命</h2>
+      <p>天線輻射的功率 $\propto \omega^4 d^2$，每個光子帶走 $\hbar\omega$，所以衰變率 $\propto \omega^3|d|^2$：擺得越大、頻率越高，衰變越快（完整的推導在 Shankar 第 18 章）。紫外的線在幾奈秒內衰變；21 cm 線頻率極低，又是磁的擺動而不是電的，要等一千萬年。</p>
+      <p>A：$2p$ 的壽命算出來是 $1.60$ ns。C：$3d$ 是 $15.5$ ns，矩陣元素比較大，可是頻率低很多。B：$2s$ 能量幾乎一樣，卻要等約 $0.12$ s，久了一億倍，然後從唯一的門離開：一次放出兩個光子。這條慢路在早期宇宙變透明時很重要，很多氫是經由它回到基態的。</p>
+      <div data-eq="life">$$\frac{1}{\tau} = \frac{4\,\alpha\,\T{w}{\omega^3}}{3c^2}\,\sum_{m'}\T{r}{|\langle f|\mathbf{r}|i\rangle|^2}$$</div>
+    </div></section>
+
+    <section class="step" data-step="HF"><div class="step-in">
+      <p class="kicker">05 · 週期表</p>
+      <h2>平均場：Hartree</h2>
+      <p>比較大的原子應該就是多幾個電子的氫：用同樣的 $1s$、$2s$、$2p$，從底部往上填，每個軌域兩個自旋相反的電子。可是有兩件事氫說不出來。硼 $1s^2\,2s^2\,2p^1$：第三、四個電子為什麼選 $2s$？氫的 $2s$ 和 $2p$ 一樣高。氮 $1s^2\,2s^2\,2p^3$：三個 $2p$ 電子各佔一個軌域，自旋排成同一方向。這兩件事都來自電子之間的作用。最簡單的處理是 Hartree（–Fock）近似：每個電子在其他電子的平均場裡動。Shankar §13.4：先猜一個位能，解出軌域、填好電子，用它們的電荷算出新的位能，重複到位能不再變。</p>
+      <p>平均場仍然是中心力場，第一頁的一切都還在：$R(r)\,Y_\ell^m$、量子數 $n$、$\ell$、$m$、$2\ell + 1$ 重簡併。只有 $1/r$ 的特別禮物沒了。往下捲，$Z$ 從 1 填到 10。</p>
+      <div data-eq="HF">$$V(r) = \T{Z}{-\frac{Ze^2}{r}} + \T{av}{(\text{其他電子的平均場})}$$</div>
+    </div></section>
+
+    <section class="step" data-step="fill"><div class="step-in">
+      <p class="kicker">05 · 週期表</p>
+      <h2>$s$ 鑽得進去</h2>
+      <p>第三頁的軌域瀏覽器看過：$s$ 電子最常靠近原子核，$2s$ 在 $a_0$ 以內的機率是 $2p$ 的 9 倍。鑽進其他電子的雲裡，它看到更多的 $Z$，$2s$ 就掉到 $2p$ 以下。氫是唯一能精確解的原子，卻提供了所有原子的語言：週期表就是氫的量子數，照電子互斥決定的順序填。</p>
+      <p>氫的殼層裝 2、8、18、32 個電子，為什麼惰性氣體在 $Z = 2, 10, 18, 36$，不是 2、10、28？因為互斥打破了氫的簡併：比較會鑽的 $4s$ 掉到 $3d$ 以下。填完 $3s$、$3p$（氬，18）之後，下一個電子進 $4s$（鉀），$3d$ 從鈧才開始填。外層決定化學：鈉的 $3s$ 電子只綁 5.1 eV，氟還差一個就填滿 $n = 2$，鈉把電子交給氟，形成離子鍵。</p>
+      <div data-eq="fill">$$\T{a}{E_{2s} \lt E_{2p}}, \qquad \T{b}{E_{4s} \lt E_{3d}}$$</div>
+    </div></section>
+
+    <section class="step" data-step="run"><div class="step-in">
+      <p class="kicker">06 · 代入三個例子</p>
+      <h2>把 A、B、C 代進黑板</h2>
+      <p>回到黑板，一欄一個躍遷，填第 3 到 8 行：太陽表面 5800 K 時上能階的比例、光子能量、宇稱、$z$ 的矩陣元素，以及能不能跳、跳多快。</p>
+      <p>A 和 C 都是 $\Delta\ell = -1$，宇稱相反，矩陣元素不是 0：$1.60$ ns 和 $15.5$ ns。B 在第 8 行出事：$\Delta\ell = 0$，兩個 $s$ 態宇稱相同，$\langle 100|z|200\rangle = 0$，單光子禁止，只能等 0.12 s 放兩個光子。</p>
+    </div></section>
+
+    <section class="step" data-step="end"><div class="step-in">
+      <p class="kicker">07 · 回顧</p>
+      <h2>整面黑板，填上三個例子</h2>
+      <p>原子自己是定態，換多好的 $\Hh$ 都一樣；熱把它推上去，電磁場把它拉下來。躍遷的振幅是 $\Hh_1$ 的矩陣元素，換成 $\langle f|\mathbf{r}|i\rangle$ 就是那團擺動的電荷；宇稱和光子的角動量給出 $\Delta\ell = \pm 1$。橘色的 B 是被宇稱關上的門。最後，氫的量子數交給所有原子，填出週期表。</p>
+    </div></section>
+  </div>
+
+  <div class="mw-stage" data-stage role="img" aria-label="推導舞台：一次一個式子，開頭和結尾是整面黑板">
+    <div class="mw-board-host" data-board-host></div><div class="mw-eqs" data-eqs></div>
+    <svg class="mw-ov" data-ov aria-hidden="true"></svg><div class="mw-notes" data-notes aria-hidden="true"></div>
+    <div class="mw-figwrap" data-figwrap aria-hidden="true"><p class="mw-fig-title" data-fig-title></p><div class="mw-figs" data-figs></div></div>
+  </div>
+</div>
+
+<footer class="mw-outro wrap mw-up">
+  <p class="kicker">Sources</p>
+  <ul class="mw-sources">
+    <li>R. Shankar, <i>Principles of Quantum Mechanics</i>, 2nd ed., §13.3 “Comparison with Experiment”：用外加的 $H^1$ 擾動定態、短時間演化與躍遷機率、習題 13.3.3（太陽表面的 Boltzmann 比）；§13.4 “Multielectron Atoms and the Periodic Table”：Hartree 自洽場、$s$ 比 $p$ 低、$4s$ 先於 $3d$、Na 與 F 的離子鍵；輻射與物質的作用見第 18 章。</li>
+    <li>課堂講義 <i>The Hydrogen Atom</i>（Quantum Mechanics I, Week 15）第 5 個主題 “What is missing?”：定態的謎題、熱激發、擺動的電荷雲、選擇定則與實驗課、$2p$ 與 $2s$ 的壽命、從氫到週期表。</li>
+    <li>相關推導：上一頁<a href="/lab/hydrogen-virial-spectra-derivation/">氫原子 4：virial 定理與光譜</a>；宇稱見<a href="/lab/parity-derivation/">宇稱的推導</a>；第一頁<a href="/lab/hydrogen-radial-derivation/">氫原子 1：降成一維</a>。</li>
+    <li>圖上和黑板上的數字都由頁面上的程式算出來：$R_y = 13.605693$ eV 乘上氫的 $\mu/m$，$k = 8.617333\times10^{-5}$ eV/K；矩陣元素是 $R_{10}$、$R_{21}$、$R_{32}$ 的徑向積分乘上角度因子；壽命用 $1/\tau = 4\alpha\omega^3\sum|\langle f|\mathbf{r}|i\rangle|^2/3c^2$。$2s$ 的雙光子壽命 0.12 s 是文獻值，不是頁面算的。</li>
+  </ul>
+</footer>

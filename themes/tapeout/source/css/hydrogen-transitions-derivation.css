@@ -1,0 +1,5 @@
+.is-hydrogen-transitions-derivation .statusbar { display: none; }
+/* neutral shading: the classically allowed region, kept off the two accent colours */
+.mw .fig .shade-z { fill: color-mix(in srgb, var(--ink) 7%, transparent); }
+/* the swinging cloud: each cell's fill-opacity carries the charge density */
+.mw .fig .shade-a { fill: var(--accent); }

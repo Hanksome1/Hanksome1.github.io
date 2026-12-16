@@ -1,0 +1,194 @@
+<header class="mw-hero wrap mw-up">
+  <p class="kicker">§ Walkthrough — 量子力學 / 氫原子 2</p>
+  <h1>調一個數字，<br>調出<em>−1/n²</em></h1>
+  <p class="mw-lede">上一頁把氫原子降成半直線上的一維問題。這個方程對任何能量都解得出來：從原子核出發，一步一步往外走就好。那為什麼只有某些能量允許？答案藏在兩端：遠處的尾巴必須衰減，原子核附近必須像 $r^{\ell+1}$。兩端都要乖，中間的級數就得停下來，能階 $E_n = -R_y/n^2$ 就這樣出現，沒有人手動放進去。這一頁對應第 15 週講義的第二個主題 “Tuning the energy”，以及 Shankar §13.1。右邊一次只放一個式子，上面小字是它從哪一式來；講到哪一項，那一項就變色或推近，底下標出它的意思和代入的數字。</p>
+  <dl class="mw-meta">
+    <div><dt>出處</dt><dd>Shankar, <i>Principles of QM</i>, §13.1，式 13.1.4–13.1.20</dd></div>
+    <div><dt>代入</dt><dd>$\ell = 0$，猜 $E = -1$、$-\tfrac14$、$-\tfrac12$</dd></div>
+    <div><dt>單位</dt><dd>長度 $a_0$，能量 $R_y$；$\hbar^2/2m = 1$、$e^2 = 2$</dd></div>
+  </dl>
+  <p class="mw-hint">往下捲 ↓<button class="hero-play" type="button" data-play-hero hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg>自動播放</button></p>
+</header>
+
+<div class="mw" data-mw>
+  <div class="mw-text">
+    <nav class="rail" aria-label="播放與章節">
+      <div class="rail-row">
+        <div class="player" data-player data-l-idle="自動播放" data-l-run="暫停" data-l-done="重播">
+          <button class="pl-btn" type="button" data-play><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg><span data-play-label>自動播放</span></button>
+          <span class="pl-spd" role="group" aria-label="播放速度"><button type="button" data-spd="0.5">0.5×</button><button type="button" data-spd="1">1×</button><button type="button" data-spd="1.5">1.5×</button><button type="button" data-spd="2">2×</button></span>
+        </div>
+        <span class="rail-c" data-hud-c></span>
+      </div>
+      <ol class="chaps" data-chaps></ol>
+    </nav>
+
+    <div class="mw-src" hidden>
+      <span data-note="n-W">$W = -E \gt 0$：束縛能</span>
+      <span data-note="n-lb">A：$\lambda_B = 1$；B：$2$；C：$1.414$</span>
+      <span data-note="n-s">兩個根：$\ell + 1$ 和 $-\ell$</span>
+      <span data-note="n-keep">$r^{-\ell}$ 在原子核上爆掉</span>
+      <span data-note="n-sum">中間交給級數</span>
+      <span data-note="n-lam">$\lambda = 2\lambda_B = 2/\sqrt{W}$</span>
+      <span data-note="n-big">$k$ 很大時 $\to 2/k$</span>
+      <span data-note="n-exp">$e^{2\rho}$ 的級數也是 $2/k$</span>
+      <span data-note="n-stop">分子是 0，後面全是 0</span>
+      <span data-note="n-n">$n = k + \ell + 1$</span>
+      <span data-note="n-a0">$a_0 = \hbar^2/me^2 = 0.529$ Å</span>
+      <span data-note="n-n2">$1 + 3 + \cdots + (2n - 1) = n^2$</span>
+      <span data-note="s-far">$r \to \infty$：後兩項消失</span>
+      <span data-note="s-dec">兩個解，只能留衰減的</span>
+      <span data-note="s-near">$r \to 0$：$1/r^2$ 那一項最大</span>
+      <span data-note="s-pow">試 $U = r^s$</span>
+      <span data-note="s-ans">拿掉兩端，剩下用級數</span>
+      <span data-note="s-rec">代進徑向方程，比較 $\rho^{k+\ell}$ 的係數</span>
+      <span data-note="s-big">看 $k \to \infty$</span>
+      <span data-note="s-stop">級數必須在某個 $k$ 停下來</span>
+      <span data-note="s-En">令 $n = k + \ell + 1$，$a_0 \equiv \hbar^2/me^2$</span>
+      <span data-note="s-qn">$k \ge 0$</span>
+    </div>
+
+    <section class="step" data-step="overview"><div class="step-in">
+      <p class="kicker">00 · 概觀</p>
+      <h2>一整面黑板</h2>
+      <p>右邊是整段推導，9 行。徑向方程對任何 $E$ 都能從原子核往外積分 <i class="mr ch" data-ch="shoot">01</i>。遠處只能留衰減的解 <i class="mr ch" data-ch="far">02</i>，近處只能留 $r^{\ell+1}$ <i class="mr ch" data-ch="near">03</i>。中間用級數接起來，Shankar 的遞迴式說無窮級數會把爆掉的尾巴帶回來，所以它得停下來 <i class="mr ch" data-ch="series">04</i>。停下來的條件就是能階 $E_n = -1/n^2$，每一階 $n^2$ 個態 <i class="mr ch" data-ch="levels">05</i>。</p>
+      <p>三個例子都是 $\ell = 0$，只差猜的能量：A 猜 $E = -1$，B 猜 $E = -1/4$，C 猜 $E = -1/2$。最後代進黑板 <i class="mr ch" data-ch="run">06</i>：C 在第 7 行出事，$\lambda = 2.83$ 不是偶數，級數停不下來。</p>
+      <div data-board>$$\begin{aligned}
+\T{r1}{U''} &\T{r1}{{} = \big[\ell(\ell+1)/r^2 - 2/r - E\big]\,U} \\[8pt]
+\T{r2}{U} &\T{r2}{{} \sim e^{-r/\lambda_B} \quad (r \to \infty)} \\
+\T{r3}{\lambda_B} &\T{r3}{{} = \sqrt{\hbar^2/2mW}, \quad W = -E} \\[8pt]
+\T{r4}{U} &\T{r4}{{} \sim r^{\ell+1} \quad (r \to 0)} \\[8pt]
+\T{r5}{U} &\T{r5}{{} = e^{-\rho}\rho^{\ell+1}\textstyle\sum_k c_k\rho^k} \\
+\T{r6}{c_{k+1}/c_k} &\T{r6}{{} = \dfrac{2(k+\ell+1) - \lambda}{(k+\ell+2)(k+\ell+1) - \ell(\ell+1)}} \\
+\T{r7}{\lambda} &\T{r7}{{} = 2(k+\ell+1)} \\[8pt]
+\T{r8}{E_n} &\T{r8}{{} = -1/n^2, \quad n = k+\ell+1} \\
+\T{r9}{\textstyle\sum_{\ell=0}^{n-1}(2\ell+1)} &\T{r9}{{} = n^2}
+\end{aligned}$$</div>
+    </div></section>
+
+    <section class="step" data-step="shoot"><div class="step-in">
+      <p class="kicker">01 · 打靶</p>
+      <h2>任何能量都解得出來？</h2>
+      <p>徑向方程可以對任何你喜歡的能量解：從原子核出發，一步一步往外走。那為什麼只有某些能量允許？看看哪裡出錯：幾乎每個 $E$，曲線最後都往上或往下跑掉。一直長大的波函數沒辦法歸一化，它不是原子的態。我們找束縛態，$E \lt 0$，寫 $W = -E$。</p>
+      <p>圖用 $a_0$ 和 $R_y$ 當單位，方程變成 $U'' = [\ell(\ell+1)/r^2 - 2/r - E]\,U$。往下捲，$\ell = 0$，$E$ 從 $-1.30$ 慢慢走到 $-0.70$。走過 $E = -1$ 時尾巴換邊：剛好在換邊的那一點，往上跑的成分消失，那個能量就是允許的。</p>
+      <div data-eq="full">$$\Big\{\frac{d^2}{dr^2} + \frac{2m}{\hbar^2}\Big[\T{E}{E} + \T{c}{\frac{e^2}{r}} - \T{w}{\frac{\ell(\ell+1)\hbar^2}{2mr^2}}\Big]\Big\}U_{E\ell}(r) = 0$$</div>
+    </div></section>
+
+    <section class="step" data-step="far"><div class="step-in">
+      <p class="kicker">02 · 遠處</p>
+      <h2>$r \to \infty$：只剩能量那一項</h2>
+      <p>要看尾巴為什麼跑掉，就走到離原子核很遠的地方。$r \to \infty$ 時 $1/r$ 和 $1/r^2$ 都消失，只剩常數的能量項，方程變成常係數的二階微分方程。</p>
+      <p>A 的 $W = 1$，B 是 $0.25$，C 是 $0.5$。</p>
+      <div data-eq="far">$$\frac{d^2U_{E\ell}}{dr^2} \approx \T{W}{\Big(\frac{2mW}{\hbar^2}\Big)}\,U_{E\ell}$$</div>
+    </div></section>
+
+    <section class="step" data-step="dec"><div class="step-in">
+      <p class="kicker">02 · 遠處</p>
+      <h2>兩個解，只留衰減的</h2>
+      <p>它有兩個解，$e^{+r/\lambda_B}$ 和 $e^{-r/\lambda_B}$。從原子核出發的曲線走到遠處，是兩者的混合，而往上長的那個終究會贏。束縛態裡一點都不能有它。這就是 Shankar 式 13.1.4：衰減長度 $\lambda_B$ 由束縛能決定，綁得越緊、尾巴越短。</p>
+      <p>以 $a_0$ 為單位 $\lambda_B = 1/\sqrt{W}$：A 是 1，B 是 2，C 是 1.414。圖停在 $E = -1$：尾巴剛好不往上也不往下。</p>
+      <div data-eq="dec">$$U_{E\ell}(r) \sim \T{g}{e^{+r/\lambda_B}}\;\text{或}\;\T{d}{e^{-r/\lambda_B}}, \qquad \T{lb}{\lambda_B = \sqrt{\frac{\hbar^2}{2mW}}}$$</div>
+    </div></section>
+
+    <section class="step" data-step="near"><div class="step-in">
+      <p class="kicker">03 · 近處</p>
+      <h2>$r \to 0$：牆最大</h2>
+      <p>直覺上離心牆把電子推離中心，角動量越大，原子中間應該越空。靠近原子核時 $1/r^2$ 那一項比 $1/r$ 和常數 $E$ 都大，只留它。</p>
+      <p>三個例子都是 $\ell = 0$，牆是 0，這一式說 $U'' \approx 0$：$U$ 從原子核出發是一條直線。</p>
+      <div data-eq="near">$$\frac{d^2U_{E\ell}}{dr^2} \approx \T{w}{\frac{\ell(\ell+1)}{r^2}}\,U_{E\ell}$$</div>
+    </div></section>
+
+    <section class="step" data-step="pow"><div class="step-in">
+      <p class="kicker">03 · 近處</p>
+      <h2>試一個冪次：$U \sim r^{\ell+1}$</h2>
+      <p>試 $U = r^s$。左邊給 $s(s-1)\,r^{s-2}$，右邊是 $\ell(\ell+1)\,r^{s-2}$，所以 $s(s-1) = \ell(\ell+1)$，兩個根是 $s = \ell + 1$ 和 $s = -\ell$。第二個在原子核上爆掉，留第一個。因為 $R = U/r \sim r^\ell$，只有 $\ell = 0$ 的電子有機會待在原子核上。有些原子核會吞掉自己的一個電子來衰變（電子捕獲），吞的幾乎都是 $s$ 電子，因為只有它們會到原子核那裡；氫的 21 cm 超精細線和 Lamb shift 也看得到這一點。</p>
+      <p>左圖是 $n = 3$ 的三個態在前 $1.2\,a_0$：$\ell = 0, 1, 2$ 分別像 $r$、$r^2$、$r^3$。右圖把 $|U|$ 畫到 $60\,a_0$、取對數，$e^{-r/\lambda_B}$ 變成直線：三條平行往下，因為能量一樣，$\lambda_B = 3$ 也一樣；凹下去的地方是節點。</p>
+      <div data-eq="pow">$$\T{s}{s(s-1) = \ell(\ell+1)} \quad\Rightarrow\quad \T{u}{U_{E\ell}(r) \sim r^{\ell+1}} \qquad (r \to 0)$$</div>
+    </div></section>
+
+    <section class="step" data-step="ans"><div class="step-in">
+      <p class="kicker">04 · 級數</p>
+      <h2>拿掉兩端，剩下用級數</h2>
+      <p>我們想證明：要求兩端都乖，$r \to 0$ 和 $r \to \infty$，就只剩 $E_n \propto -1/n^2$。把已知的兩個極限提出來，剩下的寫成冪級數。用無因次的 $\rho = r/\lambda_B$，這就是 Shankar 式 13.1.7 和 13.1.10。</p>
+      <p>A 的 $\rho = r$，B 的 $\rho = r/2$，C 的 $\rho = r/1.414$。</p>
+      <div data-eq="ans">$$U_{E\ell}(r) = e^{-\rho}\,\rho^{\ell+1}\,\T{sum}{\sum_{k=0}^{\infty}c_k\,\rho^k}, \qquad \rho = \frac{r}{\lambda_B}$$</div>
+    </div></section>
+
+    <section class="step" data-step="rec"><div class="step-in">
+      <p class="kicker">04 · 級數</p>
+      <h2>Shankar 的遞迴式</h2>
+      <p>代進徑向方程，$e^{-\rho}$ 那部分給出 $v'' - 2v' + [\lambda/\rho - \ell(\ell+1)/\rho^2]v = 0$，$v = \rho^{\ell+1}\sum c_k\rho^k$。比較每一個 $\rho^{k+\ell}$ 的係數，相鄰兩個係數只差一個比值（式 13.1.11）。$\lambda = e^2(2m/\hbar^2W)^{1/2}$，在我們的單位是 $2/\sqrt{W}$。</p>
+      <p>A 的 $\lambda = 2$，第一個比值 $c_1/c_0 = (2 - 2)/2 = 0$。B 的 $\lambda = 4$，$c_1/c_0 = -1$。C 的 $\lambda = 2.83$，$c_1/c_0 = -0.414$。</p>
+      <div data-eq="rec">$$\T{q}{\frac{c_{k+1}}{c_k}} = \frac{\T{num}{2(k+\ell+1) - \lambda}}{(k+\ell+2)(k+\ell+1) - \ell(\ell+1)}, \qquad \T{lam}{\lambda = \frac{2}{\sqrt{W}}}$$</div>
+    </div></section>
+
+    <section class="step" data-step="big"><div class="step-in">
+      <p class="kicker">04 · 級數</p>
+      <h2>無窮級數會把尾巴帶回來</h2>
+      <p>$k$ 很大時分子約 $2k$、分母約 $k^2$，比值趨近 $2/k$，而 $e^{2\rho} = \sum (2\rho)^k/k!$ 的相鄰比值正是 $2/k$。所以一個不停的級數長得像 $e^{2\rho}$，乘上前面的 $e^{-\rho}$，$U \sim e^{+\rho}$：往上跑的尾巴又回來了。</p>
+      <p>C 算到 $k = 20$：比值是 $0.084$，$2/k = 0.100$，越來越接近。</p>
+      <div data-eq="big">$$\frac{c_{k+1}}{c_k} \;\xrightarrow{\;k \to \infty\;}\; \T{two}{\frac{2}{k}} \quad\Rightarrow\quad \sum c_k\rho^k \sim e^{2\rho}, \quad \T{bad}{U \sim e^{+\rho}}$$</div>
+    </div></section>
+
+    <section class="step" data-step="stop"><div class="step-in">
+      <p class="kicker">04 · 級數</p>
+      <h2>級數必須停下來</h2>
+      <p>所以級數必須在某個 $k$ 停下來：分子 $2(k+\ell+1) - \lambda$ 在那一項是 0，後面的係數就全是 0，剩下一個 $k$ 次多項式。這個條件把 $\lambda$，也就是能量，鎖成一串離散的值（式 13.1.13–13.1.14）。$k$ 是多項式的次數，也就是徑向函數的節點數。</p>
+      <p>A：$\lambda = 2 = 2(0 + 0 + 1)$，$k = 0$ 就停。B：$\lambda = 4 = 2(1 + 0 + 1)$，$k = 1$ 停，$U = \rho(1 - \rho)e^{-\rho}$，有一個節點。C：$\lambda = 2.83$ 不是偶數，永遠停不下來。</p>
+      <div data-eq="stop">$$\T{lam}{\lambda = 2(k+\ell+1)} \quad\Rightarrow\quad E = -\frac{me^4}{2\hbar^2}\,\T{den}{\frac{1}{(k+\ell+1)^2}}, \qquad k = 0, 1, 2, \ldots$$</div>
+    </div></section>
+
+    <section class="step" data-step="En"><div class="step-in">
+      <p class="kicker">05 · 能階</p>
+      <h2>$E_n = -R_y/n^2$</h2>
+      <p>通常把 $n = k + \ell + 1$ 叫主量子數，用它描述能量的量子化。用 Bohr 半徑 $a_0 \equiv \hbar^2/me^2$ 寫，就是 Shankar 式 13.1.16。最後一種寫法可以讀成庫侖能：在距離 $r = n^2a_0$ 處的 $-e^2/r$ 的一半，而 $n^2a_0$ 正是 Bohr 模型的軌道半徑，下一頁再回來看。</p>
+      <p>$R_y = me^4/2\hbar^2 = 13.6$ eV：$n = 1$ 是 $-13.6$ eV，$n = 2$ 是 $-3.40$ eV，$n = 3$ 是 $-1.51$ eV。A 是 $n = 1$，B 是 $n = 2$。</p>
+      <div data-eq="En">$$E_n = \T{Ry}{-\frac{me^4}{2\hbar^2}}\cdot\T{n2}{\frac{1}{n^2}} = -\frac12\,\T{C}{\frac{e^2}{n^2a_0}}, \qquad n = 1, 2, 3, \ldots$$</div>
+    </div></section>
+
+    <section class="step" data-step="qn"><div class="step-in">
+      <p class="kicker">05 · 能階</p>
+      <h2>數一數態</h2>
+      <p>量子化的規則全從 $n = k + \ell + 1$、$k \ge 0$ 來。後兩條是已經有的角動量量子化。往下捲，圖一階一階數：第 $n$ 階有 $1 + 3 + \cdots + (2n-1) = n^2$ 個態（Shankar 式 13.1.18）。不同 $\ell$ 共享一個能量是 $1/r$ 才有的。$\ell \le n - 1$ 就是上一頁的谷底條件：$-1/n^2$ 要在谷底 $-1/\ell(\ell+1)$ 之上。</p>
+      <p>$1/r$ 有無窮多個束縛能階，有限深的方井只有幾個。差別在位能衰減得多慢：$1/r$ 的尾巴長到能撐住越來越大、越來越鬆的軌道，能階一路堆向 $E = 0$；比 $1/r^2$ 衰減得快的位能只有有限個，所以短程力的原子核只有少數束縛態。$E \gt 0$ 時每個能量都允許：電子飛進來、繞過質子、再飛走；它被某一階抓住時放出的光可以是任意能量，所以 Balmer 線系的極限之外是連續光譜。</p>
+      <div data-eq="qn">$$\T{n}{n = 1, 2, 3, \ldots} \qquad \T{l}{\ell = 0, 1, \ldots, n-1} \qquad m = -\ell, \ldots, \ell$$</div>
+    </div></section>
+
+    <section class="step" data-step="hunt"><div class="step-in">
+      <p class="kicker">05 · 能階</p>
+      <h2>實驗課：自己把能階夾出來</h2>
+      <p>講義的實驗課是：從原子核出發用 $r^{\ell+1}$ 起步，往外積分，找尾巴從往上跑變成往下跑的能量。你永遠不會剛好踩在上面，所以用兩個相鄰的猜測把它夾住。數一數允許區裡的節點，就知道 $k$。</p>
+      <p>往下捲，$\ell = 1$，$E$ 從 $-0.30$ 走到 $-0.20$：在 $-0.25$ 換邊，$k = 0$，$n = k + \ell + 1 = 2$，正好是 $2p$。</p>
+      <div data-eq="hunt">$$\T{n}{n = k + \ell + 1} = 0 + 1 + 1 = 2 \quad\Rightarrow\quad \T{E}{E = -\frac{1}{4}}$$</div>
+    </div></section>
+
+    <section class="step" data-step="run"><div class="step-in">
+      <p class="kicker">06 · 代入三個例子</p>
+      <h2>把 A、B、C 代進黑板</h2>
+      <p>回到黑板，一欄一個猜測，填第 3 到 9 行：衰減長度、第一個係數比值、級數停在哪裡、能階和態數。</p>
+      <p>A 和 B 都停得下來：A 在 $k = 0$，是 $n = 1$；B 在 $k = 1$，是 $n = 2$。C 在第 7 行出事：$\lambda = 2.83$ 不是偶數，分子永遠不是 0，級數不停，尾巴像 $e^{+\rho}$ 跑掉，$E = -1/2$ 不是能階。</p>
+    </div></section>
+
+    <section class="step" data-step="end"><div class="step-in">
+      <p class="kicker">07 · 回顧</p>
+      <h2>整面黑板，填上三個例子</h2>
+      <p>沒有人把量子化手動放進去，它來自邊界條件：波函數在兩端都要乖。遠處只能衰減，近處只能像 $r^{\ell+1}$，中間的級數就得停下來，停下來的條件就是 $E_n = -1/n^2$，而 $\ell \le n - 1$ 就是能量要在谷底之上。橘色的 C 是那個不停的級數。下一頁問：這些態裡，電子到底在哪裡？</p>
+    </div></section>
+  </div>
+
+  <div class="mw-stage" data-stage role="img" aria-label="推導舞台：一次一個式子，開頭和結尾是整面黑板">
+    <div class="mw-board-host" data-board-host></div><div class="mw-eqs" data-eqs></div>
+    <svg class="mw-ov" data-ov aria-hidden="true"></svg><div class="mw-notes" data-notes aria-hidden="true"></div>
+    <div class="mw-figwrap" data-figwrap aria-hidden="true"><p class="mw-fig-title" data-fig-title></p><div class="mw-figs" data-figs></div></div>
+  </div>
+</div>
+
+<footer class="mw-outro wrap mw-up">
+  <p class="kicker">Sources</p>
+  <ul class="mw-sources">
+    <li>R. Shankar, <i>Principles of Quantum Mechanics</i>, 2nd ed., §13.1 “The Eigenvalue Problem”：式 13.1.4–13.1.5（兩端的極限）、13.1.7–13.1.11（級數與遞迴式）、13.1.12–13.1.16（級數必須終止、能階）、13.1.18（$n^2$ 重簡併）；徑向方程的遠近極限見 §12.6。</li>
+    <li>課堂講義 <i>The Hydrogen Atom</i>（Quantum Mechanics I, Week 15）第 2 個主題 “Tuning the energy”：打靶的謎題、遠處與近處的極限、級數終止、數態，以及找能階的實驗課。</li>
+    <li>相關推導：上一頁<a href="/lab/hydrogen-radial-derivation/">氫原子 1：降成一維</a>；下一頁<a href="/lab/hydrogen-orbitals-derivation/">氫原子 3：電子在哪裡</a>。</li>
+    <li>圖上和黑板上的數字都由頁面上的程式算出來：長度以 $a_0$、能量以 $R_y$ 為單位，$\hbar^2/2m = 1$；打靶用四階 Runge–Kutta 從 $r = 10^{-4}$ 往外積分；$n = 3$ 的徑向函數用 Laguerre 多項式的閉合式。</li>
+  </ul>
+</footer>

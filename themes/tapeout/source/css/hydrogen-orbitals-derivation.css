@@ -1,0 +1,6 @@
+.is-hydrogen-orbitals-derivation .statusbar { display: none; }
+/* neutral shading: the classically allowed region, kept off the two accent colours */
+.mw .fig .shade-z { fill: color-mix(in srgb, var(--ink) 7%, transparent); }
+/* cuts through ψ: each cell's fill-opacity carries |ψ|; accent where ψ > 0, blue where ψ < 0 */
+.mw .fig .shade-a { fill: var(--accent); }
+.mw .fig .shade-b { fill: var(--c2); }

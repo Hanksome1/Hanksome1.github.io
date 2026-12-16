@@ -1,0 +1,211 @@
+<header class="mw-hero wrap mw-up">
+  <p class="kicker">§ Walkthrough — 量子力學 / 氫原子 1</p>
+  <h1>三維的電子，<br>走在<em>一條半直線</em>上</h1>
+  <p class="mw-lede">氫原子只有一個質子、一個電子，力跟距離平方成反比。它是最簡單的原子，也是唯一能精確解的原子。第一步是把三維降成一維：行星的軌道示範怎麼做；量子的動能在球座標裡拆成徑向和 $\Lh^2/2mr^2$，角度全收進 $\Lh^2$。最後剩下一個只跟 $r$ 有關的方程，跟一維的 Schrödinger 方程一模一樣，只是位能多了一道離心牆。這一頁對應 Quantum Mechanics I 第 15 週講義的第一個主題 “One dimension”，以及 Shankar §12.6、§13.1–13.2。右邊一次只放一個式子，上面小字是它從哪一式來；講到哪一項，那一項就變色或推近，底下標出它的意思和代入的數字。</p>
+  <dl class="mw-meta">
+    <div><dt>出處</dt><dd>Shankar, <i>Principles of QM</i>, §12.6、§13.1–13.2</dd></div>
+    <div><dt>代入</dt><dd>$(\ell, E) = (1, -\tfrac14)$、$(2, -\tfrac19)$、$(2, -\tfrac14)$</dd></div>
+    <div><dt>單位</dt><dd>長度 $a_0 = 0.529$ Å，能量 $R_y = 13.6$ eV，$\hbar^2/2m = 1$</dd></div>
+  </dl>
+  <p class="mw-hint">往下捲 ↓<button class="hero-play" type="button" data-play-hero hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg>自動播放</button></p>
+</header>
+
+<div class="mw" data-mw>
+  <div class="mw-text">
+    <nav class="rail" aria-label="播放與章節">
+      <div class="rail-row">
+        <div class="player" data-player data-l-idle="自動播放" data-l-run="暫停" data-l-done="重播">
+          <button class="pl-btn" type="button" data-play><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg><span data-play-label>自動播放</span></button>
+          <span class="pl-spd" role="group" aria-label="播放速度"><button type="button" data-spd="0.5">0.5×</button><button type="button" data-spd="1">1×</button><button type="button" data-spd="1.5">1.5×</button><button type="button" data-spd="2">2×</button></span>
+        </div>
+        <span class="rail-c" data-hud-c></span>
+      </div>
+      <ol class="chaps" data-chaps></ol>
+    </nav>
+
+    <!-- notes that need math: a step's note '#id' copies this span's rendered HTML -->
+    <div class="mw-src" hidden>
+      <span data-note="n-bar">繞圈的動能，只跟 $r$ 有關</span>
+      <span data-note="n-ang">括號就是 $-\Lh^2/\hbar^2$</span>
+      <span data-note="n-L">跟行星的 $L^2/2mr^2$ 一樣</span>
+      <span data-note="n-ev">A：$2\hbar^2$；B、C：$6\hbar^2$</span>
+      <span data-note="n-H">裡面沒有 $\Lh_z$</span>
+      <span data-note="n-d">$2\ell + 1$ 個態，同一個能量</span>
+      <span data-note="n-c">只有 $1/r$ 的力才守恆</span>
+      <span data-note="n-R">$R = U/r$</span>
+      <span data-note="n-Y">上週解完的 $\Lh^2$ 本徵函數</span>
+      <span data-note="n-d2">$\frac{1}{r^2}(r^2R')' = U''/r$</span>
+      <span data-note="n-dl">$\Hh$ 裡沒有這個 $\delta$</span>
+      <span data-note="s-L2">$\Lh_x^2 + \Lh_y^2 + \Lh_z^2$，平方相加</span>
+      <span data-note="s-Ts">後兩項是 $\Lh^2/2mr^2$</span>
+      <span data-note="s-Y">$V(r)$ 沒有角度：角度全在 $\Lh^2$ 裡</span>
+      <span data-note="s-deg">$\Hh$ 裡只有 $\Lh^2$，沒有 $\Lh_z$</span>
+      <span data-note="s-RL">$1/r$ 的力：再多一個守恆量</span>
+      <span data-note="s-sep">分出 $Y_\ell^m$ 和時間的相位</span>
+      <span data-note="s-radR">$\Lh^2 \to \ell(\ell+1)\hbar^2$</span>
+      <span data-note="s-radU">令 $R = U/r$</span>
+      <span data-note="s-U0">$\psi = U/r$ 在原子核上</span>
+      <span data-note="s-turn">換成 $a_0$、$R_y$：$V = -2/r$</span>
+      <span data-note="s-bot">根號裡不能是負的</span>
+    </div>
+
+    <section class="step" data-step="overview"><div class="step-in">
+      <p class="kicker">00 · 概觀</p>
+      <h2>一整面黑板</h2>
+      <p>右邊是整段推導，10 行。行星的能量拆成徑向和離心牆 <i class="mr ch" data-ch="planet">01</i>；量子的動能也拆成徑向和 $\Lh^2/2mr^2$ <i class="mr ch" data-ch="kin">02</i>。球對稱讓每一階 $2\ell + 1$ 重簡併，$1/r$ 還多一個守恆的向量 <i class="mr ch" data-ch="deg">03</i>。代入 $Y_\ell^m$ 剩下徑向方程，令 $U = rR$ 就是一維的 Schrödinger 方程 <i class="mr ch" data-ch="rad">04</i>。最後找古典電子能去的範圍 <i class="mr ch" data-ch="turn">05</i>。</p>
+      <p>三個例子，都用 $a_0$ 和 $R_y$ 當單位：A 是 $\ell = 1$、$E = -1/4$，B 是 $\ell = 2$、$E = -1/9$，C 是 $\ell = 2$、$E = -1/4$。最後代進黑板 <i class="mr ch" data-ch="run">06</i>：C 在第 10 行出事，能量比山谷的底還低，古典電子哪裡都去不了。</p>
+      <div data-board>$$\begin{aligned}
+\T{r1}{E} &\T{r1}{{} = p_r^2/2m + L^2/2mr^2 + V(r)} \\[8pt]
+\T{r2}{\Th} &\T{r2}{{} = \Th_r + \Lh^2/2mr^2} \\
+\T{r3}{\Lh^2\,Y_\ell^m} &\T{r3}{{} = \ell(\ell+1)\hbar^2\,Y_\ell^m} \\[8pt]
+\T{r4}{E_{n\ell m}} &\T{r4}{{} = E_{n\ell}} \\
+\T{r5}{d\mathbf{A}/dt} &\T{r5}{{} = 0 \quad (V \propto 1/r)} \\[8pt]
+\T{r6}{\psi} &\T{r6}{{} = (U/r)\,Y_\ell^m\,e^{-iEt/\hbar}} \\
+\T{r7}{-\tfrac{\hbar^2}{2m}U'' + V_{\mathrm{eff}}\,U} &\T{r7}{{} = E\,U} \\
+\T{r8}{U(0)} &\T{r8}{{} = 0} \\[8pt]
+\T{r9}{V_{\mathrm{eff}}} &\T{r9}{{} = -2/r + \ell(\ell+1)/r^2} \\
+\T{r10}{r_\pm} &\T{r10}{{} = \big(1 \pm \sqrt{1 + E\,\ell(\ell+1)}\big)/|E|}
+\end{aligned}$$</div>
+    </div></section>
+
+    <section class="step" data-step="valley"><div class="step-in">
+      <p class="kicker">01 · 行星</p>
+      <h2>三維的軌道，一維的山谷</h2>
+      <p>行星在三維空間裡繞太陽，但只用一個數字就能跟住它：到太陽的距離 $r$。把速度拆成沿著 $r$ 的分量和繞圈的分量。繞圈的那一份由角動量 $L = m r v_\perp$ 決定，而中心力改變不了 $L$。所以繞圈的動能只跟 $r$ 有關，可以當成位能看：靠近中心時長得很快，把行星推開，這就是離心牆。它和 $V(r)$ 合起來是一座山谷，行星在 $E$ 線碰到谷壁的地方折返。</p>
+      <p>圖用的是等一下會再遇到的單位：吸引力 $V = -2/r$，能量 $E = -0.25$，$L^2 = 2$。往下捲，左邊的行星繞一圈；右邊只看 $r$，像一顆球在山谷裡來回滾，$r$ 從 1.17 走到 6.83 再回來。</p>
+      <div data-eq="valley">$$E = \T{pr}{\frac{p_r^2}{2m}} + \T{bar}{\frac{L^2}{2mr^2}} + \T{V}{V(r)}$$</div>
+    </div></section>
+
+    <section class="step" data-step="Lsweep"><div class="step-in">
+      <p class="kicker">01 · 行星</p>
+      <h2>角動量越大，軌道越圓</h2>
+      <p>把 $L$ 調大。離心牆變高，山谷在 $E$ 線以下的那一段變窄，軌道變圓。$L^2 = 4$ 時谷底剛好碰到 $E$ 線：球停在谷底，$r$ 不再改變，這就是圓軌道。</p>
+      <p>往下捲，$L^2$ 從 1 走到 4，可走的範圍從 0.54–7.46 縮成 2–6，最後只剩 $r = 4$ 一點。量子的粒子沒辦法靜止在谷底，所以沒有完全的圓軌道；最接近的是 $\ell = n - 1$ 的態，它們的徑向運動在基態。</p>
+    </div></section>
+
+    <section class="step" data-step="T"><div class="step-in">
+      <p class="kicker">02 · 動能拆開</p>
+      <h2>球座標的動能</h2>
+      <p>量子這邊想證明一樣的事：動能也拆成徑向的一塊，加上 $\Lh^2/2mr^2$。上週在球座標裡寫過動能：三項，第一項只碰 $r$，後兩項只碰角度，前面都帶著 $1/r^2$。</p>
+      <p>推近後兩項：裡面只有 $\theta$ 和 $\phi$ 的微分，$r$ 只出現在外面的 $1/r^2$。下一式會看到，這個括號就是 $\Lh^2$ 除以 $-\hbar^2$。</p>
+      <div data-eq="T">$$\Th = -\frac{\hbar^2}{2m}\Big[\T{rad}{\frac{1}{r^2}\frac{\partial}{\partial r}r^2\frac{\partial}{\partial r}} + \T{ang}{\frac{1}{r^2\sin\theta}\frac{\partial}{\partial\theta}\sin\theta\frac{\partial}{\partial\theta} + \frac{1}{r^2\sin^2\theta}\frac{\partial^2}{\partial\phi^2}}\Big]$$</div>
+    </div></section>
+
+    <section class="step" data-step="L2"><div class="step-in">
+      <p class="kicker">02 · 動能拆開</p>
+      <h2>$\Lh^2$ 在球座標裡</h2>
+      <p>上週也把 $\Lh_x$、$\Lh_y$ 和 $\Lh_z = -i\hbar\,\partial/\partial\phi$ 寫成球座標。不管幾何意義，把三個平方加起來只是代數整理，得到的括號跟動能後兩項的括號一模一樣。</p>
+      <p>作用在 $Y_\ell^m$ 上，$\Lh^2$ 只給一個數字 $\ell(\ell+1)\hbar^2$：A 是 $2\hbar^2$，B 和 C 是 $6\hbar^2$。</p>
+      <div data-eq="L2">$$\Lh^2 = -\hbar^2\,\T{br}{\Big(\frac{1}{\sin\theta}\frac{\partial}{\partial\theta}\sin\theta\frac{\partial}{\partial\theta} + \frac{1}{\sin^2\theta}\frac{\partial^2}{\partial\phi^2}\Big)}$$</div>
+    </div></section>
+
+    <section class="step" data-step="Ts"><div class="step-in">
+      <p class="kicker">02 · 動能拆開</p>
+      <h2>徑向，加上 $\Lh^2/2mr^2$</h2>
+      <p>兩式並排，動能的後兩項正好是 $\Lh^2$ 除以 $2mr^2$。量子的動能跟行星一樣分成兩塊：沿著 $r$ 的部分，加上繞圈的離心牆。</p>
+      <p>用 $\hbar^2/2m = 1$ 的單位，第二項是 $\ell(\ell+1)/r^2$：A 的牆是 $2/r^2$，B 和 C 是 $6/r^2$。</p>
+      <div data-eq="Ts">$$\Th = \T{rad}{-\frac{\hbar^2}{2m}\,\frac{1}{r^2}\frac{\partial}{\partial r}r^2\frac{\partial}{\partial r}} + \T{L}{\frac{\Lh^2}{2mr^2}}$$</div>
+    </div></section>
+
+    <section class="step" data-step="Y"><div class="step-in">
+      <p class="kicker">02 · 動能拆開</p>
+      <h2>角度都在 $\Lh^2$ 裡</h2>
+      <p>位能 $\Vh = V(r)$ 跟 $(\theta, \phi)$ 無關，所以 $\Hh$ 裡所有的角度都在 $\Lh^2$ 裡，而 $\Lh^2$ 上週已經解完：本徵函數是 $Y_\ell^m(\theta, \phi)$，本徵值是 $\hbar^2\ell(\ell+1)$。</p>
+      <p>往下捲，圖依序畫 $\ell = 0$ 到 $3$ 的 $|Y_\ell^m|^2$，從側面看、$z$ 軸朝上，繞 $z$ 軸轉一圈就是完整的形狀。每個 $\ell$ 有 $2\ell + 1$ 個形狀（$\pm m$ 看起來一樣），$\Lh^2$ 在它們上面都是同一個數。</p>
+      <div data-eq="Y">$$\Lh^2\,Y_\ell^m(\theta, \phi) = \T{ev}{\ell(\ell+1)\hbar^2}\,Y_\ell^m(\theta, \phi)$$</div>
+    </div></section>
+
+    <section class="step" data-step="deg"><div class="step-in">
+      <p class="kicker">03 · 簡併</p>
+      <h2>$\Hh$ 裡少了 $\Lh_z$</h2>
+      <p>注意少了什麼：$\Hh$ 裡沒有 $\Lh_z$，所以能量不能跟 $m$ 有關。球對稱的 Hamiltonian 分不出原子朝哪個方向，把一個態轉個方向不花能量，每一階都是 $2\ell + 1$ 重簡併。這對任何 $V(r)$ 都成立，不只氫。</p>
+      <p>A 的 $\ell = 1$ 有 3 個態，B 和 C 的 $\ell = 2$ 各有 5 個態，同一階裡能量都一樣。圖停在 $\ell = 2$ 的 5 個形狀。</p>
+      <div data-eq="deg">$$\Hh = \T{H}{\Th_r + \frac{\Lh^2}{2mr^2} + V(r)} \quad\Rightarrow\quad \T{d}{E_{n\ell m} = E_{n\ell}}$$</div>
+    </div></section>
+
+    <section class="step" data-step="RL"><div class="step-in">
+      <p class="kicker">03 · 簡併</p>
+      <h2>藏起來的對稱：Runge–Lenz 向量</h2>
+      <p>氫還多一層簡併：$2s$ 和 $2p$ 的 $\ell$ 不同，能量卻一樣。這也來自一個對稱，只是藏起來了。$1/r$ 的力讓古典軌道是不進動的封閉橢圓，因為還有一個向量守恆：Runge–Lenz 向量，指向橢圓的長軸（Shankar 式 13.2.1）。量子版本 $\Nh = (\mathbf{p}\times\mathbf{L} - \mathbf{L}\times\mathbf{p})/2m - e^2\mathbf{r}/r$ 跟 $\Hh$ 對易，從它可以造出把 $\ell$ 升一階、又不改變能量的算符（Shankar §15.4）。</p>
+      <p>圖上灰色是 $V = -1/r$：繞三圈都走同一個橢圓。橘色把位能屏蔽成 $-e^{-r/1.5}/r$（像外層電子遮住一部分核電荷），長軸每圈都轉一個角度。位能只要不是純粹的 $1/r$，軌道就進動，$2s$ 和 $2p$ 也就分開。</p>
+      <div data-eq="RL">$$\mathbf{A} = \T{pL}{\frac{\mathbf{p}\times\mathbf{L}}{m}} - \T{rh}{e^2\,\frac{\mathbf{r}}{r}}, \qquad \T{c}{\frac{d\mathbf{A}}{dt} = 0}$$</div>
+    </div></section>
+
+    <section class="step" data-step="sep"><div class="step-in">
+      <p class="kicker">04 · 徑向方程</p>
+      <h2>分出角度和時間</h2>
+      <p>角度處理完，電子應該像山谷裡的球：一個在半直線 $r \gt 0$ 上的粒子，在 $V(r)$ 加上離心牆裡運動。我們要找 $i\hbar\,\partial_t\psi = \Hh\psi$ 的定態，就把已經知道的角度部分 $Y_\ell^m$ 和時間的相位分出來，剩下一個只跟 $r$ 有關的 $R$。</p>
+      <p>A 的態是 $R_{E\ell}(r)\,Y_1^m$，$m$ 有 $-1, 0, 1$ 三個選擇，三個的 $R$ 都一樣。</p>
+      <div data-eq="sep">$$\psi(r, \theta, \phi; t) = \T{R}{R_{E\ell}(r)}\,\T{Y}{Y_\ell^m(\theta, \phi)}\,e^{-iEt/\hbar}$$</div>
+    </div></section>
+
+    <section class="step" data-step="radR"><div class="step-in">
+      <p class="kicker">04 · 徑向方程</p>
+      <h2>三個變數剩一個</h2>
+      <p>$\Lh^2$ 作用在 $Y_\ell^m$ 上換成 $\ell(\ell+1)\hbar^2$，消掉 $Y_\ell^m$ 和相位，三個變數的方程剩下一個：徑向方程。大括號裡第二塊是 $V(r)$ 加上離心牆。</p>
+      <p>A 的牆是 $\ell(\ell+1) = 2$ 倍的 $\hbar^2/2mr^2$，B、C 是 6 倍。</p>
+      <div data-eq="radR">$$\Big\{-\frac{\hbar^2}{2m}\,\frac{1}{r^2}\frac{d}{dr}r^2\frac{d}{dr} + \T{w}{V(r) + \frac{\ell(\ell+1)\hbar^2}{2mr^2}}\Big\}R_{E\ell} = E\,R_{E\ell}$$</div>
+    </div></section>
+
+    <section class="step" data-step="radU"><div class="step-in">
+      <p class="kicker">04 · 徑向方程</p>
+      <h2>令 $U = rR$：一維的 Schrödinger 方程</h2>
+      <p>再一步讓它更眼熟。寫 $R_{E\ell} = U_{E\ell}/r$，徑向的微分變成單純的二次微分。這就是一維粒子的 Schrödinger 方程，直覺是對的：山谷就是那個方括號。對氫，$V(r) = -e^2/r$，用 $a_0$、$R_y$ 當單位就是 $-2/r$。任何中心力場最後都是這一式，只換 $V(r)$：原子核、量子點、一對夸克。為氫學一次，就全都會了。</p>
+      <p>往下捲，$\ell$ 從 0 走到 3：遠處吸引力贏，近處牆贏。$\ell = 1$ 的谷底在 $r = 2$、深 $-0.5$；$\ell = 2$ 在 $r = 6$、深 $-0.167$；$\ell = 0$ 沒有牆，山谷沒有底。</p>
+      <div data-eq="radU">$$-\frac{\hbar^2}{2m}\,\T{d2}{\frac{d^2U_{E\ell}}{dr^2}} + \T{w}{\Big[V(r) + \frac{\ell(\ell+1)\hbar^2}{2mr^2}\Big]}\,U_{E\ell} = E\,U_{E\ell}$$</div>
+    </div></section>
+
+    <section class="step" data-step="U0"><div class="step-in">
+      <p class="kicker">04 · 徑向方程</p>
+      <h2>為什麼 $U(0) = 0$</h2>
+      <p>徑向方程住在半直線 $r \gt 0$ 上。$U(0)$ 必須是 0，像碰到一道硬牆，可是 $r = 0$ 並沒有牆。原因是 $\psi = U/r$：如果 $U(0) \ne 0$，原子核附近 $\psi \sim 1/r$，而 $\nabla^2(1/r) = -4\pi\delta^3(\mathbf{r})$，它只能解一個在原子核上多了 $\delta$ 函數的方程，$\Hh$ 裡卻沒有這一項。所以這個條件不是牆給的，是從三維降到一維帶來的。</p>
+      <p>數字上：$U(0) = 1$ 的話，$\psi$ 在 $r = 0.01$ 已經是 100，在 $r = 0.001$ 是 1000。下一頁會看到靠近原子核其實是 $U \sim r^{\ell+1}$：A 是 $r^2$。</p>
+      <div data-eq="U0">$$\psi \sim \frac{U(0)}{r}, \qquad \T{dl}{\nabla^2\frac{1}{r} = -4\pi\,\delta^3(\mathbf{r})} \quad\Rightarrow\quad \T{u0}{U_{E\ell}(0) = 0}$$</div>
+    </div></section>
+
+    <section class="step" data-step="turn"><div class="step-in">
+      <p class="kicker">05 · 古典允許區</p>
+      <h2>折返點</h2>
+      <p>能量為 $E$ 的古典電子，只能待在山谷低於 $E$ 線的地方。令 $V_{\mathrm{eff}} = E$，乘上 $r^2$ 是 $r$ 的二次方程，兩個根就是內、外兩個折返點，中間是古典允許區。</p>
+      <p>往下捲，依序代入 A、B、C。A 是 1.17 到 6.83，就是一開始那顆 $L^2 = 2$ 的行星；B 是 3.80 到 14.20；C 的根號裡是 $1 - 1.5 = -0.5$，沒有實根。</p>
+      <div data-eq="turn">$$\T{V}{-\frac{2}{r} + \frac{\ell(\ell+1)}{r^2}} = E \quad\Rightarrow\quad r_\pm = \frac{1 \pm \T{s}{\sqrt{1 + E\,\ell(\ell+1)}}}{|E|}$$</div>
+    </div></section>
+
+    <section class="step" data-step="bottom"><div class="step-in">
+      <p class="kicker">05 · 古典允許區</p>
+      <h2>能量要在谷底之上</h2>
+      <p>根號裡要是正的，$E \ge -1/\ell(\ell+1)$。這正是谷底：$V_{\mathrm{eff}}$ 在 $r = \ell(\ell+1)$ 最低，值是 $-1/\ell(\ell+1)$。能量低過谷底，古典電子哪裡都去不了，量子的電子也找不到束縛態。</p>
+      <p>C 的 $E = -1/4$ 低於 $\ell = 2$ 的谷底 $-1/6$。下一頁會算出能階 $E_n = -1/n^2$：$-1/4$ 是 $n = 2$，而 $n = 2$ 裡沒有 $\ell = 2$。$-1/n^2 \ge -1/\ell(\ell+1)$ 就是 $\ell(\ell+1) \le n^2$，也就是 $\ell \le n - 1$。</p>
+      <div data-eq="bottom">$$V_{\mathrm{eff}}\big(r = \ell(\ell+1)\big) = \T{b}{-\frac{1}{\ell(\ell+1)}} \;\mathrel{\T{le}{\le}}\; E$$</div>
+    </div></section>
+
+    <section class="step" data-step="run"><div class="step-in">
+      <p class="kicker">06 · 代入三個例子</p>
+      <h2>把 A、B、C 代進黑板</h2>
+      <p>回到黑板，一欄一個例子，填第 3 到 10 行：$\Lh^2$ 的值、簡併的態數、離心牆、谷底和兩個折返點。</p>
+      <p>A 和 B 都在谷底之上：A 走 1.17 到 6.83，B 走 3.80 到 14.20。C 跟 B 是同一座山谷，只是能量太低，在第 10 行出事：根號裡是負的，沒有折返點，也沒有古典允許區。</p>
+    </div></section>
+
+    <section class="step" data-step="end"><div class="step-in">
+      <p class="kicker">07 · 回顧</p>
+      <h2>整面黑板，填上三個例子</h2>
+      <p>整段推導把一個三維的問題變成半直線上的一維問題。角度全收進 $\Lh^2$，球對稱給出 $2\ell + 1$ 重簡併，$1/r$ 還藏著一個 Runge–Lenz 向量；剩下的徑向方程就是一維的 Schrödinger 方程，位能是一座山谷，原子核那一端 $U(0) = 0$。橘色的 C 提醒我們：能量不能低過谷底。下一頁就去解這座山谷，看哪些能量真的允許。</p>
+    </div></section>
+  </div>
+
+  <div class="mw-stage" data-stage role="img" aria-label="推導舞台：一次一個式子，開頭和結尾是整面黑板">
+    <div class="mw-board-host" data-board-host></div><div class="mw-eqs" data-eqs></div>
+    <svg class="mw-ov" data-ov aria-hidden="true"></svg><div class="mw-notes" data-notes aria-hidden="true"></div>
+    <div class="mw-figwrap" data-figwrap aria-hidden="true"><p class="mw-fig-title" data-fig-title></p><div class="mw-figs" data-figs></div></div>
+  </div>
+</div>
+
+<footer class="mw-outro wrap mw-up">
+  <p class="kicker">Sources</p>
+  <ul class="mw-sources">
+    <li>R. Shankar, <i>Principles of Quantum Mechanics</i>, 2nd ed., §12.6 “Solution of Rotationally Invariant Problems”（動能拆成徑向與 $L^2/2\mu r^2$、徑向方程、$U(0) = 0$）、§13.1 “The Eigenvalue Problem” 與 §13.2 “The Degeneracy of the Hydrogen Spectrum”（Runge–Lenz 向量，式 13.2.1–13.2.3）。</li>
+    <li>課堂講義 <i>The Hydrogen Atom</i>（Quantum Mechanics I, Week 15）第 1 個主題 “One dimension”：行星與它的山谷、$\Lh^2$ 與 $2\ell + 1$ 重簡併、徑向方程、$U(0) = 0$ 的討論、古典允許區。</li>
+    <li>相關推導：上一週的<a href="/lab/spherical-harmonics-derivation/">球諧函數與中心力場</a>；下一頁<a href="/lab/hydrogen-levels-derivation/">氫原子 2：調出能階</a>。</li>
+    <li>圖上和黑板上的數字都由頁面上的程式算出來：長度以 $a_0$、能量以 $R_y$ 為單位，$\hbar^2/2m = 1$，$V = -2/r$；行星的軌道解 Kepler 方程，進動的軌道用四階 Runge–Kutta 積分。</li>
+  </ul>
+</footer>
