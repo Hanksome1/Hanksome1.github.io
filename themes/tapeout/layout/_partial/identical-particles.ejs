@@ -1,0 +1,194 @@
+<header class="mw-hero wrap mw-up">
+  <p class="kicker">§ Walkthrough — Quantum mechanics / Shankar Ch. 10</p>
+  <h1>全同粒子<br>一式一式<em>推一次</em></h1>
+  <p class="mw-lede">兩個粒子不是各有一個波函數，而是一起有一個 $\psi(x_1, x_2)$。如果兩個粒子一模一樣，把它們對調只能讓態乘上 $+1$ 或 $-1$，玻色子和費米子就是從這裡分開的。這一頁把 Shankar §10.1、§10.3 的推導一式一式攤開：右邊一次只放一個式子，上面小字是它從哪一式來；講到哪一項，那一項就變色或推近，底下標出它的意思和代入的數字。藍色一律是玻色子（$+$），橘色一律是費米子（$-$）。</p>
+  <dl class="mw-meta">
+    <div><dt>箱子</dt><dd>$L = 1$，$\phi_n(x) = \sqrt2\sin(n\pi x)$，$E_n = n^2E_1$</dd></div>
+    <div><dt>代入</dt><dd>玻色子 (1, 2)、費米子 (1, 2)、費米子 (1, 1)</dd></div>
+    <div><dt>上一章</dt><dd><a href="<%- url_for('/lab/uncertainty-derivation/') %>">測不準關係逐行推導</a></dd></div>
+  </dl>
+  <p class="mw-hint">往下捲 ↓<button class="hero-play" type="button" data-play-hero hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg>自動播放</button></p>
+</header>
+
+<div class="mw" data-mw>
+  <div class="mw-text">
+    <nav class="rail" aria-label="播放與章節">
+      <div class="rail-row">
+        <div class="player" data-player data-l-idle="自動播放" data-l-run="暫停" data-l-done="重播">
+          <button class="pl-btn" type="button" data-play><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg><span data-play-label>自動播放</span></button>
+          <span class="pl-spd" role="group" aria-label="播放速度"><button type="button" data-spd="0.5">0.5×</button><button type="button" data-spd="1">1×</button><button type="button" data-spd="1.5">1.5×</button><button type="button" data-spd="2">2×</button></span>
+        </div>
+        <span class="rail-c" data-hud-c></span>
+      </div>
+      <ol class="chaps" data-chaps></ol>
+    </nav>
+
+    <!-- notes that need math: a step's note or say '#id' copies this span's rendered HTML -->
+    <div class="mw-src" hidden>
+      <span data-note="n-k1">粒子 1 在 $x_1$</span>
+      <span data-note="n-k2">粒子 2 在 $x_2$</span>
+      <span data-note="n-ab">$\ket{ab} = \ket{a}\otimes\ket{b}$</span>
+      <span data-note="n-E">$(1 + 4)\,E_1 = 5E_1$</span>
+      <span data-note="s-coef">比對係數：$\beta = \alpha\gamma$，$\gamma = \alpha\beta$</span>
+      <span data-note="n-S">$P_{12} = +1$</span>
+      <span data-note="n-A">$P_{12} = -1$</span>
+      <span data-note="s-proj">投影到 $\langle x_1 x_2|$</span>
+      <span data-note="n-e">鏡像：$x_1 \leftrightarrow x_2$</span>
+      <span data-note="n-i1">$\int dx_1 = \langle a|b\rangle = 0$</span>
+      <span data-note="n-i2">$\int dx_2 = \langle a|b\rangle = 0$</span>
+      <span data-note="s-diag">放到對角線上：$x_1 = x_2 = x$</span>
+      <span data-note="s-force">用 $P_{S/A}$ 平均 $(x_1 - x_2)^2$</span>
+    </div>
+
+    <section class="step" data-step="overview"><div class="step-in">
+      <p class="kicker">00 · 概觀</p>
+      <h2>一整面黑板</h2>
+      <p>右邊是整段推導，13 行。先把兩個粒子的空間搭起來 <i class="mr ch" data-ch="two">01</i>；再要求一模一樣的兩個粒子對調之後還是同一個態，得到 $\alpha = \pm 1$ <i class="mr ch" data-ch="swap">02</i>；兩個解就是對稱態和反對稱態，反對稱態放不進兩個在同一個態的粒子 <i class="mr ch" data-ch="sa">03</i>。</p>
+      <p>接著把兩個粒子放進箱子，看位置的分布 <i class="mr ch" data-ch="box">04</i> 和平均距離 <i class="mr ch" data-ch="force">05</i>，再把三組例子代進黑板 <i class="mr ch" data-ch="run">06</i>。往下捲，一次看一式。</p>
+      <div data-board>$$\begin{aligned}
+\T{r1}{\ket{x_1 x_2}} &\T{r1}{{} = \ket{x_1} \otimes \ket{x_2}} \\
+\T{r2}{(H_1 + H_2)\ket{ab}} &\T{r2}{{} = (E_a + E_b)\ket{ab}} \\[8pt]
+\T{r3}{\ket{\psi}} &\T{r3}{{} = \beta\ket{ab} + \gamma\ket{ba}} \\
+\T{r4}{\beta\ket{ba} + \gamma\ket{ab}} &\T{r4}{{} = \alpha\,(\beta\ket{ab} + \gamma\ket{ba})} \\
+\T{r5}{\beta} &\T{r5}{{} = \alpha^2\beta \;\Rightarrow\; \alpha = \pm 1} \\[8pt]
+\T{r6}{\ket{ab, S/A}} &\T{r6}{{} = (\ket{ab} \pm \ket{ba})/\sqrt2} \\
+\T{r7}{\ket{\omega\omega, A}} &\T{r7}{{} \propto \ket{\omega\omega} - \ket{\omega\omega} = 0} \\
+\T{r8}{n^2} &\T{r8}{{} = \tfrac12 n(n+1) + \tfrac12 n(n-1)} \\[8pt]
+\T{r9}{\psi_{S/A}(x_1, x_2)} &\T{r9}{{} = \tfrac{1}{\sqrt2}\,[\phi_a(x_1)\phi_b(x_2) \pm \phi_b(x_1)\phi_a(x_2)]} \\
+\T{r10}{P_{S/A}(x_1, x_2)} &\T{r10}{{} = \tfrac12\,[P_c(x_1, x_2) + P_c(x_2, x_1)]} \\
+&\T{r11}{\phantom{{} = {}} \pm \phi_a(x_1)\phi_b(x_1)\,\phi_a(x_2)\phi_b(x_2)} \\
+\T{r12}{P_{S/A}(x, x)} &\T{r12}{{} = (1 \pm 1)\,P_c(x, x)} \\[8pt]
+\T{r13}{\av{(x_1 - x_2)^2}_{S/A}} &\T{r13}{{} = \av{(x_1 - x_2)^2}_c \mp 2\,|\langle a|x|b\rangle|^2}
+\end{aligned}$$</div>
+    </div></section>
+
+    <section class="step" data-step="prod"><div class="step-in">
+      <p class="kicker">01 · 兩個粒子</p>
+      <h2>兩個粒子，一個 $\psi$</h2>
+      <p>一個粒子的位置基底是 $\ket{x}$。兩個粒子量一次位置會得到兩個數，所以基底要帶兩個標籤：把粒子 1 的 ket 和粒子 2 的 ket 用直積 $\otimes$ 接起來。兩個粒子共用一個波函數 $\psi(x_1, x_2) = \langle x_1 x_2|\psi\rangle$，$|\psi|^2$ 是一張地圖：在 $x_1$ 附近抓到粒子 1、同時在 $x_2$ 附近抓到粒子 2 的機率。</p>
+      <p>粒子 1 的算符只作用在第一個標籤上，$X_1 = X^{(1)}\otimes I^{(2)}$，所以不同粒子的算符互相對易。例子：箱子長 1，粒子 1 在第 1 能階、粒子 2 在第 2 能階，$\psi = \phi_1(x_1)\phi_2(x_2)$。地圖沿 $x_1$ 一個峰、沿 $x_2$ 兩個峰，最可能的配置是粒子 1 在 0.5、粒子 2 在 0.25 或 0.75。</p>
+      <div data-eq="prod">$$\T{pair}{\ket{x_1 x_2}} = \T{k1}{\ket{x_1}} \T{ot}{\otimes} \T{k2}{\ket{x_2}}$$</div>
+    </div></section>
+
+    <section class="step" data-step="sep"><div class="step-in">
+      <p class="kicker">01 · 兩個粒子</p>
+      <h2>沒有交互作用：能量相加</h2>
+      <p>如果 $H = H_1 + H_2$，$H_1$ 只含 $X_1$、$P_1$，$H_2$ 只含 $X_2$、$P_2$，那麼兩個單粒子本徵態的直積 $\ket{ab} = \ket{a}\otimes\ket{b}$ 就是本徵態：$H_1$ 只看到 $\ket{a}$，$H_2$ 只看到 $\ket{b}$，能量相加。</p>
+      <p>重點在對調：$\ket{ba}$ 的能量也是 $E_a + E_b$。例子 $E_n = n^2E_1$，$\ket{12}$ 和 $\ket{21}$ 都是 $5E_1$。下圖的兩張地圖對著對角線 $x_1 = x_2$ 互為鏡像：交換兩個粒子，在地圖上就是對對角線鏡射。</p>
+      <div data-eq="sep">$$\T{H}{(H_1 + H_2)}\,\T{ab}{\ket{ab}} = \T{E}{(E_a + E_b)}\,\ket{ab}$$</div>
+    </div></section>
+
+    <section class="step" data-step="mix"><div class="step-in">
+      <p class="kicker">02 · 交換</p>
+      <h2>量到「一個在 a、一個在 b」</h2>
+      <p>全同粒子是完全的複製品：質量、電荷、所有內稟性質都一樣。古典的兩顆球可以一路盯著軌跡分辨；量子力學沒有軌跡，量完只知道「一個在 a、一個在 b」，不知道哪個是哪個。量完的態落在 $\ket{ab}$、$\ket{ba}$ 張成的平面上，最一般的寫法是兩者的線性組合。</p>
+      <p>可以分辨的粒子，$\beta$、$\gamma$ 是什麼都行：$\ket{12}$ 和 $\ket{21}$ 是兩種不同的結果。下圖把 $\ket{ab}$、$\ket{ba}$ 畫成兩個垂直的單位向量，$\psi$ 是平面上的一個向量，$\beta$、$\gamma$ 是它的兩個分量。全同粒子能用哪些 $\beta$、$\gamma$，要看下一步。</p>
+      <div data-eq="mix">$$\ket{\psi} = \T{b}{\beta}\,\T{ab}{\ket{ab}} + \T{g}{\gamma}\,\T{ba}{\ket{ba}}$$</div>
+    </div></section>
+
+    <section class="step" data-step="swap"><div class="step-in">
+      <p class="kicker">02 · 交換</p>
+      <h2>對調之後，必須還是同一個態</h2>
+      <p>把兩個粒子的標籤對調，$\ket{ab}$ 變成 $\ket{ba}$，$\beta$、$\gamma$ 就換了位置。兩個粒子一模一樣，對調前後是同一個物理狀態；兩個 ket 要代表同一個物理狀態，只能差一個數，這個數叫 $\alpha$。</p>
+      <p>往下捲，$\psi = \cos\theta\,\ket{ab} + \sin\theta\,\ket{ba}$ 的角度 $\theta$ 從 0° 轉到 180°。對調在平面上是對 45° 那條線鏡射，鏡像和原本的向量只有在 $\theta = 45°$ 和 $135°$ 時落在同一條線上；其他角度，對調後是另一個態。</p>
+      <div data-eq="swap">$$\T{sw}{\beta\,\ket{ba} + \gamma\,\ket{ab}} = \T{al}{\alpha}\,\big(\beta\,\ket{ab} + \gamma\,\ket{ba}\big)$$</div>
+    </div></section>
+
+    <section class="step" data-step="alpha"><div class="step-in">
+      <p class="kicker">02 · 交換</p>
+      <h2>對調兩次等於沒對調</h2>
+      <p>比對兩邊 $\ket{ab}$ 和 $\ket{ba}$ 的係數：$\beta = \alpha\gamma$、$\gamma = \alpha\beta$。把第二式代進第一式得到 $\beta = \alpha^2\beta$；$\beta$ 不能是 0（不然 $\gamma$ 也是 0），所以 $\alpha^2 = 1$。換句話說，對調兩次回到原來的態，多乘的 $\alpha^2$ 只能是 1。</p>
+      <p>$\alpha = +1$ 時 $\beta = \gamma$，就是剛剛的 45°；$\alpha = -1$ 時 $\beta = -\gamma$，就是 135°。每一種粒子只選一種：選 $+1$ 的叫玻色子（光子、π 介子、⁴He 原子），選 $-1$ 的叫費米子（電子、質子、中子）。相對論量子力學把這個選擇和自旋連在一起：整數自旋是玻色子，半整數自旋是費米子。</p>
+      <div data-eq="alpha">$$\beta = \alpha\gamma = \T{a2}{\alpha^2}\,\beta \;\;\Longrightarrow\;\; \alpha = \T{p}{+1} \;\text{或}\; \T{m}{-1}$$</div>
+    </div></section>
+
+    <section class="step" data-step="sa"><div class="step-in">
+      <p class="kicker">03 · 對稱與反對稱</p>
+      <h2>對稱態、反對稱態</h2>
+      <p>定義交換算符 $P_{12}\ket{ab} = \ket{ba}$。換兩次回到原處，$P_{12}^2 = I$，所以本徵值只有 $\pm 1$，本徵態就是這兩個組合：對稱的 $S$ 屬於 $+1$，反對稱的 $A$ 屬於 $-1$。全同粒子的哈密頓量不會區分哪個叫 1，$[P_{12}, H] = 0$，所以一開始是對稱的態，之後永遠是對稱的。</p>
+      <p>分母的 $\sqrt2$ 是歸一化：$\ket{12}$ 和 $\ket{21}$ 互相垂直、長度都是 1，相加或相減後長度平方是 $1 + 1 = 2$。下圖兩個解分別在 45° 線上和垂直它的方向，長度 $\sqrt2$，除以 $\sqrt2$ 後變成單位向量。</p>
+      <div data-eq="sa">$$\T{S}{\ket{ab, S} = \frac{\ket{ab} + \ket{ba}}{\sqrt2}} \qquad \T{A}{\ket{ab, A} = \frac{\ket{ab} - \ket{ba}}{\sqrt2}}$$</div>
+    </div></section>
+
+    <section class="step" data-step="pauli"><div class="step-in">
+      <p class="kicker">03 · 對稱與反對稱</p>
+      <h2>兩個費米子不能在同一個態</h2>
+      <p>讓兩個粒子在同一個單粒子態 $\omega$。反對稱的組合是 $\ket{\omega\omega}$ 減掉自己，等於 0：沒有這個態。這就是 Pauli 不相容原理，它不是另外加上去的規則，而是從 $\alpha = -1$ 推出來的。玻色子沒有這個限制，只是歸一化變了：$\ket{\omega\omega} + \ket{\omega\omega} = 2\ket{\omega\omega}$，長度平方是 4，所以 $\ket{\omega\omega, S} = \ket{\omega\omega}$，不用再除以 $\sqrt2$。</p>
+      <p>往下捲，第二個粒子的態 $b$ 從 $\ket{2}$ 轉向 $\ket{1}$。一般來說相加的長度平方是 $2 + 2|\langle a|b\rangle|^2$，相減的是 $2 - 2|\langle a|b\rangle|^2$；$b$ 轉到 $a$ 時，一個長到 4，一個縮到 0。例子：兩個同自旋的電子不能都待在箱子的第 1 能階，最低只能是 (1, 2)，能量 $5E_1$ 而不是 $2E_1$。</p>
+      <div data-eq="pauli">$$\ket{\omega\omega, A} \propto \ket{\omega\omega} - \ket{\omega\omega} = \T{z}{0}$$</div>
+    </div></section>
+
+    <section class="step" data-step="count"><div class="step-in">
+      <p class="kicker">03 · 對稱與反對稱</p>
+      <h2>對稱的空間比較大</h2>
+      <p>單粒子空間有 $n$ 維，兩個粒子的直積空間就有 $n^2$ 個基底 $\ket{ij}$。對角線上的 $\ket{ii}$ 本身就是對稱的，只進得了對稱的子空間 $V_S$；每一對 $i \ne j$ 的 $\ket{ij}$、$\ket{ji}$ 組成一個對稱態和一個反對稱態。所以 $V_S$ 有 $n + \tfrac12 n(n-1) = \tfrac12 n(n+1)$ 維，反對稱的 $V_A$ 有 $\tfrac12 n(n-1)$ 維，加起來剛好 $n^2$。</p>
+      <p>往下捲，$n$ 從 1 加到 6。例子：箱子最低的 3 個能階，$9 = 6 + 3$：玻色子可以是 (1, 1)、(2, 2)、(3, 3) 和三個對稱的配對，費米子只有 (1, 2)、(1, 3)、(2, 3) 的反對稱組合。全同粒子只住在其中一個子空間裡，所以沒有「哪個粒子在哪個態」這種說法，只有「哪幾個態被佔了」。</p>
+      <div data-eq="count">$$\T{all}{n^2} = \T{s}{\tfrac12\,n(n+1)} + \T{a}{\tfrac12\,n(n-1)}$$</div>
+    </div></section>
+
+    <section class="step" data-step="psi"><div class="step-in">
+      <p class="kicker">04 · 位置分布</p>
+      <h2>寫成波函數</h2>
+      <p>用 $\langle x_1 x_2|$ 去投影：$\langle x_1 x_2|ab\rangle = \phi_a(x_1)\phi_b(x_2)$，$\langle x_1 x_2|ba\rangle = \phi_b(x_1)\phi_a(x_2)$。第二項就是第一項把 $x_1$、$x_2$ 對調，所以 $\psi_{S/A}(x_2, x_1) = \pm\,\psi_{S/A}(x_1, x_2)$：對稱的波函數對對角線鏡射不變，反對稱的鏡射後變號。單純的乘積 $\phi_a(x_1)\phi_b(x_2)$ 兩者都不是，全同粒子不能用它。</p>
+      <p>例子 $a = 1$、$b = 2$，$\phi_n(x) = \sqrt2\sin(n\pi x)$。下圖是兩種 $|\psi|^2$：玻色子（藍）在對角線附近堆起來，費米子（橘）的對角線是空的。</p>
+      <div data-eq="psi">$$\psi_{S/A}(x_1, x_2) = \frac{1}{\sqrt2}\Big[\T{d}{\phi_a(x_1)\phi_b(x_2)} \pm \T{e}{\phi_b(x_1)\phi_a(x_2)}\Big]$$</div>
+    </div></section>
+
+    <section class="step" data-step="prob"><div class="step-in">
+      <p class="kicker">04 · 位置分布</p>
+      <h2>平方：多出一個干涉項</h2>
+      <p>$\phi_n$ 是實數，平方後有三塊：前兩塊是古典的地圖 $P_c(x_1, x_2) = \phi_a^2(x_1)\,\phi_b^2(x_2)$ 和它的鏡像各佔一半，就是「有標籤，但不知道誰是誰」的結果。第三塊是兩項的交叉乘積，叫干涉項，玻色子加、費米子減。它可以拆成粒子 1 和粒子 2 各一份 $\phi_a\phi_b$，每一份積分都是 $\langle a|b\rangle = 0$，所以干涉項的總積分是 0：它不改變總機率，只把機率搬來搬去。</p>
+      <p>例子的 $\phi_1\phi_2$ 在左半邊是正的、右半邊是負的，所以兩個粒子在同一半邊時干涉項是正的。下圖兩張地圖都從古典的一半加鏡像開始，再加上或減掉干涉項：兩個粒子在同一半邊的機率，古典 0.500，玻色子 0.860，費米子 0.140。</p>
+      <div data-eq="prob">$$P_{S/A} = \tfrac12\big[\T{c}{P_c(x_1, x_2) + P_c(x_2, x_1)}\big] \pm \T{i}{\T{i1}{\phi_a(x_1)\phi_b(x_1)}\,\T{i2}{\phi_a(x_2)\phi_b(x_2)}}$$</div>
+    </div></section>
+
+    <section class="step" data-step="diag"><div class="step-in">
+      <p class="kicker">04 · 位置分布</p>
+      <h2>對角線上：兩倍，或者零</h2>
+      <p>在對角線 $x_1 = x_2 = x$ 上，古典的地圖和它的鏡像一樣大，括號剩下 $P_c(x, x)$；干涉項變成 $\phi_a^2(x)\,\phi_b^2(x)$，也等於 $P_c(x, x)$。所以玻色子是古典的兩倍，費米子是 0：兩個費米子永遠不會在同一個位置被抓到。黑板上把兩個結果合成一行 $(1 \pm 1)\,P_c(x, x)$。</p>
+      <p>例子 $x = 0.25$：$P_c = 2$，玻色子 4，費米子 0。這裡的 $|\psi|^2$ 在整個正方形上歸一化；Shankar 把 $(x_1, x_2)$ 和 $(x_2, x_1)$ 算成同一個配置，只積半個正方形，所以他的 $P_{S/A}$ 是這裡的兩倍，物理一樣。</p>
+      <div data-eq="diag">$$P_S(x, x) = \T{s}{2\,P_c(x, x)} \qquad P_A(x, x) = \T{a}{0}$$</div>
+    </div></section>
+
+    <section class="step" data-step="force"><div class="step-in">
+      <p class="kicker">05 · 交換力</p>
+      <h2>玻色子比較近，費米子比較遠</h2>
+      <p>把 $(x_1 - x_2)^2 = x_1^2 + x_2^2 - 2x_1x_2$ 用 $P_{S/A}$ 平均。$x_1^2$ 乘上干涉項時，粒子 2 那一份積出來是 $\langle a|b\rangle = 0$，沒有貢獻；只有交叉項 $-2x_1x_2$ 吃到干涉項，兩個粒子各給一個 $\langle a|x|b\rangle$。玻色子減、費米子加：玻色子比古典近，費米子比古典遠。這常被叫做交換力，但哈密頓量裡沒有任何位能，差別完全來自對稱化。</p>
+      <p>例子 $\langle 1|x|2\rangle = -16/9\pi^2 = -0.180$，$2|\langle 1|x|2\rangle|^2 = 0.0649$。古典 0.103，玻色子 0.038，費米子 0.168；開根號的平均距離分別是 0.321、0.196、0.410。下圖是兩個粒子相距 $x_1 - x_2$ 的分布。</p>
+      <div data-eq="force">$$\av{(x_1 - x_2)^2}_{S/A} = \T{c}{\av{(x_1 - x_2)^2}_c} \;\T{mp}{\mp}\; \T{x}{2\,|\langle a|x|b\rangle|^2}$$</div>
+    </div></section>
+
+    <section class="step" data-step="run"><div class="step-in">
+      <p class="kicker">06 · 代入三組</p>
+      <h2>把推導當函式跑三次</h2>
+      <p>回到黑板，一欄一組：玻色子 (1, 2)、費米子 (1, 2)、費米子 (1, 1)。每一格是那一行新出現的數：第 2 行的能量，第 5 行的 $\alpha$，第 6 行相加或相減之後的長度平方，第 10 行兩個粒子在同一半邊的機率（古典 0.500），第 12 行對角線上的倍數，第 13 行的 $\av{(x_1 - x_2)^2}$（古典 0.103）。</p>
+      <p>前兩欄一路算到底：玻色子在同一半邊 0.860、對角線兩倍、距離平方 0.038；費米子是 0.140、0、0.168。第三欄在第 6 行就斷了：$\ket{11} - \ket{11} = 0$，長度平方是 0，沒辦法歸一化，第 7 行說的就是它。</p>
+    </div></section>
+
+    <section class="step" data-step="end"><div class="step-in">
+      <p class="kicker">07 · 回顧</p>
+      <h2>整面黑板，填上三組</h2>
+      <p>整段推導只用了一個條件：兩個粒子一模一樣，對調前後是同一個態。從它得到 $\alpha = \pm 1$，再得到 Pauli 不相容、$V_S$ 和 $V_A$ 的大小，以及箱子裡多出來的干涉項。橘色是費米子 (1, 1) 斷掉的地方。</p>
+      <p>這一頁沒有展開的兩件事：$N$ 個費米子的反對稱態是 Slater 行列式 $\det[\phi_{n_i}(x_j)]/\sqrt{N!}$，兩列相同就是 0，Pauli 不相容原理照樣成立；兩個波包離得很遠、完全不重疊時，干涉項小到可以忽略，這時可以照舊把粒子當成有標籤。<a href="<%- url_for('/lab/uncertainty-derivation/') %>">上一章</a>是測不準關係的逐行推導。</p>
+    </div></section>
+  </div>
+
+  <div class="mw-stage" data-stage role="img" aria-label="Shankar 第 10 章全同粒子的推導：一次一個式子，上面是它從哪一式來；概觀和回顧是整段推導的黑板。每一式都寫在左邊的說明裡。">
+    <div class="mw-board-host" data-board-host></div>
+    <div class="mw-eqs" data-eqs></div>
+    <svg class="mw-ov" data-ov aria-hidden="true"></svg>
+    <div class="mw-notes" data-notes aria-hidden="true"></div>
+    <div class="mw-figwrap" data-figwrap aria-hidden="true">
+      <p class="mw-fig-title" data-fig-title></p>
+      <div class="mw-figs" data-figs></div>
+    </div>
+  </div>
+</div>
+
+<footer class="mw-outro wrap mw-up">
+  <p class="kicker">§ Sources</p>
+  <ul class="mw-sources">
+    <li>R. Shankar, <em>Principles of Quantum Mechanics</em>, 2nd ed., Ch. 10：§10.1 兩粒子的希爾伯特空間（直積、可分離的哈密頓量），§10.3 全同粒子（$\alpha = \pm 1$、$P_{12}$、Pauli 不相容、$V_S$ 和 $V_A$、用干涉項判斷粒子的統計、何時可以不對稱化）。符號照這本書，只把 $|\psi|^2$ 改成在整個正方形上歸一化。</li>
+    <li>箱子長 $L = 1$。$\langle x^2\rangle$、$\langle 1|x|2\rangle$、同一半邊的機率都在載入頁面時用 2000 格的中點法數值積分；地圖是 120 × 120 格的 $|\psi|^2$，距離分布對每個 $x_1 - x_2$ 積 300 格。</li>
+  </ul>
+</footer>

@@ -218,27 +218,26 @@ body:not(.tp-no-grid) .workspace-leaf-content[data-type="markdown"] .markdown-so
   background-attachment: local;
 }
 
-/* ---------- 04. Headings: § section marks ---------- */
-.markdown-rendered h2,
-.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-2 {
-  position: relative;
-  padding-top: 26px;
-  border-top: 1px solid var(--tp-line-2);
-}
-.markdown-rendered h2::before,
-.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-2::before {
-  content: "§";
-  position: absolute; left: 0; top: 7px;
-  font: 500 12px/1 var(--font-monospace);
-  letter-spacing: 0.08em;
-  color: var(--tp-accent);
+/* ---------- 04. Headings ---------- */
+/* H1 置中（閱讀模式和 Live Preview） */
+.markdown-rendered h1,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-1 {
+  text-align: center;
+  text-wrap: balance;
 }
 
+/* 段落編號 */
 /* 編號（Style Settings 打開）：只在閱讀模式和匯出 PDF。長筆記是分段算繪的，沒捲過的段落不在 DOM 裡，編號可能會跳 */
 .tp-heading-numbers .markdown-rendered > .markdown-preview-section { counter-reset: tp-h2; }
 .tp-heading-numbers .markdown-rendered > .markdown-preview-section > .el-h2 { counter-increment: tp-h2; counter-reset: tp-h3; }
 .tp-heading-numbers .markdown-rendered > .markdown-preview-section > .el-h3 { counter-increment: tp-h3; }
-.tp-heading-numbers .markdown-rendered > .markdown-preview-section > .el-h2 > h2::before { content: "§" counter(tp-h2, decimal-leading-zero); }
+.tp-heading-numbers .markdown-rendered > .markdown-preview-section > .el-h2 > h2::before {
+  content: "§" counter(tp-h2, decimal-leading-zero);
+  margin-right: 12px;
+  font: 500 14px var(--font-monospace);
+  letter-spacing: 0.08em;
+  color: var(--tp-accent);
+}
 .tp-heading-numbers .markdown-rendered > .markdown-preview-section > .el-h3 > h3::before {
   content: counter(tp-h2) "." counter(tp-h3);
   margin-right: 12px;

@@ -1,0 +1,94 @@
+.is-ecsq .statusbar { display: none; }
+.ec-hero { padding-top: clamp(40px, 7vw, 88px); padding-bottom: 36px; }
+.ec-hero h1 { margin: 18px 0 0; font-size: clamp(32px, 5.3vw, 66px); line-height: 1.12; font-weight: 600; letter-spacing: -.035em; }
+.ec-hero h1 em { color: var(--accent); font-family: var(--font-serif); font-weight: 400; }
+.ec-lede { max-width: 42em; margin: 22px 0 0; color: var(--ink-2); font-size: clamp(16px, 1.5vw, 19px); line-height: 1.8; }
+.ec-meta { display: grid; grid-template-columns: repeat(3, 1fr); margin: 28px 0 0; border-block: 1px solid var(--line-2); }
+.ec-meta > div { min-width: 0; padding: 12px 16px 14px 0; }
+.ec-meta > div + div { border-left: 1px solid var(--line); padding-left: 16px; }
+.ec-meta dt, .ec-hint, .ec-takeaways span { color: var(--ink-3); font: 500 11px var(--font-mono); letter-spacing: .05em; }
+.ec-meta dt { text-transform: uppercase; }
+.ec-meta dd { margin: 6px 0 0; font-size: 14px; }
+.ec-hint { margin-top: 20px; line-height: 1.8; }
+.ec .ex-stops { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ec { --ec-math: "STIX Two Text", "STIX Two Math", "Cambria Math", Cambria, "Times New Roman", "Noto Serif TC", "Songti TC", serif; }
+.ec .ex-cap .m { font-family: var(--ec-math); font-style: normal; font-size: 1.04em; color: var(--ink); white-space: nowrap; }
+
+/* ---------- SVG world ---------- */
+.ec-world text { fill: var(--ink-2); font: 500 16px var(--font-mono); font-variant-numeric: tabular-nums; }
+.ec-world .mid { text-anchor: middle; }
+.ec-world .end { text-anchor: end; }
+.ec-world .t-b { fill: var(--ink); font-weight: 600; }
+.ec-world .t-h { fill: var(--accent); font-weight: 600; }
+.ec-world .t-n { fill: var(--neg); font-weight: 600; font-size: 13.5px; }
+.ec-world .t-s { fill: var(--ink-3); font-size: 13.5px; }
+.ec-world .halo { paint-order: stroke; stroke: var(--bg); stroke-width: 6px; stroke-linejoin: round; }
+
+.ec-world .eq { fill: var(--ink-2); font: 400 24px var(--ec-math); }
+.ec-world .eq.small { font-size: 18px; fill: var(--ink-3); }
+.ec-world .eq .c-a { fill: color-mix(in srgb, var(--accent) 70%, var(--ink-3)); }
+.ec-world .eq .is-hot { fill: var(--accent); font-weight: 600; }
+.ec-world .eq .c-ink.is-hot { fill: var(--ink); }
+
+.ec-world path, .ec-world rect, .ec-world line, .ec-world circle { vector-effect: non-scaling-stroke; }
+.ec-world .axis { stroke: var(--line-2); stroke-width: 1; }
+.ec-world .pdf { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.ec-world .band { fill: color-mix(in srgb, var(--ink-3) 16%, transparent); }
+.ec-world .band.alt { fill: color-mix(in srgb, var(--ink-3) 30%, transparent); }
+.ec-world .bnd { stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 4 4; }
+.ec-world .lvl { fill: var(--ink); stroke: var(--bg); stroke-width: 2; }
+.ec-world .samp { fill: var(--neg); stroke: var(--bg); stroke-width: 1.5; }
+.ec-world .samp.feat { fill: var(--accent); }
+.ec-world .bit { fill: var(--accent); }
+
+.ec-world .para { fill: none; stroke: var(--ink-3); stroke-width: 1.2; }
+.ec-world .envelope { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; }
+.ec-world .lift { stroke: var(--accent); stroke-width: 4; stroke-linecap: butt; opacity: .75; }
+.ec-world .lam-bar { fill: var(--accent); }
+.ec-world .guide { stroke: var(--accent); stroke-width: 1.2; stroke-dasharray: 3 4; }
+.ec-world .cdot { fill: var(--surface); stroke: var(--ink-3); stroke-width: 2; }
+.ec-world .cdot.is-win { fill: var(--accent); stroke: var(--bg); }
+
+.ec-world .shannon { fill: none; stroke: var(--ink-3); stroke-width: 1.8; stroke-dasharray: 6 5; }
+.ec-world .ec-curve { fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linejoin: round; }
+.ec-world .lm { fill: var(--neg); stroke: var(--bg); stroke-width: 1.5; }
+.ec-world .lm.hollow { fill: var(--bg); stroke: var(--neg); stroke-width: 2; }
+.ec-world .tangent { stroke: var(--accent); stroke-width: 1.4; stroke-dasharray: 8 5; }
+.ec-world .cur { fill: var(--accent); stroke: var(--bg); stroke-width: 2.5; }
+.ec-world .dref { stroke: var(--ink-2); stroke-width: 1.2; stroke-dasharray: 3 4; }
+.ec-world .leader { fill: none; stroke: var(--ink-3); stroke-width: 1; }
+.ec-world .lab { font-size: 14px; }
+.ec-world .mk { stroke: var(--bg); stroke-width: 1.5; }
+.ec-world .res-sh .mk { fill: var(--ink); } .ec-world .res-sh .lab { fill: var(--ink); }
+.ec-world .res-ec .mk { fill: var(--accent); } .ec-world .res-ec .lab { fill: var(--accent); font-weight: 600; }
+.ec-world .res-lh .mk { fill: var(--bg); stroke: var(--neg); stroke-width: 2; } .ec-world .res-lh .lab { fill: var(--neg); }
+.ec-world .res-lm .mk { fill: var(--neg); } .ec-world .res-lm .lab { fill: var(--neg); font-weight: 600; }
+.ec-world .brace { fill: none; stroke: var(--accent); stroke-width: 1.6; }
+
+/* ---------- outro ---------- */
+.ec-outro { padding-top: 52px; padding-bottom: 64px; }
+.ec-outro h2 { margin: 12px 0 26px; font-size: clamp(26px, 3vw, 36px); font-weight: 600; letter-spacing: -.025em; }
+.ec-takeaways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.ec-takeaways > div { padding-top: 14px; border-top: 2px solid var(--accent); }
+.ec-takeaways h3 { font-size: 18px; font-weight: 600; margin: 12px 0 8px; }
+.ec-takeaways p, .ec-calc p, .ec-sources { color: var(--ink-2); font-size: 14px; line-height: 1.8; }
+.ec-calc { margin-top: 32px; padding: 16px 0; border-block: 1px solid var(--line-2); }
+.ec-calc summary { cursor: pointer; font-size: 15px; font-weight: 500; }
+.ec-table-scroll { overflow-x: auto; }
+.ec-calc table { border-collapse: collapse; margin-top: 18px; width: 100%; font: 500 13px/1.8 var(--font-mono); }
+.ec-calc th, .ec-calc td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.ec-calc th { color: var(--ink-3); }
+.ec-sources { margin-top: 32px; }
+.ec-sources a { text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.ec-sources ul { padding-left: 20px; }
+@media (max-width: 900px) {
+  .ec.is-live .ex-cap p + p { display: none; }
+}
+@media (max-width: 600px) {
+  .ec-meta { grid-template-columns: 1fr; }
+  .ec-meta > div { display: flex; align-items: baseline; gap: 18px; padding: 10px 0; }
+  .ec-meta > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+  .ec-meta dt { flex: 0 0 110px; }
+  .ec-meta dd { margin: 0; font-size: 13px; }
+  .ec-takeaways { grid-template-columns: 1fr; gap: 20px; }
+}

@@ -1,0 +1,8 @@
+<%#
+  /lab/identical-particles/: the markup lives in _partial/identical-particles.ejs; texify turns its $…$ / $$…$$ into KaTeX
+  at build time. \T{key}{…} marks a term the stage can colour, zoom into or annotate (engine: mathwalk.js).
+%><%- texify(partial('_partial/identical-particles'), {
+  '\\T': '\\htmlClass{t-#1}{#2}',
+  '\\ket': '|#1\\rangle',
+  '\\av': '\\langle #1\\rangle'
+}) %>

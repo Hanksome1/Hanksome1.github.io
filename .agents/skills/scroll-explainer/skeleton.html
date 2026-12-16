@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scroll Explainer Skeleton</title>
+<link rel="stylesheet" href="engine.css">
+<style>
+/* ---------- 1. token：單檔才需要；接進網站時整段刪掉，用網站自己的 ---------- */
+:root {
+  --bg: #f3f0e8; --surface: #faf8f3; --ink: #151513; --ink-2: #4b4840; --ink-3: #888376;
+  --line: #ddd7c9; --line-2: #c5bead; --accent: #ff5418;
+  --wrap: 1100px; --gutter: 20px; --header-h: 0px; --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0c0d0b; --surface: #141613; --ink: #ecebe4; --ink-2: #b4b1a7; --ink-3: #75736a; --line: #252722; --line-2: #363931; --accent: #ff6a2c; }
+}
+:root[data-theme="dark"] { --bg: #0c0d0b; --surface: #141613; --ink: #ecebe4; --ink-2: #b4b1a7; --ink-3: #75736a; --line: #252722; --line-2: #363931; --accent: #ff6a2c; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, sans-serif; }
+.wrap { max-width: calc(var(--wrap) + var(--gutter) * 2); margin: 0 auto; padding: 48px var(--gutter); }
+.kicker { margin: 0; font: 500 12px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+
+/* ---------- 2. 世界：這一頁畫的東西。顏色只吃變數（--accent 主角、--neg 對照、--ink-* 中性） ---------- */
+.explainer-world text { font: 500 14px var(--font-mono); fill: var(--ink-2); }
+.explainer-world .t-b { fill: var(--ink); font-weight: 600; }
+.explainer-world .t-s { font-size: 11px; fill: var(--ink-3); }
+.explainer-world .t-h { fill: var(--accent); font-weight: 600; }
+.explainer-world .halo { paint-order: stroke; stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; } /* 壓在線上的標籤 */
+.explainer-world .mid { text-anchor: middle; } .explainer-world .end { text-anchor: end; }
+.explainer-world path, .explainer-world rect, .explainer-world line, .explainer-world circle { vector-effect: non-scaling-stroke; }
+.explainer-world .box { fill: var(--surface); stroke: var(--line-2); stroke-width: 1; }
+.explainer-world .is-hot .box { fill: color-mix(in srgb, var(--accent) 14%, var(--surface)); stroke: var(--accent); stroke-width: 1.5; }
+.explainer-world .wire { fill: none; stroke: var(--ink-3); stroke-width: 1.6; stroke-linecap: round; }
+.explainer-world .dot { fill: var(--accent); stroke: var(--bg); stroke-width: 1.5; }
+.explainer-world .dot.ng, .explainer-world .bar.ng { fill: var(--neg); }
+.explainer-world .bar { fill: var(--accent); }
+.explainer-world .axis { stroke: var(--ink-2); stroke-width: 1; }
+</style>
+</head>
+<body>
+<header class="wrap"><p class="kicker">§ Explainer</p><h1>快取怎麼省下一趟來回</h1><p>往下捲，或按 Auto-play ↓</p></header>
+
+<!-- 一個 beat = 一張 data-cap 說明卡；第一個 beat 是概觀，其餘各有一顆 data-stop 停靠站 -->
+<div class="ex" data-explainer>
+  <section class="ex-track">
+    <div class="ex-stage">
+      <svg class="explainer-world" data-world role="img" aria-label="瀏覽器、快取、源站三個節點：第一次請求要回源站，第二次由快取直接回"></svg>
+      <aside class="ex-panel">
+        <div class="ex-top">
+          <p class="ex-status"><i></i><span data-status>Overview</span></p>
+          <button type="button" class="ex-play" data-play aria-label="自動播放"><span class="ex-play-icon" aria-hidden="true"></span><span data-play-label>Auto-play</span></button>
+        </div>
+        <ol class="ex-stops">
+          <li><button type="button" data-stop="miss"><span>01</span>Miss<i></i></button></li>
+          <li><button type="button" data-stop="hit"><span>02</span>Hit<i></i></button></li>
+          <li><button type="button" data-stop="cost"><span>03</span>Cost<i></i></button></li>
+        </ol>
+        <!-- 說明文字寫在 HTML 裡：沒有 JS 時就是依序排好的內容 -->
+        <div class="ex-caps">
+          <article class="ex-cap is-on" data-cap="intro"><p class="kicker">Overview</p><h3>三個節點</h3><p>瀏覽器要一份檔案，中間隔著一層快取，最後面是源站。</p></article>
+          <article class="ex-cap" data-cap="miss"><p class="kicker">Stop 01 — Miss</p><h3>第一次：快取裡沒有</h3><p>請求穿過快取到源站，回程時快取順手存一份。</p></article>
+          <article class="ex-cap" data-cap="hit"><p class="kicker">Stop 02 — Hit</p><h3>第二次：快取直接回</h3><p>同一份檔案再要一次，源站完全沒被碰到。</p></article>
+          <article class="ex-cap" data-cap="cost"><p class="kicker">Stop 03 — Cost</p><h3>差多少</h3><p>把兩次的延遲畫在一起。</p></article>
+        </div>
+        <dl class="ex-facts" data-facts></dl>
+      </aside>
+      <p class="ex-more" aria-hidden="true">繼續往下捲 <span>↓</span></p>
+    </div>
+  </section>
+</div>
+<footer class="wrap"><p class="kicker">§ Sources</p><p>資料來源、數字怎麼算的。</p></footer>
+
+<script src="engine.js"></script>
+<script>
+(function () {
+  'use strict';
+  var root = document.querySelector('[data-explainer]');
+  if (!root || !window.Explainer) return;
+
+  // ---- 分鏡：[beat, 權重]；鏡頭：[beat, t, 中心 x, 中心 y, 寬]，同一個位置放兩格 = 停住 ----
+  var BEATS = [['intro', 1], ['miss', 2.2], ['hit', 1.6], ['cost', 1.4]];
+  var SHOTS = [
+    ['intro', 0, 500, 40, 1250], ['intro', 1, 500, 40, 1250],
+    ['miss', 0.12, 290, 20, 780], ['miss', 0.3, 290, 20, 780], ['miss', 0.45, 710, 20, 780], ['miss', 0.7, 710, 20, 780], ['miss', 0.9, 290, 20, 780],
+    ['hit', 0.1, 290, 20, 700], ['hit', 0.9, 290, 20, 700],
+    ['cost', 0.25, 500, 300, 1050], ['cost', 0.7, 500, 300, 1050], ['cost', 1, 500, 170, 1250] // 最後一格 = 完成圖，減少動態時只看得到這一格
+  ];
+  root.style.setProperty('--ex-weight', BEATS.reduce(function (s, b) { return s + b[1]; }, 0)); // track 高度跟著權重
+  root.style.setProperty('--ex-stops', BEATS.length - 1);
+  BEATS.forEach(function (b) { if (!root.querySelector('[data-cap="' + b[0] + '"]')) console.error('beat 沒有說明卡：' + b[0]); });
+
+  Explainer.mount(root, {
+    beats: BEATS, shots: SHOTS, hold: 0.35, narrowZoom: 0.85,
+    regionFade: function () { return 1; }, // 一整個世界；分區的寫法見 SKILL.md
+    build: build
+  }, Explainer.scrollDriver({ track: '.ex-track', stage: '.ex-stage', panel: '.ex-panel', autoplayMs: 24000 }));
+
+  function build(api) {
+    var seg = api.seg, ease = api.ease, lerp = api.lerp, r1 = api.r1, el = api.el, T = api.T, set = api.set, show = api.show;
+    var text = api.text, wire = api.wire, draw = api.draw, hide = api.hide, live = api.live;
+
+    // 規格常數：畫面上的數字都從這裡算
+    var MS = { edge: 10, origin: 110 };                       // 單程延遲
+    var X = { browser: 80, cache: 500, origin: 920 };         // 節點中心
+    var MISS = [['browser', 'cache', MS.edge], ['cache', 'origin', MS.origin], ['origin', 'cache', MS.origin], ['cache', 'browser', MS.edge]];
+    var HIT = [['browser', 'cache', MS.edge], ['cache', 'browser', MS.edge]];
+    function total(legs) { return legs.reduce(function (s, l) { return s + l[2]; }, 0); }
+
+    // ---- 動作：全部是進度 k（0–1）的純函式 ----
+    function appear(g, k, dy) { show(g, k); set(g, 'transform', 'translate(0 ' + r1((1 - k) * (dy == null ? 14 : dy)) + ')'); }
+    // 沿著一串路段走：每段佔一樣長的進度，回傳位置和累積的數值
+    function along(legs, u) {
+      var f = Math.min(legs.length - 1e-6, u * legs.length), i = Math.floor(f), l = legs[i], sum = 0;
+      for (var j = 0; j < i; j++) sum += legs[j][2];
+      return { x: lerp(X[l[0]], X[l[1]], ease(f - i)), at: l, sum: sum + l[2] * (f - i) };
+    }
+
+    // ---- 世界：建一次，之後只改屬性 ----
+    var g = api.region({ cy: 0 });
+    var wires = { bc: wire(g, 'M160 0H420', 'wire'), co: wire(g, 'M580 0H840', 'wire') };
+    var nodes = {};
+    [['browser', '瀏覽器'], ['cache', '快取'], ['origin', '源站']].forEach(function (n) {
+      var ng = hide(el('g', {}, g)), x = X[n[0]];
+      el('rect', { x: x - 80, y: -45, width: 160, height: 90, rx: 4, class: 'box' }, ng);
+      T(ng, x, -62, n[1], 't-b mid');
+      nodes[n[0]] = { g: ng, state: T(ng, x, 30, '', 't-s mid') };
+    });
+    var req = hide(el('circle', { r: 9, class: 'dot' }, g)), req2 = hide(el('circle', { r: 9, class: 'dot ng' }, g));
+    var chart = hide(el('g', {}, g)), SCALE = 2, bars = [];
+    el('line', { x1: 300, y1: 235, x2: 300, y2: 365, class: 'axis' }, chart);
+    [['第一次 miss', MISS, ''], ['第二次 hit', HIT, ' ng']].forEach(function (b, i) {
+      var y = 250 + i * 56;
+      T(chart, 286, y + 23, b[0], 'end');
+      bars.push({ ms: total(b[1]), rect: el('rect', { x: 300, y: y, width: 0, height: 36, class: 'bar' + b[2] }, chart), val: T(chart, 310, y + 23, '', 't-b') });
+    });
+
+    function packet(dot, legs, u) {
+      var on = u > 0 && u < 1, a = along(legs, u);
+      show(dot, on ? 1 : 0);
+      set(dot, 'cx', r1(a.x));
+      return a;
+    }
+
+    return {
+      // 每個 beat 一個 renderer，只吃自己的局部進度 t
+      render: {
+        intro: function (t) {
+          ['browser', 'cache', 'origin'].forEach(function (k, i) { appear(nodes[k].g, ease(seg(t, i * 0.2, i * 0.2 + 0.4))); }); // 錯開出場
+          draw(wires.bc, ease(seg(t, 0.5, 0.8)));
+          draw(wires.co, ease(seg(t, 0.65, 0.95)));
+        },
+        miss: function (t) {
+          var a = packet(req, MISS, seg(t, 0.08, 0.95));
+          var stored = t > 0.08 + 0.87 * 0.75;                 // 回程經過快取之後
+          text(nodes.cache.state, t < 0.25 ? '' : stored ? '已存一份' : 'MISS');
+          set(nodes.cache.state, 'class', 't-s mid' + (stored ? ' t-h' : ''));
+          live.miss = [['正在', a.at[0] + ' → ' + a.at[1]], ['已經過', Math.round(a.sum) + ' ms', 'hl']]; // 數字跟著捲動跑
+        },
+        hit: function (t) {
+          var a = packet(req2, HIT, seg(t, 0.1, 0.9));
+          text(nodes.origin.state, t > 0.05 ? '沒被碰到' : '');
+          live.hit = [['正在', a.at[0] + ' → ' + a.at[1]], ['已經過', Math.round(a.sum) + ' ms', 'ng']];
+        },
+        cost: function (t) {
+          show(chart, ease(seg(t, 0, 0.2)));
+          bars.forEach(function (b, i) {
+            var k = ease(seg(t, 0.15 + i * 0.25, 0.55 + i * 0.25));
+            set(b.rect, 'width', r1(b.ms * SCALE * k));
+            set(b.val, 'x', r1(310 + b.ms * SCALE * k));
+            text(b.val, Math.round(b.ms * k) + ' ms');
+          });
+        }
+      },
+      // 跨 beat 的東西放這裡：t 是所有 beat 的局部進度，兩段相乘 = 進場再退場
+      frame: function (t, p, beat) {
+        nodes.cache.g.classList.toggle('is-hot', beat === 'miss' || beat === 'hit');
+        var dim = ease(seg(t.hit, 0, 0.15)) * (1 - ease(seg(t.cost, 0, 0.2)));
+        if (t.intro >= 1) show(nodes.origin.g, 1 - 0.65 * dim);
+      },
+      // 說明欄的數字表 [項目, 值, class?]；live[beat] 有值時蓋過這裡的
+      facts: {
+        intro: [['瀏覽器 ↔ 快取', MS.edge + ' ms'], ['快取 ↔ 源站', MS.origin + ' ms']],
+        cost: [['Miss', total(MISS) + ' ms', 'hl'], ['Hit', total(HIT) + ' ms', 'ng'], ['省下', Math.round((1 - total(HIT) / total(MISS)) * 100) + '%']]
+      }
+    };
+  }
+})();
+</script>
+</body>
+</html>

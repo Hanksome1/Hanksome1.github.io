@@ -30,12 +30,17 @@
   <% if (page.layout === 'flash-attention') { %><%- js('js/flash-attention') %><% } %>
   <% if (page.layout === 'iclab-flow') { %><%- js('js/iclab-flow') %><% } %>
   <% if (page.layout === 'vlsi-tour') { %><%- js('js/vlsi-tour') %><% } %>
+  <% if (page.layout === 'aic-tour') { %><%- js('js/aic-tour') %><% } %>
   <% if (page.layout === 'svdquant') { %><%- js('js/svdquant') %><% } %>
   <% if (page.layout === 'swiglu') { %><%- js('js/explainer-core') %><%- js('js/swiglu') %><% } %>
   <% if (page.layout === 'rope') { %><%- js('js/explainer-core') %><%- js('js/rope') %><% } %>
   <% if (page.layout === 'cfg') { %><%- js('js/cfg') %><% } %>
   <% if (page.layout === 'lora') { %><%- js('js/explainer-core') %><%- js('js/lora') %><% } %>
+  <% if (page.layout === 'hadamard') { %><%- js('js/explainer-core') %><%- js('js/hadamard') %><% } %>
+  <% if (page.layout === 'async-fifo') { %><%- js('js/explainer-core') %><%- js('js/async-fifo') %><% } %>
   <% if (page.layout === 'uncertainty') { %><%- js('js/explainer-core') %><%- js('js/uncertainty') %><% } %>
+  <% if (page.layout === 'dataflow') { %><%- js('js/explainer-core') %><%- js('js/dataflow') %><% } %>
+  <% if (page.layout === 'ecsq') { %><%- js('js/explainer-core') %><%- js('js/ecsq') %><% } %>
   <% if (page.layout === 'uncertainty-derivation') { %><%- js('js/mathwalk') %><%- js('js/uncertainty-derivation') %><% } %>
   <% if (page.layout === 'ddpm-forward') { %><%- js('js/mathwalk') %><%- js('js/ddpm-forward') %><% } %>
   <% if (page.layout === 'time-translation-derivation') { %><%- js('js/mathwalk') %><%- js('js/time-translation-derivation') %><% } %>
@@ -45,8 +50,14 @@
   <% if (page.layout === 'rotation-3d-derivation') { %><%- js('js/mathwalk') %><%- js('js/rotation-3d-derivation') %><% } %>
   <% if (page.layout === 'angular-ladder-derivation') { %><%- js('js/mathwalk') %><%- js('js/angular-ladder-derivation') %><% } %>
   <% if (page.layout === 'spherical-harmonics-derivation') { %><%- js('js/mathwalk') %><%- js('js/spherical-harmonics-derivation') %><% } %>
+  <% if (page.layout === 'hydrogen-radial-derivation') { %><%- js('js/mathwalk') %><%- js('js/hydrogen-radial-derivation') %><% } %>
+  <% if (page.layout === 'hydrogen-levels-derivation') { %><%- js('js/mathwalk') %><%- js('js/hydrogen-levels-derivation') %><% } %>
+  <% if (page.layout === 'hydrogen-orbitals-derivation') { %><%- js('js/mathwalk') %><%- js('js/hydrogen-orbitals-derivation') %><% } %>
+  <% if (page.layout === 'hydrogen-virial-spectra-derivation') { %><%- js('js/mathwalk') %><%- js('js/hydrogen-virial-spectra-derivation') %><% } %>
+  <% if (page.layout === 'hydrogen-transitions-derivation') { %><%- js('js/mathwalk') %><%- js('js/hydrogen-transitions-derivation') %><% } %>
   <% if (page.layout === 'translation-derivation') { %><%- js('js/mathwalk') %><%- js('js/translation-derivation') %><% } %>
   <% if (page.layout === 'poincare-derivation') { %><%- js('js/mathwalk') %><%- js('js/poincare-derivation') %><% } %>
+  <% if (page.layout === 'identical-particles') { %><%- js('js/mathwalk') %><%- js('js/identical-particles') %><% } %>
   <% if (page.layout === 'explainer') { %><%- js('js/explainer-core') %><%- js('js/explainer-page') %><%- js('attachments/vault/' + page.explainer.script) %><% } %>
   <%- js('js/graph') %>
   <% if (page.content && page.content.indexOf('type="WaveDrom"') > -1) { %>

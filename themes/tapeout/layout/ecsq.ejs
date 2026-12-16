@@ -1,0 +1,115 @@
+<header class="ec-hero wrap">
+  <p class="kicker">§ Explainer — Source coding / Quantization</p>
+  <h1>熵約束純量量化<br>每一格，<em>不再一樣貴</em></h1>
+  <p class="ec-lede">量化器後面接了熵編碼，常用的格子碼短、罕見的格子碼長。那麼設計量化器時就不該只看失真：選哪一格，也要看那一格要花幾個 bit。往下捲，看 ECSQ 怎麼把 bit 的價錢 λ 放進編碼規則，以及它最後為什麼長成一個均勻量化器。</p>
+  <dl class="ec-meta">
+    <div><dt>Source</dt><dd>高斯 N(0, 1)，均方誤差</dd></div>
+    <div><dt>Objective</dt><dd>J = D + λR，R = 熵編碼後的平均碼長</dd></div>
+    <div><dt>Design</dt><dd>Chou–Lookabaugh–Gray 迭代</dd></div>
+  </dl>
+  <p class="ec-hint">往下捲，或按「自動播放」。左邊是數線上的高斯分布和量化格子，格子下面是每格的碼長；後面會出現拋物線代價圖和 D–R 圖 ↓</p>
+</header>
+
+<div class="ex ec" data-explainer>
+  <section class="ex-track">
+    <div class="ex-stage">
+      <svg class="explainer-world ec-world" data-world role="img" aria-label="熵約束純量量化動畫：高斯分布被切成格子、每格的碼長方塊、每個重建值的代價拋物線和它們的下包絡、設計迭代、掃過 λ 時的 D–R 曲線，以及在同一個失真下四種做法要幾個 bit。數字也寫在各段說明和頁尾。"></svg>
+      <aside class="ex-panel" aria-label="動畫段落與說明">
+        <div class="ex-top">
+          <p class="ex-status"><i></i><span data-status>Overview</span></p>
+          <button type="button" class="ex-play" data-play aria-label="自動播放動畫"><span class="ex-play-icon" aria-hidden="true"></span><span data-play-label>自動播放</span></button>
+        </div>
+        <ol class="ex-stops">
+          <li><button type="button" data-stop="fixed"><span>01</span>固定碼長<i></i></button></li>
+          <li><button type="button" data-stop="entropy"><span>02</span>熵編碼<i></i></button></li>
+          <li><button type="button" data-stop="cost"><span>03</span>編碼規則<i></i></button></li>
+          <li><button type="button" data-stop="iterate"><span>04</span>設計迭代<i></i></button></li>
+          <li><button type="button" data-stop="sweep"><span>05</span>掃 λ<i></i></button></li>
+          <li><button type="button" data-stop="result"><span>06</span>比 bits<i></i></button></li>
+        </ol>
+        <div class="ex-caps">
+          <article class="ex-cap is-on" data-cap="intro">
+            <p class="kicker">Overview — What a quantizer sends</p>
+            <h3>落在哪一格，就只送那一格的編號</h3>
+            <p>純量量化器把數線切成格子，每一格有一個重建值 <span class="m">yᵢ</span>。樣本 x 落進第 i 格，編碼端只送 i，解碼端拿 <span class="m">yᵢ</span> 當成 x。最後掉下來的樣本 <strong>x = 1.05</strong> 落在第 4 格，被重建成 1.51。</p>
+            <p>代價有兩個：失真 <span class="m">D = E[(x − yᵢ)²]</span>，和碼率 R，也就是平均每個樣本送幾個 bit。畫面上是 σ = 1 的高斯信源，切成 Lloyd-Max 的 4 格。</p>
+          </article>
+          <article class="ex-cap" data-cap="fixed">
+            <p class="kicker">Stop 01 — Fixed-rate Lloyd-Max</p>
+            <h3>4 格，每格都給 2 bits</h3>
+            <p>Lloyd-Max 只管失真：邊界放在相鄰重建值的中點，重建值放在格子的質心，兩件事輪流做到收斂。結果是 <strong>D = 0.1175（9.30 dB）</strong>，編號用固定長度的 2 bits。</p>
+            <p>但四格的機率不一樣：中間兩格各 <strong>0.337</strong>，外側兩格各只有 0.163。常出現的跟罕見的，花一樣多的 bit。</p>
+          </article>
+          <article class="ex-cap" data-cap="entropy">
+            <p class="kicker">Stop 02 — Entropy coding</p>
+            <h3>常出現的，給短一點的碼</h3>
+            <p>碼長取 <span class="m">ℓᵢ = −log₂ pᵢ</span>：中間兩格縮成 <strong>1.57 bits</strong>，外側兩格拉長到 2.62 bits。平均碼長就是熵 <span class="m">H = Σ pᵢℓᵢ</span> = <strong>1.911 bits</strong>。量化器沒動，D 也沒變，每個樣本省了 0.089 bit。</p>
+            <p>（逐個符號用 Huffman 只能給整數碼長，這組機率是 1.989 bits；算術編碼才能逼近 H。）問題是，這個量化器是照「每格一樣貴」設計的。碼長不一樣了，邊界也該重畫。</p>
+          </article>
+          <article class="ex-cap" data-cap="cost">
+            <p class="kicker">Stop 03 — Encoder rule</p>
+            <h3>選格子時，把 bit 也算進去</h3>
+            <p>目標換成 <span class="m">J = D + λR</span>，λ 是「1 bit 值多少失真」。編碼器對每個 x 選讓 <span class="m">(x − yᵢ)² + λℓᵢ</span> 最小的 i。上面每一條拋物線是一格的代價；碼長越長的格子，整條拋物線被往上墊高 <span class="m">λℓᵢ</span>（橘色短線）。拋物線的下包絡換手的地方，就是新的邊界。</p>
+            <p>λ 從 0 拉到 0.40，第 3｜4 格的邊界從中點 0.982 被推到 <strong>1.180</strong>：常用的格子變寬。樣本 x = 1.05 在 <strong>λ &gt; 0.138</strong> 之後改選第 3 格，多了 0.145 的平方誤差，換來少送 1.046 bits。</p>
+          </article>
+          <article class="ex-cap" data-cap="iterate">
+            <p class="kicker">Stop 04 — Design loop (Chou–Lookabaugh–Gray)</p>
+            <h3>跟 Lloyd 一樣輪流改，多了碼長這一步</h3>
+            <p>從 17 格、步長 0.5、每格都是 4.09 bits 的固定碼開始，λ = 0.15。每一輪三步：① 重建值移到格子的質心；② 碼長改成 <span class="m">−log₂ pᵢ</span>；③ 用新的拋物線下包絡重畫邊界。每一步都只會讓 J 變小，<strong>J 從 0.634 降到 0.387</strong>，R 從 4.09 降到 1.86 bits。</p>
+            <p>外圍的格子機率小、碼長長，拋物線被墊得太高，整條都在鄰居上面，那一格就消失：<strong>17 格剩 11 格</strong>，畫面裡只剩 7 格，間距約 1.1。格子數不用事先決定，是 λ 決定的。</p>
+          </article>
+          <article class="ex-cap" data-cap="sweep">
+            <p class="kicker">Stop 05 — λ is a slope</p>
+            <h3>λ 就是 D–R 曲線的斜率</h3>
+            <p>右邊把每個 λ 設計出來的 ECSQ 畫在 (R, D) 平面上。最小化 <span class="m">D + λR</span>，等於拿一條斜率 −λ 的直線從下往上推，第一個碰到的點。λ 大（bit 很貴）時只剩 3 格，中間那一格很寬，是<strong>死區</strong>：大部分樣本直接送 0，R 接近 0。</p>
+            <p>λ 變小，格子變細、幾乎等寬，R 上升、D 下降。藍點是 Lloyd-Max 2、4、8 格的固定碼長，空心點是它們加上熵編碼；灰線是 Shannon 的下界 <span class="m">D(R) = 2^(−2R)</span>。</p>
+          </article>
+          <article class="ex-cap" data-cap="result">
+            <p class="kicker">Stop 06 — Same distortion, fewer bits</p>
+            <h3>同一個 D = 0.1175，各要幾個 bit</h3>
+            <p>Lloyd-Max 固定碼 <strong>2.000</strong> → 加上熵編碼 1.911 → ECSQ <strong>1.799</strong> → Shannon 下界 1.545。反過來在同樣 2 bits 下，ECSQ 是 10.51 dB，Lloyd-Max 是 9.30 dB。</p>
+            <p>ECSQ 跟下界一直差約 <strong>0.254 bit（1.53 dB）</strong>，就是 <span class="m">½ log₂(πe/6)</span>。碼率高的時候 ECSQ 就是步長 Δ 的均勻量化器，<span class="m">D ≈ Δ²/12</span>；剩下的差距只有向量量化補得回來。JPEG、H.264 用的「均勻量化（帶死區）+ 熵編碼」就是這個結論。</p>
+          </article>
+        </div>
+        <dl class="ex-facts" data-facts></dl>
+      </aside>
+      <p class="ex-more" aria-hidden="true">繼續往下捲 <span>↓</span></p>
+    </div>
+  </section>
+</div>
+
+<footer class="ec-outro wrap">
+  <p class="kicker">§ Keep these three things</p>
+  <h2>bit 有價錢，格子就該照價錢切</h2>
+  <div class="ec-takeaways">
+    <div><span>01 / RULE</span><h3>編碼規則多一項</h3><p>i(x) = argmin (x − yᵢ)² + λℓᵢ。碼長長的格子被墊高，邊界往它那邊推，常用的格子變寬。</p></div>
+    <div><span>02 / DESIGN</span><h3>三步輪流做</h3><p>質心、碼長 −log₂ pᵢ、下包絡邊界。J 只降不升；格子數由 λ 決定，用不到的格子自己消失。</p></div>
+    <div><span>03 / RESULT</span><h3>均勻量化 + 熵編碼</h3><p>高碼率時 ECSQ ≈ 均勻量化器，離 Shannon 下界 0.254 bit（1.53 dB）；低碼率時中間是一塊死區。</p></div>
+  </div>
+  <details class="ec-calc">
+    <summary>核對本頁的數字</summary>
+    <div class="ec-table-scroll"><table>
+      <thead><tr><th>項目</th><th>怎麼算</th><th>值</th></tr></thead>
+      <tbody>
+        <tr><td>Lloyd-Max 4 格</td><td>中點邊界 ↔ 質心，迭代 1500 次</td><td>y = ±0.453, ±1.510；D = 0.1175</td></tr>
+        <tr><td>熵編碼後</td><td>H = −Σ p log₂ p，p = 0.163 / 0.337</td><td>1.911 bits（Huffman 1.989）</td></tr>
+        <tr><td>邊界位移</td><td>b = (yᵢ + yᵢ₊₁)/2 + λ(ℓᵢ₊₁ − ℓᵢ) / 2(yᵢ₊₁ − yᵢ)</td><td>λ = 0.40：0.982 → 1.180</td></tr>
+        <tr><td>x = 1.05 換手</td><td>(x − 1.510)² + 2.616λ = (x − 0.453)² + 1.570λ</td><td>λ = 0.138</td></tr>
+        <tr><td>設計迭代</td><td>17 格、步長 0.5、λ = 0.15，40 輪</td><td>J 0.634 → 0.387，11 格</td></tr>
+        <tr><td>ECSQ @ D = 0.1175</td><td>二分搜尋 λ（從 61 格、步長 0.2 開始，220 輪）</td><td>λ = 0.163，R = 1.799 bits</td></tr>
+        <tr><td>Shannon 下界</td><td>R(D) = ½ log₂(σ²/D)</td><td>1.545 bits</td></tr>
+        <tr><td>高碼率差距</td><td>½ log₂(πe/6)</td><td>0.254 bit = 1.53 dB</td></tr>
+      </tbody>
+    </table></div>
+    <p>格子的機率、質心和失真都用高斯的閉式積分算（Φ 用 Abramowitz–Stegun 7.1.26 近似，誤差 1.5 × 10⁻⁷）。碼長用理想值 −log₂ p，相當於算術編碼的極限；實際的 Huffman 碼會再多一點。動畫裡的曲線、方塊和讀數都由同一組函式即時計算。</p>
+  </details>
+  <div class="ec-sources">
+    <p class="kicker">§ Sources</p>
+    <ul>
+      <li>P. A. Chou, T. Lookabaugh, R. M. Gray, “Entropy-constrained vector quantization”, <em>IEEE Trans. ASSP</em> 37(1), 1989：本頁的設計迭代（純量是它的一維特例）。</li>
+      <li>N. Farvardin, J. W. Modestino, “Optimum quantizer performance for a class of non-Gaussian memoryless sources”, <em>IEEE Trans. IT</em> 30(3), 1984：熵約束純量量化器的設計與性能。</li>
+      <li>H. Gish, J. N. Pierce, “Asymptotically efficient quantizing”, <em>IEEE Trans. IT</em> 14(5), 1968：高碼率時均勻量化器最好，離下界 πe/6。</li>
+    </ul>
+    <p>回到 <a href="<%- url_for('/notes/') %>">所有筆記</a>。</p>
+  </div>
+</footer>

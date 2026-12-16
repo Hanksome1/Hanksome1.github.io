@@ -1,0 +1,100 @@
+.is-async-fifo .statusbar { display: none; }
+.af-hero { padding-top: clamp(40px, 7vw, 88px); padding-bottom: 36px; }
+.af-hero h1 { margin: 18px 0 0; font-size: clamp(32px, 5.3vw, 66px); line-height: 1.12; font-weight: 600; letter-spacing: -.035em; }
+.af-hero h1 em { color: var(--accent); font-family: var(--font-serif); font-weight: 400; }
+.af-lede { max-width: 42em; margin: 22px 0 0; color: var(--ink-2); font-size: clamp(16px, 1.5vw, 19px); line-height: 1.8; }
+.af-meta { display: grid; grid-template-columns: repeat(3, 1fr); margin: 28px 0 0; border-block: 1px solid var(--line-2); }
+.af-meta > div { min-width: 0; padding: 12px 16px 14px 0; }
+.af-meta > div + div { border-left: 1px solid var(--line); padding-left: 16px; }
+.af-meta dt, .af-hint, .af-takeaways span { color: var(--ink-3); font: 500 11px var(--font-mono); letter-spacing: .05em; }
+.af-meta dt { text-transform: uppercase; }
+.af-meta dd { margin: 6px 0 0; font-size: 14px; }
+.af-hint { margin-top: 20px; line-height: 1.8; }
+.af .ex-stops { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.af .ex-status { font-size: 10px; }
+.af .ex-play { font-size: 11px; }
+.af .ex-cap code { overflow-wrap: anywhere; }
+
+/* ---------- world: write domain = --accent, read domain = --neg ---------- */
+.af-world text { fill: var(--ink-2); font: 500 17px var(--font-mono); font-variant-numeric: tabular-nums; }
+.af-world .mid { text-anchor: middle; }
+.af-world .end { text-anchor: end; }
+.af-world .t-b { fill: var(--ink); font-weight: 600; font-size: 18px; }
+.af-world .t-s { fill: var(--ink-3); font-size: 15px; }
+.af-world .t-xs { fill: var(--ink-3); font-size: 13px; }
+.af-world .t-big { fill: var(--ink); font-size: 24px; font-weight: 600; }
+.af-world .t-w { fill: var(--accent); }
+.af-world .t-r { fill: var(--neg); }
+.af-world .t-bad { fill: var(--accent); }
+.af-world .t-dom { font-size: 14px; font-weight: 600; letter-spacing: .06em; }
+.af-world .t-cell { fill: var(--ink); font-weight: 600; }
+.af-world .t-ff { fill: var(--ink); font-size: 19px; font-weight: 600; letter-spacing: .08em; }
+.af-world path, .af-world rect, .af-world line, .af-world circle { vector-effect: non-scaling-stroke; }
+
+.af-world .dom-w { fill: color-mix(in srgb, var(--accent) 5%, transparent); }
+.af-world .dom-r { fill: color-mix(in srgb, var(--neg) 5%, transparent); }
+.af-world .cdc { stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 5 5; }
+.af-world .box { fill: var(--surface); stroke: var(--line-2); stroke-width: 1; }
+.af-world .is-focus > .box { stroke: var(--ink-2); stroke-width: 1.5; }
+
+.af-world .bit rect { fill: var(--bg); stroke: var(--line-2); stroke-width: 1; }
+.af-world .bit text { fill: var(--ink); font-weight: 600; text-anchor: middle; }
+.af-world .bit.w.is-hot rect { fill: color-mix(in srgb, var(--accent) 16%, var(--surface)); stroke: var(--accent); }
+.af-world .bit.r.is-hot rect { fill: color-mix(in srgb, var(--neg) 16%, var(--surface)); stroke: var(--neg); }
+
+.af-world .lamp rect { fill: var(--bg); stroke: var(--line-2); stroke-width: 1; }
+.af-world .lamp text { fill: var(--ink-3); font-size: 14px; font-weight: 600; letter-spacing: .08em; }
+.af-world .lamp.is-on rect { fill: var(--ink); stroke: var(--ink); }
+.af-world .lamp.is-on text { fill: var(--bg); }
+
+.af-world .cell rect { fill: var(--bg); stroke: var(--line-2); stroke-width: 1; }
+.af-world .cell.is-valid rect { fill: color-mix(in srgb, var(--accent) 18%, var(--surface)); stroke: var(--accent); }
+.af-world .cell.is-read .t-cell { fill: var(--ink-3); font-weight: 400; text-decoration: line-through; }
+.af-world .ptr.w path { fill: var(--accent); }
+.af-world .ptr.r path { fill: var(--neg); }
+
+.af-world .wire { fill: none; stroke: var(--ink-3); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.af-world .wire.w { stroke: var(--accent); }
+.af-world .wire.r { stroke: var(--neg); }
+.af-world .ff.w .box { stroke: var(--accent); }
+.af-world .ff.r .box { stroke: var(--neg); }
+.af-world .ff.w.is-hot .box { fill: color-mix(in srgb, var(--accent) 16%, var(--surface)); }
+.af-world .ff.r.is-hot .box { fill: color-mix(in srgb, var(--neg) 16%, var(--surface)); }
+.af-world .ff.is-meta .box { fill: color-mix(in srgb, var(--ink) 10%, var(--surface)); stroke: var(--ink); stroke-dasharray: 3 3; }
+.af-world .ff.is-meta .t-ff { fill: var(--ink-3); }
+
+.af-world .clk { fill: none; stroke-width: 1.6; stroke-linejoin: round; }
+.af-world .clk.w { stroke: var(--accent); }
+.af-world .clk.r { stroke: var(--neg); }
+.af-world .mark.w { fill: var(--accent); }
+.af-world .mark.r { fill: var(--neg); }
+.af-world .mark.is-meta { fill: var(--bg); stroke: var(--ink); stroke-width: 1.5; }
+.af-world .cursor { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 2 3; }
+
+.af-world .lane { fill: none; stroke-width: 2; stroke-linejoin: round; }
+.af-world .lane.w { stroke: var(--accent); }
+.af-world .lane.r { stroke: var(--neg); }
+.af-world .lane.flat { stroke: var(--ink-3); }
+.af-world .probe { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 4 3; }
+
+/* ---------- outro ---------- */
+.af-outro { padding-top: 52px; padding-bottom: 64px; }
+.af-outro h2 { margin: 12px 0 26px; font-size: clamp(26px, 3vw, 36px); font-weight: 600; letter-spacing: -.025em; }
+.af-takeaways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.af-takeaways > div { padding-top: 14px; border-top: 2px solid var(--accent); }
+.af-takeaways h3 { font-size: 18px; font-weight: 600; margin: 12px 0 8px; }
+.af-takeaways p, .af-calculation p, .af-sources { color: var(--ink-2); font-size: 14px; line-height: 1.8; }
+.af-takeaways code { overflow-wrap: anywhere; }
+.af-calculation { margin-top: 32px; padding: 16px 0; border-block: 1px solid var(--line-2); }
+.af-calculation summary { cursor: pointer; font-size: 15px; font-weight: 500; }
+.af-calculation pre { overflow-x: auto; font-size: 13px; }
+.af-table-scroll { overflow-x: auto; }
+.af-calculation table { border-collapse: collapse; margin-top: 18px; width: 100%; font: 500 13px/1.8 var(--font-mono); }
+.af-calculation th, .af-calculation td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.af-calculation th { color: var(--ink-3); }
+.af-sources { margin-top: 32px; }
+.af-sources a { text-decoration-color: var(--accent); text-underline-offset: 3px; }
+@media (max-width: 700px) {
+  .af-meta, .af-takeaways { grid-template-columns: 1fr; }
+  .af-meta > div + div { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); }
+}

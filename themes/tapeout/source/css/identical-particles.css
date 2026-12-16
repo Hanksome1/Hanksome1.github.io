@@ -1,0 +1,23 @@
+.is-identical-particles .statusbar { display: none; }
+
+/* this page's own figure styles (the shared vocabulary is in mathwalk.css).
+   Colour rule for this page: blue (--c2) = bosons, the + sign; orange (--accent) = fermions, the − sign. */
+.mw .fig .heat-z { fill: var(--ink); }
+.mw .fig .heat-a { fill: var(--accent); }
+.mw .fig .heat-b { fill: var(--c2); }
+.mw .fig .frame { fill: none; stroke: var(--line-2); stroke-width: 1; }
+.mw .fig .vec { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; }
+.mw .fig .vec.thin { stroke-width: 1.4; stroke: var(--ink-2); }
+.mw .fig .vec.ghost { stroke: var(--ink-3); stroke-width: 2; stroke-dasharray: 5 4; }
+.mw .fig .vec-a { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
+.mw .fig .vec-b { fill: none; stroke: var(--c2); stroke-width: 3; stroke-linecap: round; }
+.mw .fig .zero { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
+.mw .fig .cell { fill: color-mix(in srgb, var(--ink) 4%, transparent); stroke: var(--line-2); stroke-width: 1; }
+.mw .fig .tri-a { fill: color-mix(in srgb, var(--accent) 30%, transparent); stroke: none; }
+.mw .fig .tri-b { fill: color-mix(in srgb, var(--c2) 26%, transparent); stroke: none; }
+.mw .fig .sub { font-size: 0.68em; }
+.mw .fig .head { fill: var(--ink); stroke: none; }
+.mw .fig .head.thin { fill: var(--ink-2); }
+.mw .fig .head.ghost { fill: var(--ink-3); }
+.mw .fig .head-a { fill: var(--accent); stroke: none; }
+.mw .fig .head-b { fill: var(--c2); stroke: none; }

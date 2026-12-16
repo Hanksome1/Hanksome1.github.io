@@ -1,0 +1,24 @@
+{
+  "lang": "zh",
+  "flowTitle": "Fig · 整條路線",
+  "files": {
+    "search.py": { "role": "二分搜尋，再插入" }
+  },
+  "chapters": [
+    { "id": "map", "n": "00", "name": "概觀" },
+    { "id": "bisect", "n": "01", "name": "bisect_left", "region": "search.py:1-10", "sum": "找第一個 ≥ x 的位置", "val": "x = 20 → index 4" },
+    { "id": "insort", "n": "02", "name": "insort", "region": "search.py:13-17", "sum": "在那個位置插進去", "val": "[… 15, 20, 21 …]" },
+    { "id": "end", "n": "03", "name": "回顧" }
+  ],
+  "steps": [
+    { "id": "overview", "ch": "map", "focus": "*", "fig": "flow" },
+    { "id": "bisect", "ch": "bisect", "focus": "search.py:1-10",
+      "marks": [[1, "search.py:3"], [2, "search.py:4-9"], [3, "search.py:10"]] },
+    { "id": "loop", "ch": "bisect", "focus": "search.py:3-10", "fig": "arr", "watch": "vars", "h": 2.2,
+      "scrub": { "trace": "search" },
+      "marks": [[1, "search.py:5", "(lo + hi) // 2"], [2, "search.py:6", "a[mid] < x"]] },
+    { "id": "insort", "ch": "insort", "focus": "search.py:13-17", "fig": "arr", "figMode": "insert", "figEvent": 15,
+      "marks": [[1, "search.py:15", "bisect_left(a, x)"], [2, "search.py:16", "a.insert(i, x)"]] },
+    { "id": "end", "ch": "end", "focus": "*", "fig": "flow", "figMode": "end" }
+  ]
+}

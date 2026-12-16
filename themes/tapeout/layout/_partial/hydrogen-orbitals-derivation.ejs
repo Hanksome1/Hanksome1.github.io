@@ -1,0 +1,185 @@
+<header class="mw-hero wrap mw-up">
+  <p class="kicker">§ Walkthrough — 量子力學 / 氫原子 3</p>
+  <h1>電子在哪裡：<br>密度、殼層與<em>n²a₀</em></h1>
+  <p class="mw-lede">基態的波函數 $\psi_{100} \propto e^{-r/a_0}$，密度 $|\psi|^2$ 在原子核正上方最大。可是大家都說氫原子的半徑是 $a_0$。要看到半徑，該畫什麼？這一頁先分清「電子在哪裡最可能」和「電子在什麼距離最可能」，再證明 $\ell = n - 1$ 的態最可能在 $r^* = n^2a_0$，跟 Bohr 的圓軌道一樣；其他 $\ell$ 用 Shankar 的 $\langle r\rangle$ 公式。最後像數盒子裡的節點一樣數原子的節點。這一頁對應第 15 週講義的第三個主題 “Where is the electron?”，以及 Shankar §13.1 後半。右邊一次只放一個式子，上面小字是它從哪一式來；講到哪一項，那一項就變色或推近，底下標出它的意思和代入的數字。</p>
+  <dl class="mw-meta">
+    <div><dt>出處</dt><dd>Shankar, <i>Principles of QM</i>, §13.1，式 13.1.24–13.1.31</dd></div>
+    <div><dt>代入</dt><dd>$1s$、$2p$、$2s$</dd></div>
+    <div><dt>單位</dt><dd>長度 $a_0 = \hbar^2/me^2 = 0.529$ Å</dd></div>
+  </dl>
+  <p class="mw-hint">往下捲 ↓<button class="hero-play" type="button" data-play-hero hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg>自動播放</button></p>
+</header>
+
+<div class="mw" data-mw>
+  <div class="mw-text">
+    <nav class="rail" aria-label="播放與章節">
+      <div class="rail-row">
+        <div class="player" data-player data-l-idle="自動播放" data-l-run="暫停" data-l-done="重播">
+          <button class="pl-btn" type="button" data-play><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg><span data-play-label>自動播放</span></button>
+          <span class="pl-spd" role="group" aria-label="播放速度"><button type="button" data-spd="0.5">0.5×</button><button type="button" data-spd="1">1×</button><button type="button" data-spd="1.5">1.5×</button><button type="button" data-spd="2">2×</button></span>
+        </div>
+        <span class="rail-c" data-hud-c></span>
+      </div>
+      <ol class="chaps" data-chaps></ol>
+    </nav>
+
+    <div class="mw-src" hidden>
+      <span data-note="n-max">在 $r = 0$ 最大</span>
+      <span data-note="n-r2">半徑 $r$ 的球殼面積 $4\pi r^2$</span>
+      <span data-note="n-U">上一頁為了方便引入的 $U = rR$</span>
+      <span data-note="n-W">$W = \tfrac12 e^2/n^2a_0$</span>
+      <span data-note="n-lb">$1s$：$a_0$；$2p$、$2s$：$2a_0$</span>
+      <span data-note="n-k0">$k = 0$：多項式是常數</span>
+      <span data-note="n-d">$2n/r = 2/na_0$</span>
+      <span data-note="n-avg">$1s$：$1.5$；$2p$：$5$；$2s$：$6$</span>
+      <span data-note="n-in">$1s$：$0.323$</span>
+      <span data-note="n-2s">在 $r = 2a_0$ 是 0：一個球面節點</span>
+      <span data-note="n-2p">在 $\theta = \pi/2$ 是 0：一個平面節點</span>
+      <span data-note="s-vol">換到球座標</span>
+      <span data-note="s-Pr">對所有方向加起來</span>
+      <span data-note="s-lb">代入 $E_n$，用 $a_0 = \hbar^2/me^2$</span>
+      <span data-note="s-psi">取 $\ell = n - 1$：最像 Bohr 的圓</span>
+      <span data-note="s-P">距離 $r$ 的機率 $|R|^2r^2$</span>
+      <span data-note="s-rs">在峰頂導數是 0</span>
+      <span data-note="s-avg">$\ell \ne n - 1$：峰不只一個，改用平均</span>
+      <span data-note="s-in">把 $P(r)$ 從 0 積到 $a_0$</span>
+      <span data-note="s-wf">Shankar 式 13.1.27</span>
+      <span data-note="s-cnt">$k$ 個球面加 $\ell$ 個角向的面</span>
+    </div>
+
+    <section class="step" data-step="overview"><div class="step-in">
+      <p class="kicker">00 · 概觀</p>
+      <h2>一整面黑板</h2>
+      <p>右邊是整段推導，9 行。先分清密度和距離：在距離 $r$ 的機率是 $|U|^2$ <i class="mr ch" data-ch="dist">01</i>。代入能量，衰減長度是 $n a_0$ <i class="mr ch" data-ch="lb">02</i>。$\ell = n - 1$ 的態最可能在 $n^2a_0$ <i class="mr ch" data-ch="bohr">03</i>，其他態看平均距離和落在 $a_0$ 以內的機率 <i class="mr ch" data-ch="avg">04</i>。最後數節點：$n - 1$ 個 <i class="mr ch" data-ch="nodes">05</i>。</p>
+      <p>三個例子：A 是基態 $1s$，B 是 $2p$（$n = 2$、$\ell = 1$），C 是 $2s$（$n = 2$、$\ell = 0$）。最後代進黑板 <i class="mr ch" data-ch="run">06</i>：C 在第 5 行出事，$r^* = n^2a_0 = 4$ 只對 $\ell = n - 1$ 成立，$2s$ 真正的峰在 $5.24\,a_0$。</p>
+      <div data-board>$$\begin{aligned}
+\T{r1}{P(\mathbf{r})\,d^3r} &\T{r1}{{} = P(\mathbf{r})\,r^2\,dr\,d\Omega} \\
+\T{r2}{P(r)\,dr} &\T{r2}{{} = |R|^2r^2\,dr = |U|^2\,dr} \\[8pt]
+\T{r3}{\lambda_B} &\T{r3}{{} = n\,a_0} \\[8pt]
+\T{r4}{|R|^2r^2} &\T{r4}{{} \propto r^{2n}e^{-2r/na_0} \quad (\ell = n-1)} \\
+\T{r5}{r^*} &\T{r5}{{} = n^2a_0} \\[8pt]
+\T{r6}{\langle r\rangle} &\T{r6}{{} = \tfrac{a_0}{2}\big[3n^2 - \ell(\ell+1)\big]} \\
+\T{r7}{P(r \lt a_0)} &\T{r7}{{} = \textstyle\int_0^{a_0}|U|^2\,dr} \\[8pt]
+\T{r8}{k} &\T{r8}{{} = n - \ell - 1} \\
+\T{r9}{k + \ell} &\T{r9}{{} = n - 1}
+\end{aligned}$$</div>
+    </div></section>
+
+    <section class="step" data-step="puzzle"><div class="step-in">
+      <p class="kicker">01 · 密度與距離</p>
+      <h2>先來一個謎題</h2>
+      <p>基態的密度 $|\psi_{100}|^2$ 在 $r = 0$ 最大，就在原子核正上方。可是大家都說氫原子的半徑是 $a_0$。問題出在問法上：「電子在哪裡最可能？」和「電子在什麼距離最可能？」是兩個不同的問題。</p>
+      <p>每單位體積，$|\psi_{100}|^2$ 在原子核上是 $1/\pi a_0^3$，到 $r = a_0$ 掉成 $e^{-2} = 0.135$ 倍。拿一個固定大小的小盒子去找電子，放在原子核上最容易找到。</p>
+      <div data-eq="puz">$$|\psi_{100}|^2 = \frac{1}{\pi a_0^3}\,\T{e}{e^{-2r/a_0}}$$</div>
+    </div></section>
+
+    <section class="step" data-step="vol"><div class="step-in">
+      <p class="kicker">01 · 密度與距離</p>
+      <h2>多出來的 $r^2$ 是空間</h2>
+      <p>距離 $r$ 的點組成一個面積 $4\pi r^2$ 的球面。靠近原子核，密度高但幾乎沒有空間；離得遠，空間很多但密度已經衰減。把球座標的體積元寫出來，多出來的 $r^2$ 就是空間。</p>
+      <p>往下捲，把球殼從 $r = 0$ 推到 $4a_0$，看三個數：密度只會下降，面積只會上升，兩者的乘積有一個峰，基態的峰就在 $r = a_0$：密度 $0.541$、$r^2 = 1$、乘積 $0.541$。</p>
+      <div data-eq="vol">$$P(\mathbf{r})\,d^3r = P(\mathbf{r})\,\T{r2}{r^2}\,dr\,d\Omega$$</div>
+    </div></section>
+
+    <section class="step" data-step="Pr"><div class="step-in">
+      <p class="kicker">01 · 密度與距離</p>
+      <h2>距離的機率是 $|U|^2$</h2>
+      <p>把所有方向加起來（$Y_\ell^m$ 已經歸一化），電子落在 $r$ 和 $r + dr$ 之間的機率就是 $|R|^2r^2\,dr$。該畫的是 $|R|^2r^2$，而為了方便引入的 $U = rR$，原來才是最自然的那個函數。</p>
+      <p>基態 $R_{10} = 2e^{-r/a_0}$：$P(r) = 4r^2e^{-2r}$，總面積 1，峰在 $r = 1$。</p>
+      <div data-eq="Pr">$$P(r)\,dr = |R(r)|^2\,r^2\,dr = \T{U}{|U(r)|^2}\,dr$$</div>
+    </div></section>
+
+    <section class="step" data-step="lb"><div class="step-in">
+      <p class="kicker">02 · 衰減長度</p>
+      <h2>$\lambda_B = n\,a_0$</h2>
+      <p>我們想證明電子最可能的距離是 $r^* = n^2a_0$，跟 Bohr 模型一樣。先算衰減長度：把 $W = \tfrac12\,e^2/n^2a_0$ 代進 $\lambda_B$，再用 $a_0 = \hbar^2/me^2$，根號裡正好是 $n^2a_0^2$。</p>
+      <p>$1s$ 的尾巴以 $a_0$ 衰減，$2p$ 和 $2s$ 都以 $2a_0$：能量一樣，尾巴就一樣長。</p>
+      <div data-eq="lb">$$\lambda_B = \sqrt{\frac{\hbar^2}{2mW}} = \sqrt{n^2a_0\cdot\frac{\hbar^2}{me^2}} = \sqrt{n^2a_0^2} = \T{r}{n\,a_0}$$</div>
+    </div></section>
+
+    <section class="step" data-step="psi"><div class="step-in">
+      <p class="kicker">03 · 最可能的距離</p>
+      <h2>最像圓軌道的態</h2>
+      <p>取最接近 Bohr 圓軌道的態：角動量最大，$\ell = n - 1$。這時 $k = 0$，多項式是常數，波函數只剩兩端的極限乘在一起（Shankar 式 13.1.28）。</p>
+      <p>$1s$ 是 $e^{-r}$，$2p$ 是 $r\,e^{-r/2}$：都是這一型。$2s$ 不是，它的 $\ell = 0 \ne n - 1$。</p>
+      <div data-eq="psi">$$\psi_{n,n-1,m} \sim \T{t}{e^{-r/na_0}}\;\T{p}{r^{n-1}}\;Y_{n-1}^m(\theta, \phi)$$</div>
+    </div></section>
+
+    <section class="step" data-step="P"><div class="step-in">
+      <p class="kicker">03 · 最可能的距離</p>
+      <h2>對 $r$ 微分</h2>
+      <p>距離 $r$ 的機率是 $|R|^2r^2 = r^{2n-2}e^{-2r/na_0}\cdot r^2 = r^{2n}e^{-2r/na_0}$（式 13.1.29）。在峰頂導數是 0：括號裡兩項相等，一項從冪次來、往外推，一項從指數來、往內拉。</p>
+      <p>$2p$：$r^4e^{-r}$，括號是 $4/r - 1$，在 $r = 4$ 是 0。</p>
+      <div data-eq="P">$$\frac{d}{dr}\big(r^{2n}e^{-2r/na_0}\big) = \T{b}{\Big(\frac{2n}{r} - \frac{2}{na_0}\Big)}\,r^{2n}e^{-2r/na_0} = 0$$</div>
+    </div></section>
+
+    <section class="step" data-step="rs"><div class="step-in">
+      <p class="kicker">03 · 最可能的距離</p>
+      <h2>$r^* = n^2a_0$：Bohr 的半徑</h2>
+      <p>Bohr 把電子放在半徑剛好是這個值的圓上。量子力學保留了他的數字，把圓換成一團雲（式 13.1.30）。往下捲，$n$ 從 1 走到 4：峰在 1、4、9、16，雲也越來越寬。</p>
+      <p>$n^2$ 長得很快。$n = 100$ 時原子半徑是 $10^4\,a_0 \approx 0.5$ μm，跟一隻細菌一樣大。這種 Rydberg 原子實驗室每天都在做，電波天文學家也從稀薄的星際氣體裡看到 $n$ 好幾百的譜線；它們很脆弱，碰撞一次就游離，所以只在很稀薄或很冷的地方活得下來。有些量子電腦就用它們當量子位元。</p>
+      <div data-eq="rs">$$\T{r}{r^* = n^2a_0}$$</div>
+    </div></section>
+
+    <section class="step" data-step="avg"><div class="step-in">
+      <p class="kicker">04 · 平均與機率</p>
+      <h2>其他 $\ell$：用平均距離</h2>
+      <p>$\ell \ne n - 1$ 時徑向函數有 $n - \ell - 1$ 個零點，$P(r)$ 有好幾個峰，「最可能的距離」不再好用。Shankar 改用平均距離 $\langle r\rangle$，用 Laguerre 多項式的性質可以算出式 13.1.31。它也是 $\sim n^2a_0$，$\ell$ 只修正一點點。</p>
+      <p>往下捲，依序看 A、B、C。$1s$ 的 $\langle r\rangle = 1.5$，比峰的 1 遠，因為尾巴拖得長；$2p$ 是 5；$2s$ 是 6，比 $2p$ 遠：$\ell$ 小的態伸得比較遠，也比較常回到原子核附近。</p>
+      <div data-eq="avg">$$\langle r\rangle = \frac{a_0}{2}\,\big[\T{n}{3n^2} - \T{l}{\ell(\ell+1)}\big]$$</div>
+    </div></section>
+
+    <section class="step" data-step="in"><div class="step-in">
+      <p class="kicker">04 · 平均與機率</p>
+      <h2>落在 $a_0$ 以內的機率</h2>
+      <p>講義的軌域瀏覽器還量一個數：電子落在 $r \lt a_0$ 以內的機率，就是 $P(r)$ 從 0 到 $a_0$ 的面積，圖上的灰底。</p>
+      <p>$1s$ 是 $0.323$。$2p$ 只有 $0.0037$：離心牆把它推離中心，$U \sim r^2$。$2s$ 是 $0.0343$，靠著內側那個小峰，是 $2p$ 的 9 倍。這一點最後一頁的週期表會用到：$s$ 電子比較常鑽進內層。</p>
+      <div data-eq="in">$$P(r \lt a_0) = \int_0^{a_0}\T{U}{|U(r)|^2}\,dr$$</div>
+    </div></section>
+
+    <section class="step" data-step="wf"><div class="step-in">
+      <p class="kicker">05 · 節點</p>
+      <h2>$n = 2$ 的波函數</h2>
+      <p>在盒子裡，每高一階多一個節點；節點越多、彎得越多，動能越大。原子是一個軟牆的三維盒子，能階應該也可以用節點來數。看 Shankar 式 13.1.27 的兩個 $n = 2$ 態：$2s$ 在 $r = 2a_0$ 的球面上是 0，那是徑向函數的零點，就是上一頁的 $k = 1$；$2p_z$ 在 $\cos\theta = 0$，也就是穿過原子核的平面上是 0。</p>
+      <p>圖是 $x$-$z$ 平面的切面，寬 $20\,a_0$：橘色是波函數為正，藍色為負，中間的白色就是節點。$1s$ 沒有節點；$2s$、$2p_z$、$2p_x$ 各一個。$2p_x$、$2p_y$、$2p_z$ 是同一個形狀指向三個方向，是 $m = -1, 0, 1$ 的組合。</p>
+      <div data-eq="wf">$$\psi_{200} \propto \T{a}{\Big(2 - \frac{r}{a_0}\Big)}\,e^{-r/2a_0}, \qquad \psi_{210} \propto \frac{r}{a_0}\,e^{-r/2a_0}\,\T{b}{\cos\theta}$$</div>
+    </div></section>
+
+    <section class="step" data-step="cnt"><div class="step-in">
+      <p class="kicker">05 · 節點</p>
+      <h2>節點數 $= n - 1$</h2>
+      <p>一般來說，徑向函數給 $k$ 個球面，角向的 $Y_\ell^m$ 再給 $\ell$ 個面。從 $n = k + \ell + 1$，節點總數就是 $n - 1$：主量子數只是在數節點，跟盒子一樣。能量隨節點數上升。氫還多一個好處：節點是球面還是平面，花的能量一樣，所以 $2s$ 和 $2p$ 同能量。</p>
+      <p>記住這一點，它對週期表上其他所有原子都不成立。鋰的 $2s$ 電子比 $2p$ 低，雖然兩者都只有一個節點：$2s$ 電子有一部分時間鑽進 $1s$ 殼層裡面，看到更多核電荷；$2p$ 被離心牆擋在外面。節點數只在純粹的 $1/r$ 下決定一切。</p>
+      <div data-eq="cnt">$$\text{節點數} = \T{k}{k} + \T{l}{\ell} = n - 1$$</div>
+    </div></section>
+
+    <section class="step" data-step="run"><div class="step-in">
+      <p class="kicker">06 · 代入三個例子</p>
+      <h2>把 A、B、C 代進黑板</h2>
+      <p>回到黑板，一欄一個態，填第 3 到 9 行：衰減長度、最可能的距離、平均距離、$a_0$ 以內的機率和節點。</p>
+      <p>A 和 B 都是 $\ell = n - 1$，峰剛好在 $n^2a_0$：1 和 4。C 在第 5 行出事：$2s$ 不是 $\ell = n - 1$，$n^2a_0 = 4$ 不是它的峰；$P(r) \propto r^2(2 - r)^2e^{-r}$ 的峰在 $r^2 - 6r + 4 = 0$ 的根，$3 \pm \sqrt5$，外面那個 $5.24$ 比較高。</p>
+    </div></section>
+
+    <section class="step" data-step="end"><div class="step-in">
+      <p class="kicker">07 · 回顧</p>
+      <h2>整面黑板，填上三個例子</h2>
+      <p>「電子在哪裡」要先問清楚：每單位體積，原子核上最多；在什麼距離，要乘上球殼的 $r^2$，該畫的是 $|U|^2$。$\ell = n - 1$ 的態把 Bohr 的 $n^2a_0$ 原封不動地還給我們，其他態用 $\langle r\rangle$；節點數就是 $n - 1$。橘色的 C 提醒我們，$n^2a_0$ 是一個態的峰，不是每個態的峰。下一頁問：原子為什麼不縮成一點，又怎麼發光？</p>
+    </div></section>
+  </div>
+
+  <div class="mw-stage" data-stage role="img" aria-label="推導舞台：一次一個式子，開頭和結尾是整面黑板">
+    <div class="mw-board-host" data-board-host></div><div class="mw-eqs" data-eqs></div>
+    <svg class="mw-ov" data-ov aria-hidden="true"></svg><div class="mw-notes" data-notes aria-hidden="true"></div>
+    <div class="mw-figwrap" data-figwrap aria-hidden="true"><p class="mw-fig-title" data-fig-title></p><div class="mw-figs" data-figs></div></div>
+  </div>
+</div>
+
+<footer class="mw-outro wrap mw-up">
+  <p class="kicker">Sources</p>
+  <ul class="mw-sources">
+    <li>R. Shankar, <i>Principles of Quantum Mechanics</i>, 2nd ed., §13.1：式 13.1.24（Bohr 半徑）、13.1.26–13.1.27（遠處的 $R_{n\ell}$ 與前幾個歸一化的波函數）、13.1.28–13.1.30（$\ell = n - 1$ 的態與 $r^* = n^2a_0$）、13.1.31（$\langle r\rangle$）。</li>
+    <li>課堂講義 <i>The Hydrogen Atom</i>（Quantum Mechanics I, Week 15）第 3 個主題 “Where is the electron?”：密度與距離的謎題、$r^* = n^2a_0$、Rydberg 原子、節點與 $2p_x$、$2p_y$、$2p_z$，以及軌域瀏覽器與鋰的討論。</li>
+    <li>相關推導：上一頁<a href="/lab/hydrogen-levels-derivation/">氫原子 2：調出能階</a>；下一頁<a href="/lab/hydrogen-virial-spectra-derivation/">氫原子 4：virial 定理與光譜</a>。</li>
+    <li>圖上和黑板上的數字都由頁面上的程式算出來：長度以 $a_0$ 為單位，$R_{10}$、$R_{20}$、$R_{21}$ 和 $\ell = n - 1$ 的徑向函數用閉合式，積分用中點法。</li>
+  </ul>
+</footer>

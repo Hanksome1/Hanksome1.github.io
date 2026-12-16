@@ -1,0 +1,207 @@
+<header class="mw-hero wrap mw-up">
+  <p class="kicker">§ Walkthrough — 量子力學 / 氫原子 4</p>
+  <h1>原子為什麼不塌，<br>又為什麼是<em>這些顏色</em></h1>
+  <p class="mw-lede">原子核吸引電子，那原子為什麼不縮成一點？把基態壓扁看看：位能下降，動能卻漲得更快，原子早就選好了自己的大小，這就是 virial 定理。接著用兩個好記的數字 $\hbar c \approx 2000$ eV·Å 和 $\alpha = 1/137$ 估出 $a_0$ 和 $R_y$（Shankar §13.3），算氫燈發出的顏色，最後看質子不是無限重時，譜線怎麼偏一點點。這一頁對應第 15 週講義的第四個主題 “Virial and spectra”。右邊一次只放一個式子，上面小字是它從哪一式來；講到哪一項，那一項就變色或推近，底下標出它的意思和代入的數字。</p>
+  <dl class="mw-meta">
+    <div><dt>出處</dt><dd>Shankar, <i>Principles of QM</i>, §13.1（式 13.1.32–13.1.37、習題 13.1.5）、§13.3</dd></div>
+    <div><dt>代入</dt><dd>氫的 $2 \to 1$、$3 \to 2$，氘的 $3 \to 2$</dd></div>
+    <div><dt>單位</dt><dd>壓縮和 virial 用 $R_y$；光譜用 eV 和 nm</dd></div>
+  </dl>
+  <p class="mw-hint">往下捲 ↓<button class="hero-play" type="button" data-play-hero hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg>自動播放</button></p>
+</header>
+
+<div class="mw" data-mw>
+  <div class="mw-text">
+    <nav class="rail" aria-label="播放與章節">
+      <div class="rail-row">
+        <div class="player" data-player data-l-idle="自動播放" data-l-run="暫停" data-l-done="重播">
+          <button class="pl-btn" type="button" data-play><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"/></svg><span data-play-label>自動播放</span></button>
+          <span class="pl-spd" role="group" aria-label="播放速度"><button type="button" data-spd="0.5">0.5×</button><button type="button" data-spd="1">1×</button><button type="button" data-spd="1.5">1.5×</button><button type="button" data-spd="2">2×</button></span>
+        </div>
+        <span class="rail-c" data-hud-c></span>
+      </div>
+      <ol class="chaps" data-chaps></ol>
+    </nav>
+
+    <div class="mw-src" hidden>
+      <span data-note="n-T">每個微分多一個 $s$：$s^2$</span>
+      <span data-note="n-V">$1/r$：只多一個 $s$</span>
+      <span data-note="n-min">$s = 1$：$2 - 2 = 0$</span>
+      <span data-note="n-a">$V \propto r^\alpha$：$s^{-\alpha}$</span>
+      <span data-note="n-ehr">定態：任何算符的平均都不動</span>
+      <span data-note="n-rv">$r^\alpha$：$\mathbf{R}\cdot\nabla V = \alpha V$</span>
+      <span data-note="n-osc">諧振子 $\alpha = 2$：$\langle T\rangle = \langle V\rangle$</span>
+      <span data-note="n-E">$\langle T\rangle = -\tfrac12\langle V\rangle$</span>
+      <span data-note="n-inv">$\langle V\rangle = -e^2\langle 1/r\rangle = 2E_n$</span>
+      <span data-note="n-al">$\alpha = e^2/\hbar c \approx 1/137$</span>
+      <span data-note="n-hc">$\hbar c = 1973$ eV·Å，$mc^2 = 0.511$ MeV</span>
+      <span data-note="n-beta">基態的 $v/c = \alpha$</span>
+      <span data-note="n-mu">$m/M = 1/1836$</span>
+      <span data-note="s-min">在最低點 $dE/ds = 0$</span>
+      <span data-note="s-al">換成 $V \propto r^\alpha$</span>
+      <span data-note="s-ehr">Shankar 習題 13.1.5：Ehrenfest 定理</span>
+      <span data-note="s-vir">代入 $\mathbf{R}\cdot\nabla V = \alpha V$</span>
+      <span data-note="s-coul">庫侖：$\alpha = -1$</span>
+      <span data-note="s-inv">$\langle V\rangle = 2E_n$，$E_n = -e^2/2n^2a_0$</span>
+      <span data-note="s-a0">寫成 $\hbar c$ 和 $\alpha$</span>
+      <span data-note="s-Ry">$R_y = e^2/2a_0$</span>
+      <span data-note="s-ph">光子帶走兩階的差</span>
+      <span data-note="s-ly">$n = 2 \to n' = 1$</span>
+      <span data-note="s-ba">$n' = 2$：Balmer 線系</span>
+      <span data-note="s-mu">質子也在動：$m \to \mu$</span>
+    </div>
+
+    <section class="step" data-step="overview"><div class="step-in">
+      <p class="kicker">00 · 概觀</p>
+      <h2>一整面黑板</h2>
+      <p>右邊是整段推導，10 行。把原子壓扁 <i class="mr ch" data-ch="sq">01</i>，推廣成 virial 定理 <i class="mr ch" data-ch="vir">02</i>，用在庫侖位能上 <i class="mr ch" data-ch="coul">03</i>。再用 $\hbar c$ 和 $\alpha$ 估出 $a_0$、$R_y$ <i class="mr ch" data-ch="num">04</i>，算光子的能量和波長 <i class="mr ch" data-ch="spec">05</i>，最後把電子的質量換成約化質量 <i class="mr ch" data-ch="mu">06</i>。</p>
+      <p>三個例子：A 是氫的 $2 \to 1$（Lyman α），B 是氫的 $3 \to 2$（Balmer α，那條紅線），C 是氘的 $3 \to 2$。最後代進黑板 <i class="mr ch" data-ch="run">07</i>：A 在第 9 行出事，$121.6$ nm 落在紫外，眼睛看不到。</p>
+      <div data-board>$$\begin{aligned}
+\T{r1}{E(s)} &\T{r1}{{} = s^2\langle T\rangle + s\,\langle V\rangle} \\[8pt]
+\T{r2}{2\langle T\rangle} &\T{r2}{{} = \langle \mathbf{R}\cdot\nabla V\rangle} \\
+\T{r3}{\langle T\rangle} &\T{r3}{{} = \tfrac{\alpha}{2}\,\langle V\rangle \quad (V \propto r^\alpha)} \\[8pt]
+\T{r4}{E_n} &\T{r4}{{} = -\langle T\rangle = \tfrac12\langle V\rangle} \\
+\T{r5}{\langle 1/r\rangle} &\T{r5}{{} = 1/n^2a_0} \\[8pt]
+\T{r6}{a_0} &\T{r6}{{} = (\hbar c/mc^2)/\alpha = 0.529\ \text{Å}} \\
+\T{r7}{R_y} &\T{r7}{{} = \tfrac12\,mc^2\alpha^2 = 13.6\ \text{eV}} \\[8pt]
+\T{r8}{\hbar\omega} &\T{r8}{{} = R_y\,(1/n'^2 - 1/n^2)} \\
+\T{r9}{\lambda} &\T{r9}{{} = 2\pi\hbar c/\hbar\omega} \\[8pt]
+\T{r10}{m} &\T{r10}{{} \to \mu = mM/(m+M)}
+\end{aligned}$$</div>
+    </div></section>
+
+    <section class="step" data-step="sq"><div class="step-in">
+      <p class="kicker">01 · 把原子壓扁</p>
+      <h2>壓縮 $s$ 倍</h2>
+      <p>原子核吸引電子，原子為什麼不縮成一點？把基態壓縮 $s$ 倍，每個長度變成 $1/s$。每個微分多一個 $s$，所以 $\langle T\rangle \to s^2\langle T\rangle$；庫侖能是 $1/r$，所以 $\langle V\rangle \to s\,\langle V\rangle$。代入量到的 $\langle T\rangle = 1$、$\langle V\rangle = -2$（以 $R_y$ 為單位）。</p>
+      <p>往下捲，$s$ 從 0.4 走到 2：位能一直往下掉，動能卻漲得更快。$s = 2$ 時 $\langle T\rangle = 4$、$\langle V\rangle = -4$，總能量 0，比基態高。</p>
+      <div data-eq="sq">$$E(s) = \T{T}{s^2\langle T\rangle} + \T{V}{s\,\langle V\rangle} = s^2 - 2s$$</div>
+    </div></section>
+
+    <section class="step" data-step="min"><div class="step-in">
+      <p class="kicker">01 · 把原子壓扁</p>
+      <h2>最低點在 $s = 1$</h2>
+      <p>最低點就在 $s = 1$：原子早就選好了自己的大小。在 $s = 1$ 令 $dE/ds = 0$，就得到 $2\langle T\rangle + \langle V\rangle = 0$。</p>
+      <p>$2 \times 1 + (-2) = 0$。換一個更強的位能，例如 $V \propto -1/r^3$，壓到大小 $R$ 時動能花 $\sim 1/R^2$、位能賺 $\sim 1/R^3$，小 $R$ 時位能贏，能量沒有底，粒子掉進中心，沒有基態。原子之所以穩定，靠的是力剛好是 $1/r$，不能更強。</p>
+      <div data-eq="min">$$\frac{dE}{ds}\Big|_{s=1} = \T{m}{2\langle T\rangle + \langle V\rangle = 0}$$</div>
+    </div></section>
+
+    <section class="step" data-step="al"><div class="step-in">
+      <p class="kicker">02 · virial 定理</p>
+      <h2>任何冪次的位能</h2>
+      <p>這個論證跟氫沒什麼關係。位能 $V(r) = \text{常數}\cdot r^\alpha$ 時，壓縮後的位能是 $s^{-\alpha}\langle V\rangle$，同樣在 $s = 1$ 微分。</p>
+      <p>庫侖是 $\alpha = -1$：$2\langle T\rangle + \langle V\rangle = 0$，跟上一式一樣。諧振子是 $\alpha = 2$：$2\langle T\rangle - 2\langle V\rangle = 0$。</p>
+      <div data-eq="al">$$E(s) = s^2\langle T\rangle + \T{V}{s^{-\alpha}\langle V\rangle} \quad\Rightarrow\quad \T{m}{2\langle T\rangle - \alpha\,\langle V\rangle = 0}$$</div>
+    </div></section>
+
+    <section class="step" data-step="ehr"><div class="step-in">
+      <p class="kicker">02 · virial 定理</p>
+      <h2>Shankar 的證法：Ehrenfest</h2>
+      <p>Shankar 習題 13.1.5 用另一條路。$|n\ell m\rangle$ 是定態，任何算符的平均值都不隨時間變。取 $\Omega = \mathbf{R}\cdot\mathbf{P}$，用 Ehrenfest 定理：$[H, \mathbf{R}\cdot\mathbf{P}]$ 從動能那邊給 $-2i\hbar T$，從位能那邊給 $i\hbar\,\mathbf{R}\cdot\nabla V$。</p>
+      <p>對 $V \propto r^\alpha$，$\mathbf{R}\cdot\nabla V = r\,dV/dr = \alpha V$。庫侖：$\mathbf{R}\cdot\nabla V = -V$，$2\langle T\rangle = -\langle V\rangle$，又是同一式。</p>
+      <div data-eq="ehr">$$0 = \T{d}{\frac{d}{dt}\langle\mathbf{R}\cdot\mathbf{P}\rangle} = \frac{i}{\hbar}\langle[H, \mathbf{R}\cdot\mathbf{P}]\rangle = 2\langle T\rangle - \T{rv}{\langle\mathbf{R}\cdot\nabla V\rangle}$$</div>
+    </div></section>
+
+    <section class="step" data-step="vir"><div class="step-in">
+      <p class="kicker">02 · virial 定理</p>
+      <h2>$\langle T\rangle = \tfrac{\alpha}{2}\langle V\rangle$</h2>
+      <p>這就是 virial 定理，在每一個能量本徵態都成立（Shankar 式 13.1.33 是 $\alpha = -1$ 的情況），也是古典 virial 定理 $\bar T = \tfrac{k}{2}\bar V$ 的量子版。要記兩個：庫侖 $\alpha = -1$，$\langle T\rangle = -\tfrac12\langle V\rangle$；諧振子 $\alpha = 2$，$\langle T\rangle = \langle V\rangle$。</p>
+      <p>往下捲是講義的實驗課：在格子上解 $\ell = 0$ 的徑向方程（$\hbar^2/2m = 1$），從解量出 $\langle T\rangle$ 和 $\langle V\rangle$，依序換成 $V = -2/r$、$r$、$r^2$、$r^4$。比值都落在 $\alpha/2$。</p>
+      <div data-eq="vir">$$\langle T\rangle = \T{h}{\frac{\alpha}{2}}\,\langle V\rangle \qquad \alpha\ \text{是位能的冪次}$$</div>
+    </div></section>
+
+    <section class="step" data-step="coul"><div class="step-in">
+      <p class="kicker">03 · 庫侖</p>
+      <h2>$E = -\langle T\rangle$</h2>
+      <p>對庫侖位能，$\langle T\rangle = -\tfrac12\langle V\rangle$，總能量 $E = \langle T\rangle + \langle V\rangle = -\langle T\rangle = \tfrac12\langle V\rangle$（式 13.1.34）。束縛能就是動能。</p>
+      <p>氫的 $n = 2$：$E_2 = -3.40$ eV，所以 $\langle T\rangle = 3.40$ eV、$\langle V\rangle = -6.80$ eV。重力也是 $\alpha = -1$：1933 年 Zwicky 量了后髮座星系團裡星系跑多快，得到 $\langle T\rangle$，用這個定理推出 $\langle V\rangle$，發現星系團需要的質量遠多於恆星能提供的，這是暗物質的第一個跡象。</p>
+      <div data-eq="coul">$$\T{E}{E_n = -\langle T\rangle} = \frac12\,\langle V\rangle$$</div>
+    </div></section>
+
+    <section class="step" data-step="inv"><div class="step-in">
+      <p class="kicker">03 · 庫侖</p>
+      <h2>原子的大小 $\sim n^2a_0$</h2>
+      <p>Shankar 用這一式估原子的大小，不必解 Laguerre 多項式。$\langle V\rangle = -e^2\langle 1/r\rangle = 2E_n = -e^2/n^2a_0$，所以 $\langle 1/r\rangle = 1/n^2a_0$（式 13.1.35–13.1.36）。$\langle 1/r\rangle$ 和 $1/\langle r\rangle$ 同一個數量級，原子的大小就是 $n^2a_0$（式 13.1.37），跟上一頁算的一致。</p>
+      <p>$n = 1$：$\langle 1/r\rangle = 1/a_0$，而上一頁的 $\langle r\rangle = 1.5\,a_0$。$n = 3$：$1/9a_0$，對應 $\langle r\rangle = 13.5\,a_0$（$\ell = 0$）。</p>
+      <div data-eq="inv">$$\T{v}{\Big\langle \frac{1}{r}\Big\rangle = \frac{1}{n^2a_0}} \quad\Rightarrow\quad \langle r\rangle \sim n^2a_0$$</div>
+    </div></section>
+
+    <section class="step" data-step="a0"><div class="step-in">
+      <p class="kicker">04 · 數字</p>
+      <h2>$a_0$：兩個好記的數字</h2>
+      <p>Shankar §13.3 教的估算法：不用記 $\hbar$ 和 $e$，記 $\hbar c \approx 2000$ eV·Å（準確是 1973）和精細結構常數 $\alpha = e^2/\hbar c \approx 1/137$。$\alpha$ 沒有單位，不管用什麼單位都是 1/137。把 $a_0$ 改寫成這兩個數。</p>
+      <p>$(1973 \text{ eV·Å}/0.511 \text{ MeV})\times 137 = 0.529$ Å。電子的 Compton 波長 $\hbar/mc = \alpha a_0$ 是 $a_0$ 的 1/137：電子比它的軌道小得多，當成點粒子是好近似。</p>
+      <div data-eq="a0">$$a_0 = \frac{\hbar^2}{me^2} = \T{c}{\frac{\hbar c}{mc^2}}\cdot\T{al}{\frac{\hbar c}{e^2}} = \frac{1973\ \text{eV·Å}}{0.511\times10^6\ \text{eV}}\times 137 = 0.529\ \text{Å}$$</div>
+    </div></section>
+
+    <section class="step" data-step="Ry"><div class="step-in">
+      <p class="kicker">04 · 數字</p>
+      <h2>$R_y = \tfrac12 mc^2\alpha^2$</h2>
+      <p>能量也一樣：$R_y = e^2/2a_0 = \tfrac12 mc^2\alpha^2$。結合能是電子靜止能量的 $(1/137)^2/2$ 倍。Bohr 模型最精簡的記法是 $\alpha = \beta$：基態電子的速度是光速的 1/137，所以 $E_1 = -\tfrac12 mv^2 = -\tfrac12 mc^2\alpha^2$。這也說明非相對論的量子力學夠用。</p>
+      <p>$0.511\times10^6/2/137^2 = 13.6$ eV。基態的電子要 13.6 eV 才能游離。</p>
+      <div data-eq="Ry">$$R_y = \frac{e^2}{2a_0} = \T{r}{\frac12\,mc^2\,\alpha^2} = 13.6\ \text{eV}, \qquad \T{b}{\beta = v/c = \alpha}$$</div>
+    </div></section>
+
+    <section class="step" data-step="ph"><div class="step-in">
+      <p class="kicker">05 · 光譜</p>
+      <h2>光子帶走兩階的差</h2>
+      <p>沒人能直接看到能階，從氫燈出來的是光，幾種清楚的顏色。如果電子從 $n$ 掉到比較低的 $n'$，光子應該帶走能量差（Shankar 式 13.3.18–13.3.19）。$n'$ 固定、$n$ 往上走的一族線叫一個線系：$n' = 1$ 是 Lyman，$n' = 2$ 是 Balmer，$n' = 3$ 是 Paschen。</p>
+      <p>A：$13.6\times(1 - 1/4) = 10.2$ eV。B 和 C：$13.6\times(1/4 - 1/9) = 1.89$ eV。</p>
+      <div data-eq="ph">$$\hbar\omega_{nn'} = R_y\Big(\T{lo}{\frac{1}{n'^2}} - \T{hi}{\frac{1}{n^2}}\Big)$$</div>
+    </div></section>
+
+    <section class="step" data-step="ly"><div class="step-in">
+      <p class="kicker">05 · 光譜</p>
+      <h2>最大的一步不在可見光</h2>
+      <p>先試最大的一步，$n = 2$ 到 $n' = 1$：約 10 eV。換成波長，$\lambda = 2\pi\hbar c/\hbar\omega \approx 2\pi\times 2000/10$ Å，約 1200 Å，也就是 120 nm。可見光是 400 到 700 nm，這條線在紫外。</p>
+      <p>精確算是 $121.6$ nm，跟實驗非常吻合。往下捲，圖是 Lyman 線系：$n$ 從 2 往上走，線往短波長擠，擠向 $n \to \infty$ 的極限 $91.2$ nm，整個線系都在紫外。</p>
+      <div data-eq="ly">$$\hbar\omega_{21} = R_y\Big(1 - \frac14\Big) \approx 10\ \text{eV} \quad\Rightarrow\quad \T{l}{\lambda \approx 120\ \text{nm}}$$</div>
+    </div></section>
+
+    <section class="step" data-step="ba"><div class="step-in">
+      <p class="kicker">05 · 光譜</p>
+      <h2>Balmer：看得見的那一族</h2>
+      <p>把 $n'$ 設成 2，$n$ 往上走，這些線看得見：紅、藍綠、紫。1885 年中學老師 Balmer 用 $1/2^2 - 1/n^2$ 的公式擬合了正好這四條線，比任何人知道原因早了快 30 年。656 nm 的紅線讓太空裡發光的氣體雲呈現紅色；每個星系都看得到同樣的圖樣往紅移，我們就是靠這些線知道宇宙在膨脹。</p>
+      <p>往下捲，$n = 3, 4, 5, 6$：$656.5$、$486.3$、$434.2$、$410.3$ nm（真空中的波長；空氣中第一條是 656.3）。</p>
+      <div data-eq="ba">$$\lambda_{n \to 2} = \frac{2\pi\hbar c}{R_y\,(1/4 - 1/n^2)}, \qquad \T{n}{n = 3, 4, 5, 6, \ldots}$$</div>
+    </div></section>
+
+    <section class="step" data-step="mu"><div class="step-in">
+      <p class="kicker">06 · 約化質量</p>
+      <h2>質子也在動</h2>
+      <p>到目前為止都假設質子不動。其實電子和原子核繞著共同質心轉，Shankar §13.3 說，只要在相對座標裡寫 Schrödinger 方程，$m$ 就換成約化質量 $\mu$，整個能譜乘上 $\mu/m$，差不到千分之一。這差別量得到：氘的原子核是一個質子加一個中子，比較重，$\mu$ 比較大，能階略深，譜線略藍。Urey 在 1932 年就是這樣發現氘的。剩下更小的差異來自相對論和電子自旋（精細結構，大小是 $\alpha^2$ 倍），以及電磁場的量子起伏。</p>
+      <p>氫的 $\mu/m = 0.999456$，氘是 $0.999728$，差 $2.72\times10^{-4}$。紅線從 $656.47$ 移到 $656.29$ nm，差 $0.18$ nm（空氣中是 656.28 到 656.10）。</p>
+      <div data-eq="mu">$$m \to \T{mu}{\mu = \frac{mM}{m + M}}, \qquad R_y \to R_y\,\frac{\mu}{m}$$</div>
+    </div></section>
+
+    <section class="step" data-step="run"><div class="step-in">
+      <p class="kicker">07 · 代入三個例子</p>
+      <h2>把 A、B、C 代進黑板</h2>
+      <p>回到黑板，一欄一條譜線，填第 4 到 10 行：上能階的動能和 $\langle 1/r\rangle$、光子能量、波長、約化質量。</p>
+      <p>B 和 C 只差原子核：$\hbar\omega$ 從 $1.8887$ 變 $1.8892$ eV，波長短了 $0.18$ nm。A 在第 9 行出事：$121.57$ nm 在紫外，氫燈最亮的一條線眼睛看不到；我們看到的紅色是 B。</p>
+    </div></section>
+
+    <section class="step" data-step="end"><div class="step-in">
+      <p class="kicker">08 · 回顧</p>
+      <h2>整面黑板，填上三個例子</h2>
+      <p>壓扁原子的論證給出 virial 定理：動能長得比庫侖能快，原子有一個最好的大小，束縛能就是動能。兩個數字 $\hbar c$ 和 $\alpha$ 撐起所有的尺度：$a_0 = 0.53$ Å、$R_y = 13.6$ eV。能階的差就是譜線，Balmer 那一族看得見，Lyman 那一族在紫外，氘的線偏藍 $2.7\times10^{-4}$。可是這裡有個大問題：照我們自己的方程，定態永遠是定態，原子根本不該發光。最後一頁就來找少了什麼。</p>
+    </div></section>
+  </div>
+
+  <div class="mw-stage" data-stage role="img" aria-label="推導舞台：一次一個式子，開頭和結尾是整面黑板">
+    <div class="mw-board-host" data-board-host></div><div class="mw-eqs" data-eqs></div>
+    <svg class="mw-ov" data-ov aria-hidden="true"></svg><div class="mw-notes" data-notes aria-hidden="true"></div>
+    <div class="mw-figwrap" data-figwrap aria-hidden="true"><p class="mw-fig-title" data-fig-title></p><div class="mw-figs" data-figs></div></div>
+  </div>
+</div>
+
+<footer class="mw-outro wrap mw-up">
+  <p class="kicker">Sources</p>
+  <ul class="mw-sources">
+    <li>R. Shankar, <i>Principles of Quantum Mechanics</i>, 2nd ed., §13.1：式 13.1.32–13.1.37（virial 定理與原子的大小）、習題 13.1.5（Ehrenfest 證法）；§13.3 “Numerical Estimates and Comparison with Experiment”：$\hbar c$、$\alpha$、$a_0$、$R_y$、$\alpha = \beta$、Compton 波長、譜線、約化質量與氘。</li>
+    <li>課堂講義 <i>The Hydrogen Atom</i>（Quantum Mechanics I, Week 15）第 4 個主題 “Virial and spectra”：壓縮論證、$-1/r^3$ 的討論、virial 實驗課、Zwicky、Balmer 線系、氘的譜線。</li>
+    <li>F. Zwicky, <i>Helvetica Physica Acta</i> <b>6</b>, 110 (1933)；H. C. Urey, F. G. Brickwedde and G. M. Murphy, <i>Physical Review</i> <b>39</b>, 164 (1932)。</li>
+    <li>相關推導：上一頁<a href="/lab/hydrogen-orbitals-derivation/">氫原子 3：電子在哪裡</a>；下一頁<a href="/lab/hydrogen-transitions-derivation/">氫原子 5：少了什麼</a>。</li>
+    <li>圖上和黑板上的數字都由頁面上的程式算出來：$R_y = 13.605693$ eV、$hc = 1239.842$ eV·nm、$\hbar c = 1973.27$ eV·Å、$mc^2 = 0.51099895$ MeV、質子 938.272 MeV、氘核 1875.613 MeV；virial 實驗課用四階 Runge–Kutta 打靶加二分法找基態，再積分出 $\langle V\rangle$。波長都是真空中的值。</li>
+  </ul>
+</footer>

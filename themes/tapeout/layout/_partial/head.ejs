@@ -72,12 +72,17 @@
 <% if (page.layout === 'flash-attention') { %><%- css('css/flash-attention') %><% } %>
 <% if (page.layout === 'iclab-flow') { %><%- css('css/iclab-flow') %><% } %>
 <% if (page.layout === 'vlsi-tour') { %><%- css('css/vlsi-tour') %><% } %>
+<% if (page.layout === 'aic-tour') { %><%- css('css/aic-tour') %><% } %>
 <% if (page.layout === 'svdquant') { %><%- css('css/svdquant') %><% } %>
 <% if (page.layout === 'swiglu') { %><%- css('css/swiglu') %><% } %>
 <% if (page.layout === 'rope') { %><%- css('css/rope') %><% } %>
 <% if (page.layout === 'cfg') { %><%- css('css/cfg') %><% } %>
 <% if (page.layout === 'lora') { %><%- css('css/lora') %><% } %>
+<% if (page.layout === 'hadamard') { %><%- css('css/explainer') %><%- css('css/hadamard') %><% } %>
+<% if (page.layout === 'async-fifo') { %><%- css('css/explainer') %><%- css('css/async-fifo') %><% } %>
 <% if (page.layout === 'uncertainty') { %><%- css('css/explainer') %><%- css('css/uncertainty') %><% } %>
+<% if (page.layout === 'dataflow') { %><%- css('css/explainer') %><%- css('css/dataflow') %><% } %>
+<% if (page.layout === 'ecsq') { %><%- css('css/explainer') %><%- css('css/ecsq') %><% } %>
 <% if (page.layout === 'uncertainty-derivation') { %><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:wght@400;600&display=swap"><%- css('katex/katex.min') %><%- css('css/mathwalk') %><%- css('css/uncertainty-derivation') %><% } %>
 <% if (page.layout === 'ddpm-forward') { %><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:wght@400;600&display=swap"><%- css('katex/katex.min') %><%- css('css/mathwalk') %><%- css('css/ddpm-forward') %><% } %>
 <% if (page.layout === 'time-translation-derivation') { %><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:wght@400;600&display=swap"><%- css('katex/katex.min') %><%- css('css/mathwalk') %><%- css('css/time-translation-derivation') %><% } %>
@@ -87,8 +92,14 @@
 <% if (page.layout === 'rotation-3d-derivation') { %><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:wght@400;600&display=swap"><%- css('katex/katex.min') %><%- css('css/mathwalk') %><%- css('css/rotation-3d-derivation') %><% } %>
 <% if (page.layout === 'angular-ladder-derivation') { %><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:wght@400;600&display=swap"><%- css('katex/katex.min') %><%- css('css/mathwalk') %><%- css('css/angular-ladder-derivation') %><% } %>
 <% if (page.layout === 'spherical-harmonics-derivation') { %><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:wght@400;600&display=swap"><%- css('katex/katex.min') %><%- css('css/mathwalk') %><%- css('css/spherical-harmonics-derivation') %><% } %>
+<% if (page.layout === 'hydrogen-radial-derivation') { %><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:wght@400;600&display=swap"><%- css('katex/katex.min') %><%- css('css/mathwalk') %><%- css('css/hydrogen-radial-derivation') %><% } %>
+<% if (page.layout === 'hydrogen-levels-derivation') { %><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:wght@400;600&display=swap"><%- css('katex/katex.min') %><%- css('css/mathwalk') %><%- css('css/hydrogen-levels-derivation') %><% } %>
+<% if (page.layout === 'hydrogen-orbitals-derivation') { %><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:wght@400;600&display=swap"><%- css('katex/katex.min') %><%- css('css/mathwalk') %><%- css('css/hydrogen-orbitals-derivation') %><% } %>
+<% if (page.layout === 'hydrogen-virial-spectra-derivation') { %><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:wght@400;600&display=swap"><%- css('katex/katex.min') %><%- css('css/mathwalk') %><%- css('css/hydrogen-virial-spectra-derivation') %><% } %>
+<% if (page.layout === 'hydrogen-transitions-derivation') { %><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:wght@400;600&display=swap"><%- css('katex/katex.min') %><%- css('css/mathwalk') %><%- css('css/hydrogen-transitions-derivation') %><% } %>
 <% if (page.layout === 'translation-derivation') { %><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:wght@400;600&display=swap"><%- css('katex/katex.min') %><%- css('css/mathwalk') %><%- css('css/translation-derivation') %><% } %>
 <% if (page.layout === 'poincare-derivation') { %><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:wght@400;600&display=swap"><%- css('katex/katex.min') %><%- css('css/mathwalk') %><%- css('css/poincare-derivation') %><% } %>
+<% if (page.layout === 'identical-particles') { %><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:wght@400;600&display=swap"><%- css('katex/katex.min') %><%- css('css/mathwalk') %><%- css('css/identical-particles') %><% } %>
 <% if (page.layout === 'explainer') { %><%- css('css/explainer') %><% if (page.explainer.style) { %><%- css('attachments/vault/' + page.explainer.style) %><% } %><% } %>
 <% if (page.content && page.content.indexOf('class="katex') > -1) { %><%- css('katex/katex.min') %><% } %>
 <% var ga = theme.analytics && theme.analytics.google; if (ga) { %>
